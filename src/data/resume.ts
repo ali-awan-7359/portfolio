@@ -102,6 +102,7 @@ const vereon = "Vereon Nexus";
 const horizon = "Horizon Tech Services";
 const gsp = "Global Success Point";
 const eyes = "my dyslexia project";
+const gaze = "Gaze";
 const pawns = "the 4 Pawn Puzzle";
 const trails = "Karakoram Trails";
 
@@ -109,7 +110,7 @@ export const skills: { group: string; items: Skill[] }[] = [
   {
     group: "Languages",
     items: [
-      { name: "TypeScript", used: [vereon, trails, pawns] },
+      { name: "TypeScript", used: [vereon, gaze, trails, pawns] },
       { name: "JavaScript", used: [gsp] },
       { name: "Python", used: [vereon, eyes] },
       { name: "Kotlin", used: [vereon] },
@@ -120,8 +121,8 @@ export const skills: { group: string; items: Skill[] }[] = [
   {
     group: "Front end",
     items: [
-      { name: "React", used: [horizon, gsp, trails, pawns] },
-      { name: "Next.js", used: [vereon, trails, pawns] },
+      { name: "React", used: [horizon, gsp, gaze, trails, pawns] },
+      { name: "Next.js", used: [vereon, gaze, trails, pawns] },
       { name: "Redux", used: [gsp] },
       { name: "Tailwind", used: [trails, pawns] },
     ],
@@ -140,6 +141,7 @@ export const skills: { group: string; items: Skill[] }[] = [
     items: [
       { name: "Elasticsearch", used: [vereon] },
       { name: "MongoDB", used: [gsp] },
+      { name: "PostgreSQL", used: [gaze] },
       { name: "SQL" },
       { name: "MySQL" },
     ],
@@ -148,7 +150,7 @@ export const skills: { group: string; items: Skill[] }[] = [
     group: "AI",
     items: [
       { name: "LLM integration", used: [horizon] },
-      { name: "Machine learning", used: [horizon, eyes] },
+      { name: "Machine learning", used: [horizon, eyes, gaze] },
       { name: "OpenAI API" },
       { name: "Prompt engineering" },
     ],
@@ -156,7 +158,8 @@ export const skills: { group: string; items: Skill[] }[] = [
   {
     group: "Process",
     items: [
-      { name: "CI/CD", used: [vereon] },
+      { name: "Playwright", used: [gaze] },
+      { name: "CI/CD", used: [vereon, gaze] },
       { name: "Agile", used: [vereon] },
       { name: "Git", used: [vereon, gsp] },
       { name: "Jira" },

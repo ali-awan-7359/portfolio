@@ -49,6 +49,8 @@ export default function GazeTrail() {
       for (const el of sections) inks.set(el.dataset.gaze ?? "", getComputedStyle(el).getPropertyValue("--gaze"));
     };
     readInks();
+    // The Gaze demo draws its own heat, so the trail stays off it.
+    const card = document.querySelector(".read");
 
     const place = (f: Fixation): Point => {
       const box = sections.find((el) => el.dataset.gaze === f.section)?.getBoundingClientRect();
@@ -79,6 +81,14 @@ export default function GazeTrail() {
       const tail = all.slice(first);
       const points = tail.map(place);
 
+      ctx.save();
+      if (card) {
+        const box = card.getBoundingClientRect();
+        ctx.beginPath();
+        ctx.rect(0, 0, width, height);
+        ctx.rect(box.left, box.top, box.width, box.height);
+        ctx.clip("evenodd");
+      }
       ctx.lineWidth = 1.5;
       ctx.font = `500 13px ${getComputedStyle(document.body).fontFamily}`;
       points.forEach((p, i) => {
@@ -105,7 +115,7 @@ export default function GazeTrail() {
         // The number sits on the rim, clear of the text being read.
         ctx.fillText(String(first + i + 1), p.x + r * 0.75 + 4, p.y - r * 0.75 - 2);
       });
-      ctx.globalAlpha = 1;
+      ctx.restore();
     };
     const redraw = () => {
       frame ||= requestAnimationFrame(draw);

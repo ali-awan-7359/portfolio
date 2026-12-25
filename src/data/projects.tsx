@@ -36,6 +36,101 @@ const Seasons = () => (
 
 export const projects: Project[] = [
   {
+    slug: "gaze",
+    name: "Gaze",
+    title: "Gaze, Webcam Eye Tracking and Reading Heatmaps | Muhammad Ali Awan",
+    description:
+      "How Muhammad Ali Awan built Gaze: open source reading heatmaps for any website, from an ordinary webcam, with video that never leaves the browser.",
+    lead: "Reading heatmaps for any website, from an ordinary webcam. The video never leaves the reader’s browser.",
+    facts: [
+      ["What", "Open source analytics tool and SDK"],
+      ["Built with", "TypeScript, Next.js, MediaPipe, Postgres"],
+      ["Tested with", "Vitest and Playwright, on every push"],
+    ],
+    links: [
+      ["Try it with your webcam", "https://gaze-roan-pi.vercel.app/try"],
+      ["Code on GitHub", "https://github.com/ali-awan-7359/gaze"],
+    ],
+    repo: "https://github.com/ali-awan-7359/gaze",
+    tech: ["TypeScript", "Next.js", "React", "MediaPipe", "PostgreSQL", "Playwright"],
+    tryIt: "Move your cursor or finger along the lines and watch the heat build. Then make the webcam worse, and see the time leak into the paragraphs next door.",
+    sections: [
+      {
+        heading: "Picking up where I left off",
+        body: (
+          <p>
+            My final year project could tell left from right. I wanted to know if a webcam could manage something more
+            useful: which paragraph someone is on. Page analytics can&rsquo;t tell you that. They know a page was
+            opened, and little about whether anyone read it.
+          </p>
+        ),
+      },
+      {
+        heading: "Learning one pair of eyes",
+        body: (
+          <>
+            <p>
+              Everyone&rsquo;s eyes and desk are different, so Gaze starts fresh with each reader. They follow 13 dots
+              while MediaPipe marks 478 points on their face. From those, Gaze keeps where each iris sits, how open the
+              eyes are, the head&rsquo;s position and a tiny gray picture of each eye.
+            </p>
+            <p>
+              That trains a small ridge regression, which I wrote from scratch. It tries three ways of reading the eyes
+              and keeps the best for this person. To choose, it leaves out one whole dot at a time and tries to predict
+              it. Leaving out single frames would be cheating, because frames of the same dot are almost identical.
+            </p>
+          </>
+        ),
+      },
+      {
+        heading: "Admitting how wrong it is",
+        body: (
+          <>
+            <p>
+              Four more dots, never used for training, measure how far off it is. If that barely beats always guessing
+              the middle of the screen, the session is refused.
+            </p>
+            <p>
+              Otherwise the error becomes part of the answer. Each look is a blur as wide as the error, and every
+              paragraph gets the part of the blur that covers it. The slider above changes that width.
+            </p>
+          </>
+        ),
+      },
+      {
+        heading: "The video stays put",
+        body: (
+          <p>
+            Nothing turns on until the reader says yes. Frames are read in the tab and dropped, and only areas and
+            times are sent. Newer versions of the vision library report usage to Google, so I pinned an older one, and
+            a browser test fails if anything contacts a server it shouldn&rsquo;t.
+          </p>
+        ),
+      },
+      {
+        heading: "Then someone wears glasses",
+        body: (
+          <p>
+            Reflections can cover the iris and pull its points out of place. That&rsquo;s why Gaze also learns from the
+            picture of the whole eye, which copes better. When your lenses catch the light, it tells you and explains
+            how to fix it.
+          </p>
+        ),
+      },
+      {
+        heading: "What I don’t know yet",
+        body: (
+          <p>
+            I haven&rsquo;t run a study with real people, so I have no accuracy figure to give you. The automated tests
+            use painted eyes, which prove that everything connects, not that it reads yours well. It&rsquo;s built for
+            paragraphs, not words. <a href="https://gaze-roan-pi.vercel.app/try">Try it</a> and it will show you
+            your own error.
+          </p>
+        ),
+      },
+    ],
+  },
+  {
     slug: "dyslexia-eye-tracking",
     name: "Spotting dyslexia with a webcam",
     title: "Dyslexia Detection with Webcam Eye Tracking | Muhammad Ali Awan",

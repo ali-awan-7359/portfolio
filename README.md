@@ -11,11 +11,11 @@ The personal portfolio of **Muhammad Ali Awan**, full-stack developer.
 
 **[Visit the live site](https://ali-awan.vercel.app)**
 
-[![An eye with Muhammad Ali Awan's name in the pupil](src/app/opengraph-image.jpg)](https://ali-awan.vercel.app)
+[![A road through a mountain valley with Muhammad Ali Awan's name over it](src/app/opengraph-image.jpg)](https://ali-awan.vercel.app)
 
 </div>
 
-My final year project tracked eyes through a webcam to help detect dyslexia, so this site opens on an eye. The iris is drawn live by a WebGL shader, the headline sits in the pupil, and scrolling takes you through it.
+My final year project tracked eyes through a webcam to help detect dyslexia, so this site opens on an eye. The iris is drawn live by a WebGL shader, and scrolling takes you through the pupil into one long 3D drive up a mountain valley, from dawn to moonlight.
 
 The page also borrows the way eye-tracking studies draw reading. Your cursor stands in for your eyes: each pause leaves a circle, and at the end the page shows you how you read it. The trail never leaves your browser.
 
@@ -25,10 +25,11 @@ The page also borrows the way eye-tracking studies draw reading. Your cursor sta
 | --- | --- |
 | Opening | An iris that follows you, blinks when clicked and dilates as you scroll |
 | Whole page | A live reading trail, and four eye colours that set the accent |
+| Gaze | Read a paragraph with your cursor or finger and watch the heat build, then make the webcam less accurate |
 | Dyslexia project | An eye that follows you, calls left, center or right, and blinks |
-| Karakoram Trails | Change the time of day, then drive from Skardu to the Chinese border by scrolling |
+| Karakoram Trails | Move the sun over the photo and the whole 3D valley |
 | 4 Pawn Puzzle | Play it, or watch the shortest solution (25 moves) |
-| Contact | Build a message from tappable words, then press the pupil to send it on WhatsApp |
+| Contact | Build a message from tappable words, then press the moon to send it on WhatsApp |
 
 ## Pages
 
@@ -37,7 +38,7 @@ The page also borrows the way eye-tracking studies draw reading. Your cursor sta
 | `/` | The eye, experience, projects, skills and contact |
 | `/about` | A longer introduction |
 | `/cv` | The CV, which is also what gets printed to `public/Muhammad-Ali-Awan-CV.pdf` |
-| `/work/...` | How each of the three projects was built, with its demo |
+| `/work/...` | How each of the four projects was built, with its demo |
 
 Every page has its own title, description, share image and structured data. `src/lib/site.ts` holds the site address and the details search engines read.
 
@@ -62,7 +63,7 @@ Then open [http://localhost:3000](http://localhost:3000).
 | `npm run build` | Creates a production build |
 | `npm run start` | Serves the production build |
 | `npm run lint` | Checks the code with ESLint |
-| `npm test` | Checks the puzzle rules and solution (needs Node.js 22.18 or later) |
+| `npm test` | Checks the puzzle rules and solution, and the heatmap maths (needs Node.js 22.18 or later) |
 
 ## Project structure
 
@@ -70,9 +71,10 @@ Then open [http://localhost:3000](http://localhost:3000).
 src/
 ├── app/           Pages, styles, sitemap and robots.txt
 ├── components/    The reading trail and the project demos
+├── journey/       The 3D road, valley and camera
 ├── data/          Resume and case studies: edit these to update the content
-└── lib/           Iris shader, trail storage, puzzle rules and search details
-tests/             Puzzle tests
+└── lib/           Iris shader, trail storage, puzzle rules, heatmap maths and search details
+tests/             Puzzle and heatmap tests
 ```
 
 ## Credits

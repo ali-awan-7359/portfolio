@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import Experience from "@/components/Experience";
 import Daylight from "@/components/Daylight";
 import EyeDemo from "@/components/EyeDemo";
+import GazeDemo from "@/components/GazeDemo";
 import GazeTrail from "@/components/GazeTrail";
 import Hiring from "@/components/Hiring";
 import IrisHero from "@/components/IrisHero";
@@ -84,9 +85,31 @@ export default function Home() {
 
         <section className="black">
           <Project
-            lane="Dyslexia project"
-            road="1800 1870"
+            lane="Gaze"
+            road="1800 1860"
             shot="24 9 5 110 34 58 0 0.62 0.22"
+            slug="gaze"
+            title="Gaze"
+            links={[
+              ["Try it with your webcam", "https://gaze-roan-pi.vercel.app/try"],
+              ["Code", "https://github.com/ali-awan-7359/gaze"],
+            ]}
+            demo={<GazeDemo />}
+          >
+            <p>
+              Analytics can tell you someone opened a page, but not whether they read it. Gaze turns an ordinary webcam
+              into a reading heatmap for any website, with one script tag.
+            </p>
+            <p>
+              Readers choose to take part, and the video never leaves their browser. Here your cursor stands in for your
+              eyes. The real one learns yours from 13 dots.
+            </p>
+          </Project>
+
+          <Project
+            lane="Dyslexia project"
+            road="1860 1920"
+            shot="24 9 5 110 34 58 0 0.22 0.62"
             slug="dyslexia-eye-tracking"
             title="Spotting dyslexia with a webcam"
             links={[["Early gaze-tracking script", "https://github.com/ali-awan-7359/eyegazeFYP"]]}
@@ -104,8 +127,8 @@ export default function Home() {
 
           <Project
             lane="Karakoram Trails"
-            road="1870 1950"
-            shot="26 9 3 130 44 60 0 0 0.72"
+            road="1920 1980"
+            shot="26 9 3 130 44 60 0 0.72 0"
             slug="karakoram-trails"
             title="Karakoram Trails"
             links={[
@@ -126,8 +149,8 @@ export default function Home() {
 
           <Project
             lane="4 Pawn Puzzle"
-            road="1950 2040"
-            shot="24 9 5 110 34 58 0 0.62 0.22"
+            road="1980 2040"
+            shot="24 9 5 110 34 58 0 0.22 0.62"
             slug="4-pawn-puzzle"
             title="4 Pawn Puzzle"
             links={[

@@ -114,6 +114,17 @@ h1 { font-size: calc(var(--pupil) * 0.208); line-height: 1.08; max-width: 9.4em;
 .eyeball canvas, .eyeball svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .eyeball canvas { mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 260'%3E%3Cpath d='M20 130C110 20 290 20 380 130C290 225 110 225 20 130Z'/%3E%3C/svg%3E") center / 100% 100%; }
 .shut canvas { visibility: hidden; }
+/* Reading heat */
+.read { box-shadow: 0 0 0 1px #05050526; }
+.read-page { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) 76px; gap: clamp(14px, 1.6vw, 24px) clamp(18px, 2.4vw, 36px); padding: clamp(22px, 3vw, 44px); overflow: hidden; touch-action: pan-y; font-size: clamp(16px, 1.3vw, 20px); line-height: 1.5; }
+.read-page canvas { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+.read-page [data-part]:first-of-type { font-size: clamp(25px, 2.7vw, 42px); line-height: 1.08; font-weight: 500; letter-spacing: -0.03em; text-wrap: balance; }
+.took { font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.took i { display: block; height: 5px; margin-top: 7px; border-radius: 3px; background: var(--gaze); transform-origin: left; }
+.read-dot { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border: 2px solid var(--ink); border-radius: 50%; transition: translate 0.06s; pointer-events: none; }
+.read .slider { padding: 4px clamp(22px, 3vw, 44px); border-top: 1px solid #05050526; }
+.read .slider output { width: 3.8em; }
+.read-note { min-height: 44px; padding: 0 clamp(22px, 3vw, 44px) 18px; font-size: 16px; line-height: 1.5; }
 .reading { display: block; text-align: center; font-size: clamp(30px, 4.4vw, 60px); line-height: 1; font-weight: 500; letter-spacing: -0.03em; color: var(--gaze); }
 
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 18px; }
@@ -356,6 +367,9 @@ body:has(.journey) header[data-scrolled] { background: linear-gradient(#050505c9
   .jobs .track { grid-row: 3; grid-column: 1 / -1; margin-top: 8px; }
 }
 @media (max-width: 560px) {
+  .read .slider { flex-wrap: wrap; gap: 0 16px; padding-block: 12px 4px; }
+  .read .slider span { flex: 1; }
+  .read .slider input { order: 1; flex: 1 0 100%; }
   .cv article { grid-template-columns: minmax(0, 1fr); }
   .facts, .foot-links { grid-template-columns: minmax(0, 1fr); }
   .case-body section > div { font-size: 18px; }

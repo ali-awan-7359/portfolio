@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import EyeDemo from "@/components/EyeDemo";
+import GazeDemo from "@/components/GazeDemo";
 import JsonLd from "@/components/JsonLd";
 import Mountain from "@/components/Mountain";
 import PageTransition from "@/components/PageTransition";
@@ -12,6 +13,7 @@ import { projects } from "@/data/projects";
 import { breadcrumbs, pageMetadata, person, site } from "@/lib/site";
 
 const demos: Record<string, ReactNode> = {
+  gaze: <GazeDemo />,
   "dyslexia-eye-tracking": <EyeDemo />,
   "4-pawn-puzzle": <PuzzleDemo />,
 };
