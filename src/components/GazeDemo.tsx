@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, useEffect, useRef, useState } from "react";
+import { journey } from "@/journey/state";
 import { blur, share } from "@/lib/heat";
 
 const PARTS = [
@@ -17,18 +18,18 @@ const DEEP = [27, 102, 76];
 type Stop = { x: number; y: number; ms: number };
 
 /** Where an example reader's eyes stop: a few times per line, a little unevenly. */
-function stopsIn(parts: HTMLElement[], page: DOMRect): Stop[] {
+function stopsIn(parts: HTMLElement[], page: DOMRect, scale: number): Stop[] {
   const stops: Stop[] = [];
   for (const part of parts) {
     const range = document.createRange();
     range.selectNodeContents(part);
     for (const line of range.getClientRects()) {
-      const count = Math.max(1, Math.round(line.width / 105));
+      const count = Math.max(1, Math.round((line.width * scale) / 105));
       for (let i = 0; i < count; i++) {
         const uneven = Math.sin(stops.length * 12.9898) * 0.5 + 0.5;
         stops.push({
-          x: line.left - page.left + ((i + 0.25 + uneven * 0.5) / count) * line.width,
-          y: line.top - page.top + line.height / 2,
+          x: (line.left - page.left + ((i + 0.25 + uneven * 0.5) / count) * line.width) * scale,
+          y: (line.top - page.top + line.height / 2) * scale,
           ms: 170 + uneven * 210,
         });
       }
@@ -54,6 +55,7 @@ export default function GazeDemo() {
     const context = canvas?.getContext("2d");
     if (!page || !canvas || !dot || !context) return;
     const parts = [...page.querySelectorAll<HTMLElement>("[data-part]")];
+    const stage = page.closest(".scene-stage");
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let w = 0;
@@ -84,19 +86,22 @@ export default function GazeDemo() {
       let max = 700 / (2 * Math.PI * (sigma / CELL) ** 2);
       for (const v of out) if (v > max) max = v;
       const image = context.createImageData(w, h);
+      const warm = new Float32Array(out.length);
       out.forEach((v, i) => {
         const level = (v / max) ** 0.7;
+        warm[i] = level;
         const deep = Math.max(0, level * 1.5 - 0.5);
         for (let c = 0; c < 3; c++) image.data[i * 4 + c] = PALE[c] + (DEEP[c] - PALE[c]) * deep;
         image.data[i * 4 + 3] = Math.min(1, level * 2) * (0.6 + 0.15 * deep) * 255;
       });
       context.putImageData(image, 0, 0);
 
-      const box = page.getBoundingClientRect();
-      const boxes = parts.map((p) => {
-        const b = p.getBoundingClientRect();
-        return { x: b.left - box.left, y: b.top - box.top, w: b.width, h: b.height };
-      });
+      // Only the copy on the home page has a giant one to share its warmth with.
+      if (stage) {
+        journey.heat = { warm, w, h };
+        journey.redraw();
+      }
+      const boxes = parts.map((p) => ({ x: p.offsetLeft, y: p.offsetTop, w: p.offsetWidth, h: p.offsetHeight }));
       const totals = boxes.map(() => 0);
       heat.forEach((ms, i) => {
         if (!ms) return;
@@ -114,10 +119,10 @@ export default function GazeDemo() {
 
     const measure = () => {
       const box = page.getBoundingClientRect();
-      canvas.width = w = Math.ceil(box.width / CELL);
-      canvas.height = h = Math.ceil(box.height / CELL);
+      canvas.width = w = Math.ceil(page.offsetWidth / CELL);
+      canvas.height = h = Math.ceil(page.offsetHeight / CELL);
       heat = new Float32Array(w * h);
-      stops = stopsIn(parts, box);
+      stops = stopsIn(parts, box, page.offsetWidth / box.width);
       at = spent = 0;
       // Without motion, show the finished example straight away.
       if (still && auto) stops.forEach((s) => look(s.x, s.y, s.ms));
@@ -160,7 +165,9 @@ export default function GazeDemo() {
         setExample(false);
       }
       const box = page.getBoundingClientRect();
-      hand = { x: e.clientX - box.left, y: e.clientY - box.top, moved: performance.now() };
+      // The page may be laid over a giant one, so turn screen pixels back into its own.
+      const scale = page.offsetWidth / box.width;
+      hand = { x: (e.clientX - box.left) * scale, y: (e.clientY - box.top) * scale, moved: performance.now() };
       run();
     };
     const leave = () => {
@@ -185,7 +192,7 @@ export default function GazeDemo() {
       visible = entry.isIntersecting;
       run();
     });
-    seen.observe(page);
+    seen.observe(stage ?? page);
     page.addEventListener("pointermove", follow);
     page.addEventListener("pointerdown", follow);
     page.addEventListener("pointerleave", leave);

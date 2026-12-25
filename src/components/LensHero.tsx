@@ -2,14 +2,14 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { journey } from "@/journey/state";
-import { createIris, irisColour } from "@/lib/iris";
+import { createLens, irisColour } from "@/lib/iris";
 
 const OPENING = 1900;
-const BLINK = 260;
+const SNAP = 420;
 const ease = (t: number) => 1 - (1 - t) ** 4;
 const clamp = (n: number) => Math.max(0, Math.min(1, n));
 
-export default function IrisHero({ children }: { children: ReactNode }) {
+export default function LensHero({ children }: { children: ReactNode }) {
   const outer = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pupilRef = useRef<HTMLDivElement>(null);
@@ -20,15 +20,15 @@ export default function IrisHero({ children }: { children: ReactNode }) {
     const text = pupilRef.current;
     const stage = canvas?.parentElement;
     if (!section || !canvas || !stage || !text) return;
-    const iris = createIris(canvas, true);
-    if (!iris) {
+    const lens = createLens(canvas, "MUHAMMAD ALI AWAN  ·  FULL-STACK SOFTWARE ENGINEER");
+    if (!lens) {
       canvas.hidden = true;
       return;
     }
 
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const born = performance.now();
-    let blinkAt = born + 7000;
+    let snapAt = -Infinity;
     let frame = 0;
     let onScreen = true;
     let last = 0;
@@ -44,7 +44,7 @@ export default function IrisHero({ children }: { children: ReactNode }) {
       // Under about 40 frames a second, for a sustained stretch, means the GPU is struggling.
       if (gap < 500) slowFrames = gap > 25 ? slowFrames + 1 : Math.max(0, slowFrames - 1);
       if (slowFrames > 15) {
-        iris.lowerQuality();
+        lens.lowerQuality();
         slowFrames = 0;
       }
       const w = canvas.clientWidth;
@@ -60,31 +60,28 @@ export default function IrisHero({ children }: { children: ReactNode }) {
       const x = look.x * w * 0.035 * settle;
       const y = look.y * h * 0.035 * settle;
 
-      // Scrolling dilates the pupil until it swallows the screen.
+      // Scrolling moves through the glass until it swallows the screen.
       const base = text.offsetWidth / 2;
       const zoom = ((Math.hypot(w, cover * 2 - h) * 0.62) / base) ** (scroll ** 1.4);
-      const breath = calm ? 1 : 1 + 0.012 * Math.sin(time / 900) + 0.008 * Math.sin(time / 370);
+      let open = calm ? 1 : 0.06 + 0.94 * ease(clamp((time - born - 150) / OPENING));
+      // A click takes a picture: the blades snap in and out.
+      const snap = (time - snapAt) / SNAP;
+      if (!calm && snap < 1) open = Math.min(open, 0.12 + 0.88 * Math.abs(1 - 2 * snap) ** 1.5);
 
-      let open = calm ? 1 : ease(clamp((time - born - 150) / OPENING));
-      if (!calm && time > blinkAt) {
-        const t = (time - blinkAt) / BLINK;
-        if (t < 1) open = Math.min(open, Math.abs(1 - 2 * t));
-        else blinkAt = time + 6000 + Math.random() * 7000;
-      }
-
-      // The valley waits on the other side of the pupil.
+      // The valley waits on the other side of the glass.
       seenThrough += ((journey.on ? 1 : 0) - seenThrough) * (calm ? 1 : 0.035);
       journey.title = clamp((scroll - 0.3) / 0.25);
-      iris.draw(
+      lens.draw(
         {
           x: w / 2 + x,
           y: h / 2 + y,
-          pupil: base * zoom * breath,
-          iris: Math.max(w * 0.46, h * 0.56, base * 1.7) * zoom,
-          shineX: (-0.28 * w - x * 1.6) * zoom,
-          shineY: (-0.27 * h - y * 1.6) * zoom,
+          pupil: base * zoom,
+          iris: 0,
+          shineX: x * 4 * zoom,
+          shineY: y * 4 * zoom,
           open,
           shade: 1 - scroll,
+          turn: (calm ? 0 : (1 - open) * 1.4) - look.x * 0.22 - scroll * 0.9,
           hole: seenThrough * (0.52 + 0.48 * clamp((scroll - 0.12) / 0.3)),
         },
         calm,
@@ -102,8 +99,8 @@ export default function IrisHero({ children }: { children: ReactNode }) {
       aim.x = (e.clientX / innerWidth) * 2 - 1;
       aim.y = (e.clientY / innerHeight) * 2 - 1;
     };
-    const blink = () => {
-      blinkAt = performance.now();
+    const press = () => {
+      snapAt = performance.now();
     };
     const seen = new IntersectionObserver(([entry]) => {
       onScreen = entry.isIntersecting;
@@ -115,7 +112,7 @@ export default function IrisHero({ children }: { children: ReactNode }) {
     const unsubscribe = irisColour.subscribe(request);
     addEventListener("pointermove", onMove, { passive: true });
     addEventListener("scroll", request, { passive: true });
-    section.addEventListener("click", blink);
+    section.addEventListener("click", press);
 
     return () => {
       cancelAnimationFrame(frame);
@@ -124,14 +121,14 @@ export default function IrisHero({ children }: { children: ReactNode }) {
       unsubscribe();
       removeEventListener("pointermove", onMove);
       removeEventListener("scroll", request);
-      section.removeEventListener("click", blink);
+      section.removeEventListener("click", press);
     };
   }, []);
 
   return (
     <section ref={outer} className="hero" data-road="0 25" data-shot="70 46 0 240 62 52 0">
       <div className="stage" data-gaze="Intro">
-        <div className="css-iris" aria-hidden="true" />
+        <div className="css-lens" aria-hidden="true" />
         <canvas ref={canvasRef} aria-hidden="true" />
         <div ref={pupilRef} className="pupil">{children}</div>
       </div>

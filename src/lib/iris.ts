@@ -1,4 +1,5 @@
 import { irisShader } from "./iris-shader";
+import { lensShader } from "./lens-shader";
 
 type Rgb = [number, number, number];
 const rgb = (hex: string) =>
@@ -43,21 +44,44 @@ export type Frame = {
   shineY: number;
   open: number;
   shade: number;
-  /** How far you can see through the pupil, 0 to 1. Needs a canvas made with `through`. */
+  /** Lens only: how far you can see through the glass, 0 to 1. */
   hole?: number;
+  /** Lens only: how far the engraved ring has turned, in radians. */
+  turn?: number;
 };
 
-const NAMES = ["uSize", "uCenter", "uShine", "uPupil", "uIris", "uOpen", "uShade", "uHole", "uDeep", "uLight", "uInner"] as const;
+const NAMES = ["uSize", "uCenter", "uShine", "uPupil", "uIris", "uOpen", "uShade", "uHole", "uTurn", "uDeep", "uLight", "uInner"] as const;
 
-/** Returns null when WebGL isn't available; the CSS iris behind the canvas shows instead. */
-export function createIris(canvas: HTMLCanvasElement, through = false) {
+/** A human eye. Returns null when WebGL isn't available. */
+export const createIris = (canvas: HTMLCanvasElement) => create(canvas, irisShader, false);
+
+/** A camera lens you can see through, with these words engraved around it. In a Frame, its glass is the pupil. */
+export function createLens(canvas: HTMLCanvasElement, words: string) {
+  const lens = create(canvas, lensShader, true);
+  const strip = document.createElement("canvas");
+  strip.width = 4096;
+  strip.height = 88;
+  const c = strip.getContext("2d");
+  if (!lens || !c) return null;
+  c.fillStyle = "#fff";
+  c.font = `500 43px ${getComputedStyle(canvas).fontFamily}`;
+  c.letterSpacing = "9px";
+  c.textAlign = "center";
+  c.textBaseline = "middle";
+  // Once over the top and once underneath.
+  for (const x of [0, 2048, 4096]) c.fillText(words, x, 46);
+  lens.engrave(strip);
+  return lens;
+}
+
+function create(canvas: HTMLCanvasElement, fragment: string, through: boolean) {
   const gl = canvas.getContext("webgl", { antialias: false, alpha: through });
   const program = gl?.createProgram();
   if (!gl || !program) return null;
 
   for (const [type, source] of [
     [gl.VERTEX_SHADER, "attribute vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }"],
-    [gl.FRAGMENT_SHADER, irisShader],
+    [gl.FRAGMENT_SHADER, fragment],
   ] as const) {
     const shader = gl.createShader(type);
     if (!shader) return null;
@@ -80,6 +104,14 @@ export function createIris(canvas: HTMLCanvasElement, through = false) {
   let quality = 1;
 
   return {
+    engrave(strip: HTMLCanvasElement) {
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, strip);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    },
     /** Trades sharpness for speed. */
     lowerQuality() {
       quality = Math.max(0.4, quality * 0.8);
@@ -115,6 +147,7 @@ export function createIris(canvas: HTMLCanvasElement, through = false) {
       gl.uniform1f(at.uOpen, f.open);
       gl.uniform1f(at.uShade, f.shade);
       gl.uniform1f(at.uHole, f.hole ?? 0);
+      gl.uniform1f(at.uTurn, f.turn ?? 0);
       gl.uniform3fv(at.uDeep, now[0]);
       gl.uniform3fv(at.uLight, now[1]);
       gl.uniform3fv(at.uInner, now[2]);

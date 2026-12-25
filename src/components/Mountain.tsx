@@ -15,10 +15,10 @@ export default function Mountain({ children }: { children: ReactNode }) {
       <div className="mountain">
         <div className="photo">
           <div className="scene">
-            <Image src="/images/passu-cones.jpg" alt="The road to the Passu Cones, rock spires half hidden in cloud" fill sizes="max(100vw, 100vh)" />
+            <Image src="/images/karakoram-sky.webp" alt="" fill sizes="max(100vw, 100vh)" />
             <span className="behind" aria-hidden="true">KARAKORAM</span>
-            {/* The same photo without its sky, so the clouds and peaks cover the word. */}
-            <Image className="front" src="/images/passu-front.webp" alt="" width={2000} height={1200} sizes="max(100vw, 100vh)" />
+            {/* The rest of the picture without its sky, so the mountain covers the word. */}
+            <Image className="front" src="/images/karakoram-front.webp" alt="A car on a road winding towards Nanga Parbat, from the 3D drive" width={2000} height={2000} sizes="max(100vw, 100vh)" />
           </div>
           <i style={{ background: colour, opacity: strength, mixBlendMode: "multiply" }} />
           <i style={{ background: `radial-gradient(ellipse at 50% 45%, ${colour}, transparent 65%)`, opacity: glow, mixBlendMode: "screen" }} />

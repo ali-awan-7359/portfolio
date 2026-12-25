@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { journey } from "@/journey/state";
 import { gaze, type Fixation } from "@/lib/gaze";
 import { irisColour } from "@/lib/iris";
 
@@ -73,7 +74,8 @@ export default function GazeTrail() {
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       ctx.clearRect(0, 0, width, height);
       const { fixations, visible } = gaze.get();
-      if (!visible) return;
+      // The board and the page you play with need the screen to themselves.
+      if (!visible || journey.quiet) return;
 
       const live = current && dwell() >= MIN_MS ? [{ ...current.fixation, ms: dwell() }] : [];
       const all = fixations.length || live.length ? [...fixations, ...live] : demo;

@@ -204,70 +204,70 @@ export const projects: Project[] = [
   {
     slug: "karakoram-trails",
     name: "Karakoram Trails",
-    title: "Karakoram Trails, Travel Website | Muhammad Ali Awan",
+    title: "Karakoram Trails, 3D Travel Website | Muhammad Ali Awan",
     description:
-      "How Muhammad Ali Awan built Karakoram Trails, a Next.js travel website for northern Pakistan laid out as a drive up the Karakoram Highway.",
-    lead: "A travel website laid out as a drive up the Karakoram Highway, for a guide who lives in Skardu.",
+      "How Muhammad Ali Awan built Karakoram Trails, a Next.js and Three.js travel website for northern Pakistan that you scroll through as a 3D drive up the Karakoram Highway.",
+    lead: "A travel website you drive through in 3D, up the Karakoram Highway, for a guide who lives in Skardu.",
     facts: [
       ["For", "Luqman, Karakoram Trails"],
       ["What", "Travel website and trip planner"],
-      ["Built with", "Next.js, TypeScript, Tailwind CSS, Motion"],
+      ["Built with", "Next.js, TypeScript, Three.js, Tailwind CSS"],
     ],
     links: [
-      ["Visit the site", "https://tourism-website-five-chi.vercel.app"],
+      ["Take the drive", "https://tourism-website-five-chi.vercel.app"],
       ["Code on GitHub", "https://github.com/ali-awan-7359/tourismWebsite"],
     ],
     repo: "https://github.com/ali-awan-7359/tourismWebsite",
-    tech: ["Next.js", "TypeScript", "React", "Tailwind CSS", "Motion"],
-    tryIt: "Drag the time of day, then keep scrolling to drive the road yourself.",
+    tech: ["Next.js", "TypeScript", "React", "Three.js", "Tailwind CSS"],
+    tryIt: "Drag the time of day, then keep scrolling to drive a flat version of the road.",
     sections: [
       {
         heading: "The road is the layout",
         body: (
           <>
             <p>
-              Scrolling drives a small black Prado up the highway, from Skardu to the Chinese border. The five stops along
-              the way are the places Luqman takes people.
+              Scrolling drives a small black Prado up the highway from Raikot Bridge. Each place Luqman takes people is a
+              stop beside the road, with its own land, light and time of day.
             </p>
             <p>
-              The drive above is a version I made for this portfolio. On the real site the road runs down the page, between
-              the photos and the words.
+              The map above is a version I made for this portfolio. The real site has one like it for browsers
+              without 3D, and for people who&rsquo;ve asked their device for less movement.
             </p>
           </>
         ),
       },
       {
-        heading: "It draws itself",
+        heading: "The road forks",
+        body: (
+          <>
+            <p>
+              Near Jaglot the car stops and waits for you to choose: north through Hunza to Khunjerab Pass, or east
+              through Skardu, Deosai and Shigar to a second fork, for Khaplu or Kharmang.
+            </p>
+            <p>
+              That makes three complete worlds. They match exactly up to the fork where they part and for about 500 meters
+              past it, and a ridge hides the rest, so nothing jumps when you pick a road. The one you&rsquo;re most likely
+              to pick is built ahead of time, a few milliseconds in each frame.
+            </p>
+          </>
+        ),
+      },
+      {
+        heading: "The mountains are real",
         body: (
           <p>
-            The road isn&rsquo;t an image. The page measures where each stop has landed, then draws a curve through them,
-            so it still fits on a phone or when a new place is added. The car follows the curve, turns with the bends,
-            and eases in so it seems to brake when you stop scrolling.
+            Nanga Parbat, Rakaposhi and the Passu Cones take their shapes from public elevation data. A script cuts out
+            each one the way you&rsquo;d see it from its stop and saves it as a small grid of heights, which the page folds
+            into the mountain. Elevation data smooths away thin needles, so the page sharpens the Passu Cones again.
           </p>
         ),
       },
       {
-        heading: "Every stop has its own ground",
-        body: (
-          <>
-            <p>
-              Dunes at Skardu, pines and tents at Fairy Meadows, blossom and goats in Hunza, rock at Passu. By Khunjerab
-              it&rsquo;s night, it&rsquo;s snowing and the headlights are on.
-            </p>
-            <p>
-              None of it is placed by hand. The code throws trees and rocks at the land and keeps only the ones that miss
-              the road, the river, the text and each other. The randomness starts from a fixed number, so the landscape is
-              the same on every visit.
-            </p>
-          </>
-        ),
-      },
-      {
-        heading: "A title behind the weather",
+        heading: "A title behind the mountain",
         body: (
           <p>
-            The name stands behind the clouds and peaks. It&rsquo;s the same photo used twice: once whole, and once on
-            top with the sky removed. The title sits between them and sinks as you scroll.
+            The name stands between the sky and the peaks. The opening is one scene from the 3D world saved as two
+            pictures, the sky and everything in front of it, with the title in between.
           </p>
         ),
       },

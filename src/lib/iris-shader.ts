@@ -2,7 +2,7 @@
 export const irisShader = /* glsl */ `
 precision highp float;
 uniform vec2 uSize, uCenter, uShine;
-uniform float uPupil, uIris, uOpen, uShade, uHole;
+uniform float uPupil, uIris, uOpen, uShade;
 uniform vec3 uDeep, uLight, uInner;
 
 float hash(vec3 p) {
@@ -38,13 +38,11 @@ void main() {
   float r = max(length(p), 0.001);
   vec2 dir = p / r;
   float pupil = uPupil * (1.0 + 0.02 * (noise(vec3(dir * 5.0, 2.0)) - 0.5));
-  // Most of the zoom is plain black, so leave early.
-  float solid = 1.0 - uHole * mix(1.0, 0.45, uShade * smoothstep(0.55, 1.0, r / pupil));
   float up = gl_FragCoord.y / uSize.y;
   // Eyelids: two arcs that meet in the middle.
   float x = gl_FragCoord.x / uSize.x * 2.0 - 1.0;
   float lids = smoothstep(0.0, 0.05, uOpen * 0.84 * (1.0 - 0.35 * x * x) - abs(up - 0.5));
-  if (r < pupil * 0.98 - 2.0) { float a = mix(1.0, solid, lids); gl_FragColor = vec4(vec3(0.0196) * a, a); return; }
+  if (r < pupil * 0.98 - 2.0) { gl_FragColor = vec4(vec3(0.0196), 1.0); return; }
   float t = clamp((r - pupil) / (uIris - pupil), 0.0, 1.0);
 
   float f = strands(dir, t);
@@ -85,8 +83,8 @@ void main() {
 
   col *= mix(1.0, 0.16, uShade * smoothstep(0.62, 1.0, up));
   col += (hash(vec3(gl_FragCoord.xy, 1.0)) - 0.5) * 0.018;
-  col = mix(vec3(0.0196) * solid, col, outside);
+  col = mix(vec3(0.0196), col, outside);
 
   col = mix(vec3(0.0196), col, lids);
-  gl_FragColor = vec4(col, mix(1.0, mix(solid, 1.0, outside), lids));
+  gl_FragColor = vec4(col, 1.0);
 }`;

@@ -4,12 +4,13 @@ import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { clamp, land, LENGTH, mix, noise, riverD, roadX, roadY, smooth, STOPS, zones } from "./route";
+import type { Moment, Place, View } from "./place";
 
 const colour = (hex: string) => new THREE.Color(hex);
 const at = (s: number, d = 0, up = 0) => new THREE.Vector3(roadX(s) + d, (d ? land(d, s) : roadY(s)) + up, -s);
 
 /** Same seed, same landscape, on every visit. */
-function seeded(seed: number) {
+export function seeded(seed: number) {
   return () => {
     seed = (seed + 0x6d2b79f5) | 0;
     let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
@@ -50,8 +51,8 @@ function blend(list: THREE.Color[], shares: number[]) {
   return out;
 }
 
-/** Radius of the moon's pupil. */
-const PUPIL = 66;
+/** Radius of the moon. */
+const MOON = 66;
 
 const ACROSS = 150;
 const REACH = 520;
@@ -177,7 +178,7 @@ function ribbon(width: number, d: (s: number) => number, y: (s: number) => numbe
   return new THREE.Mesh(geometry, material);
 }
 
-function paint(w: number, h: number, draw: (c: CanvasRenderingContext2D) => void) {
+export function paint(w: number, h: number, draw: (c: CanvasRenderingContext2D) => void) {
   const canvas = document.createElement("canvas");
   canvas.width = w;
   canvas.height = h;
@@ -189,7 +190,7 @@ function paint(w: number, h: number, draw: (c: CanvasRenderingContext2D) => void
   return texture;
 }
 
-function prado(reflections: THREE.Texture) {
+export function prado(reflections: THREE.Texture) {
   const car = new THREE.Group();
   const shine = { envMap: reflections };
   const body = new THREE.MeshPhysicalMaterial({ ...shine, color: "#14161b", roughness: 0.34, metalness: 0.6, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 1.1 });
@@ -578,7 +579,7 @@ export type Shot = {
   light: number;
   /** How solid the name is. */
   title: number;
-  /** Puts the moon's pupil at this spot on the screen, with this radius, as weight goes to 1. */
+  /** Puts the moon at this spot on the screen, with this radius, as weight goes to 1. */
   moon?: { x: number; y: number; radius: number; weight: number; wide: number };
   s: number; back: number; up: number; side: number; look: number; lift: number; fov: number;
   /** Slides the whole picture sideways, as a share of its width, to clear room for words. */
@@ -589,7 +590,7 @@ export type World = Awaited<ReturnType<typeof createWorld>>;
 /** Lets the page breathe between heavy steps. */
 const pause = () => new Promise((done) => setTimeout(done));
 
-export async function createWorld(canvas: HTMLCanvasElement, moonImage: string) {
+export async function createWorld(canvas: HTMLCanvasElement) {
   await document.fonts.ready;
   const small = Math.min(innerWidth, innerHeight) < 700;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
@@ -690,16 +691,15 @@ export async function createWorld(canvas: HTMLCanvasElement, moonImage: string) 
   name.position.set(nameAt.x - 8, nameAt.y + 98, nameAt.z);
   scene.add(name);
 
-  // The moon over the pass is the eye.
-  const moonMap = new THREE.TextureLoader().load(moonImage);
+  // The moon over the pass comes down to be the send button.
+  const moonMap = new THREE.TextureLoader().load("/images/moon.webp");
   moonMap.colorSpace = THREE.SRGBColorSpace;
   const moon = new THREE.Group();
   const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: paint(256, 256, (c) => { const g = c.createRadialGradient(128, 128, 40, 128, 128, 128); g.addColorStop(0, "rgba(190,225,255,.55)"); g.addColorStop(0.35, "rgba(150,190,255,.16)"); g.addColorStop(1, "rgba(120,160,255,0)"); c.fillStyle = g; c.fillRect(0, 0, 256, 256); }), transparent: true, depthWrite: false, fog: false, blending: THREE.AdditiveBlending }));
-  halo.scale.setScalar(560);
-  const disc = new THREE.Mesh(new THREE.CircleGeometry(PUPIL, 96), new THREE.MeshBasicMaterial({ color: "#04060c", fog: false, transparent: true, depthWrite: false }));
-  const ring = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshBasicMaterial({ map: moonMap, transparent: true, depthWrite: false, fog: false, color: new THREE.Color(1.7, 1.7, 1.7) }));
-  halo.renderOrder = 1; ring.renderOrder = 2; disc.renderOrder = 3;
-  moon.add(halo, disc, ring);
+  halo.scale.setScalar(300);
+  const disc = new THREE.Mesh(new THREE.PlaneGeometry(MOON * 2, MOON * 2), new THREE.MeshBasicMaterial({ map: moonMap, transparent: true, depthWrite: false, fog: false }));
+  halo.renderOrder = 1; disc.renderOrder = 2;
+  moon.add(halo, disc);
   const pass = at(LENGTH + 420);
   moon.position.set(pass.x + 30, pass.y + 330, pass.z - 260);
   scene.add(moon);
@@ -721,7 +721,8 @@ export async function createWorld(canvas: HTMLCanvasElement, moonImage: string) 
   const target = new THREE.WebGLRenderTarget(2, 2, { type: THREE.HalfFloatType, samples: 4 });
   const film = new EffectComposer(renderer, target);
   const bloom = new UnrealBloomPass(new THREE.Vector2(2, 2), 0.34, 0.7, 0.92);
-  film.addPass(new RenderPass(scene, camera));
+  const lens = new RenderPass(scene, camera);
+  film.addPass(lens);
   film.addPass(bloom);
   film.addPass(new OutputPass());
 
@@ -731,27 +732,56 @@ export async function createWorld(canvas: HTMLCanvasElement, moonImage: string) 
   bloom.enabled = !small;
   const look = new THREE.Vector3(), eye = new THREE.Vector3();
 
+  const places = new Map<string, Place>();
+  /** Follows the size of the window. */
+  const fit = () => {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    const size = renderer.getSize(new THREE.Vector2());
+    if (size.x !== w || size.y !== h || renderer.getPixelRatio() !== ratio) {
+      renderer.setPixelRatio(ratio);
+      renderer.setSize(w, h, false);
+      film.setPixelRatio(ratio);
+      film.setSize(w, h);
+    }
+    return [w, h];
+  };
+
   const world = {
+    /** Builds another world, while this one is being looked at. */
+    async open(name: string) {
+      if (places.has(name)) return;
+      const build = name === "chess" ? (await import("./chess")).createChess : name === "gaze" ? (await import("./gaze")).createGaze : (await import("./karakoram")).createKarakoram;
+      const place = await build(renderer, small);
+      // Draw it once out of sight, so the graphics card has everything before the first blink.
+      place.update({ go: 0, eye: [0, 120, 200], look: [0, 0, 0], fov: 70, play: 0 }, { time: 0, mouse: { x: 0, y: 0 }, w: 64, h: 64, ratio: 1, calm: true });
+      const aside = new THREE.WebGLRenderTarget(64, 64, { type: THREE.HalfFloatType, samples: 4 });
+      renderer.setRenderTarget(aside);
+      renderer.render(place.scene, place.camera);
+      renderer.setRenderTarget(null);
+      aside.dispose();
+      places.set(name, place);
+    },
+    drawPlace(name: string, view: View, moment: Pick<Moment, "time" | "mouse" | "calm">) {
+      const place = places.get(name);
+      if (!place) return;
+      const [w, h] = fit();
+      place.update(view, { ...moment, w, h, ratio });
+      lens.scene = place.scene;
+      lens.camera = place.camera;
+      film.render();
+    },
+    /** A CSS matrix that lays a flat element of this size over the thing it stands for. */
+    overlay: (name: string, width: number, height: number) => places.get(name)?.overlay(width, height, canvas.clientWidth, canvas.clientHeight),
+    pick: (x: number, y: number) => places.get("chess")?.pick?.(x / canvas.clientWidth, y / canvas.clientHeight) ?? null,
     lowerQuality() {
       if (bloom.enabled) bloom.enabled = false;
       else ratio = Math.max(0.55, ratio * 0.8);
     },
-    recolour(url: string) {
-      new THREE.TextureLoader().load(url, (next) => {
-        next.colorSpace = THREE.SRGBColorSpace;
-        ring.material.map?.dispose();
-        ring.material.map = next;
-      });
+    recolour() {
+      places.forEach((place) => place.recolour());
     },
     draw(shot: Shot, time: number, mouse: { x: number; y: number }) {
-      const w = canvas.clientWidth, h = canvas.clientHeight;
-      const size = renderer.getSize(new THREE.Vector2());
-      if (size.x !== w || size.y !== h || renderer.getPixelRatio() !== ratio) {
-        renderer.setPixelRatio(ratio);
-        renderer.setSize(w, h, false);
-        film.setPixelRatio(ratio);
-        film.setSize(w, h);
-      }
+      const [w, h] = fit();
       const { s } = shot;
       const light = lightAt(shot.light);
       uniforms.top.value.copy(light.top);
@@ -790,7 +820,7 @@ export async function createWorld(canvas: HTMLCanvasElement, moonImage: string) 
       const pull = shot.moon?.weight ?? 0;
       if (shot.moon) {
         look.lerp(moon.position, pull);
-        const close = THREE.MathUtils.radToDeg(2 * Math.atan(((PUPIL / eye.distanceTo(moon.position)) * h) / 2 / shot.moon.radius));
+        const close = THREE.MathUtils.radToDeg(2 * Math.atan(((MOON / eye.distanceTo(moon.position)) * h) / 2 / shot.moon.radius));
         camera.fov = mix(camera.fov, close, pull);
       }
       const pan = -shot.pan * w * (1 - narrow);
@@ -815,6 +845,8 @@ export async function createWorld(canvas: HTMLCanvasElement, moonImage: string) 
       face.opacity = edge.opacity = shot.title * (1 - smooth(110, 200, s));
       name.scale.setScalar(1 - 0.42 * narrow);
       name.visible = s < 200 && shot.title > 0;
+      lens.scene = scene;
+      lens.camera = camera;
       film.render();
     },
     dispose() {

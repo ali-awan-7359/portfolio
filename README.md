@@ -15,7 +15,7 @@ The personal portfolio of **Muhammad Ali Awan**, full-stack developer.
 
 </div>
 
-My final year project tracked eyes through a webcam to help detect dyslexia, so this site opens on an eye. The iris is drawn live by a WebGL shader, and scrolling takes you through the pupil into one long 3D drive up a mountain valley, from dawn to moonlight.
+My final year project tracked eyes through a webcam to help detect dyslexia, so this site opens on a camera lens. It's drawn live by a WebGL shader, and scrolling takes you through the glass into one long 3D drive up a mountain valley, from dawn to moonlight.
 
 The page also borrows the way eye-tracking studies draw reading. Your cursor stands in for your eyes: each pause leaves a circle, and at the end the page shows you how you read it. The trail never leaves your browser.
 
@@ -23,19 +23,19 @@ The page also borrows the way eye-tracking studies draw reading. Your cursor sta
 
 | Section | Interaction |
 | --- | --- |
-| Opening | An iris that follows you, blinks when clicked and dilates as you scroll |
-| Whole page | A live reading trail, and four eye colours that set the accent |
-| Gaze | Read a paragraph with your cursor or finger and watch the heat build, then make the webcam less accurate |
+| Opening | A lens whose engraved ring turns with your cursor, and whose shutter snaps when you click |
+| Whole page | A live reading trail, and four colours that set the accent |
+| 4 Pawn Puzzle | Play it on a giant stone board under the northern lights, or watch the shortest solution (25 moves) |
+| Gaze | Step up to a wall of text, read a paragraph with your cursor or finger and watch the heat build, then make the webcam less accurate |
 | Dyslexia project | An eye that follows you, calls left, center or right, and blinks |
-| Karakoram Trails | Move the sun over the photo and the whole 3D valley |
-| 4 Pawn Puzzle | Play it, or watch the shortest solution (25 moves) |
-| Contact | Build a message from tappable words, then press the moon to send it on WhatsApp |
+| Karakoram Trails | Drive towards the real shape of Nanga Parbat, and move the sun over it |
+| Contact | Build a message from tappable words, then press the moon beside it to send it on WhatsApp |
 
 ## Pages
 
 | Address | What's there |
 | --- | --- |
-| `/` | The eye, experience, projects, skills and contact |
+| `/` | The lens, projects, experience, skills and contact |
 | `/about` | A longer introduction |
 | `/cv` | The CV, which is also what gets printed to `public/Muhammad-Ali-Awan-CV.pdf` |
 | `/work/...` | How each of the four projects was built, with its demo |
@@ -73,7 +73,7 @@ src/
 ├── components/    The reading trail and the project demos
 ├── journey/       The 3D road, valley and camera
 ├── data/          Resume and case studies: edit these to update the content
-└── lib/           Iris shader, trail storage, puzzle rules, heatmap maths and search details
+└── lib/           Lens and iris shaders, trail storage, puzzle rules, heatmap maths and search details
 tests/             Puzzle and heatmap tests
 ```
 

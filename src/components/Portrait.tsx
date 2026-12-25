@@ -1,16 +1,13 @@
-"use client";
-
 import Image from "next/image";
-import { useSyncExternalStore } from "react";
-import { irisColour, IRISES } from "@/lib/iris";
 
-/** Ali, seen in the pupil of whichever eye the visitor picked. */
+/** Ali, held in the focus corners of a viewfinder. */
 export default function Portrait() {
-  const chosen = useSyncExternalStore(irisColour.subscribe, irisColour.get, irisColour.getServer);
   return (
     <div className="portrait">
-      <Image src="/images/ali-awan.jpg" alt="Muhammad Ali Awan in a dark suit and sunglasses, looking to one side" width={900} height={900} sizes="(max-width: 860px) 60vw, 380px" />
-      <Image className="ring" src={`/iris/${IRISES[chosen].name.toLowerCase()}.webp`} alt="" width={800} height={800} sizes="(max-width: 860px) 90vw, 560px" />
+      <div>
+        <Image src="/images/ali-awan-portrait.jpg" alt="Muhammad Ali Awan in a dark suit and sunglasses, looking to one side" width={1200} height={1500} sizes="(max-width: 860px) 90vw, 520px" />
+      </div>
+      <i /><i /><i /><i />
     </div>
   );
 }

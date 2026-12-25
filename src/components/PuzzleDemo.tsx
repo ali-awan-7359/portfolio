@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useReducer } from "react";
+import { useEffect, useReducer, useRef } from "react";
 import PieceIcon from "@/components/PieceIcon";
+import { journey } from "@/journey/state";
 import { isGap, legalMoves, move, pawnsLeft, SOLUTION, squareName, START, type Board, type Piece } from "@/lib/puzzle";
 
 type Move = readonly [from: number, to: number];
@@ -77,6 +78,41 @@ export default function PuzzleDemo() {
     return () => clearTimeout(timer);
   }, [playing, moves.length]);
 
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const board = boardAfter(moves);
+    journey.game = {
+      pieces: piecesAfter(moves).map(({ id, square, taken }) => ({ id, square, taken })),
+      selected,
+      targets: selected === null ? [] : legalMoves(board, selected),
+    };
+    journey.redraw();
+  }, [moves, selected]);
+
+  // On the giant board, a click on a tall piece means that piece, not the square behind it.
+  useEffect(() => {
+    const stage = ref.current?.closest(".scene-stage");
+    if (!stage) return;
+    const press = (e: Event) => {
+      if (!(e instanceof MouseEvent) || !e.detail || !journey.pick) return;
+      if (e.target instanceof Element && e.target.closest(".controls, a")) return;
+      const square = journey.pick(e.clientX, e.clientY);
+      if (square === null) return;
+      e.stopPropagation();
+      dispatch({ type: "press", square });
+    };
+    // Reaching the board by keyboard brings it into view.
+    const arrive = () => {
+      if (!journey.pick) stage.parentElement?.scrollIntoView({ block: "center" });
+    };
+    stage.addEventListener("click", press, true);
+    stage.addEventListener("focusin", arrive);
+    return () => {
+      stage.removeEventListener("click", press, true);
+      stage.removeEventListener("focusin", arrive);
+    };
+  }, []);
+
   let status = `${moves.length} moves, ${left} ${left === 1 ? "pawn" : "pawns"} left`;
   if (left === 0) {
     status = moves.length === SOLUTION.length
@@ -85,7 +121,7 @@ export default function PuzzleDemo() {
   }
 
   return (
-    <div className="puzzle">
+    <div ref={ref} className="puzzle">
       <div className="board" role="group" aria-label="4 Pawn Puzzle board">
         {board.map((piece, i) => {
           if (isGap(i)) return <span key={i} />;
