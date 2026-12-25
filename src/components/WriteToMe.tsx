@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import CopyEmail from "@/components/CopyEmail";
 import { contact } from "@/data/resume";
+import { journey } from "@/journey/state";
 import { createIris, irisColour } from "@/lib/iris";
 
 const WORDS = [
@@ -28,6 +29,7 @@ export default function WriteToMe() {
     const canvas = canvasRef.current;
     const send = sendRef.current;
     if (!stage || !canvas || !send) return;
+    journey.button = send;
     const iris = createIris(canvas);
     if (!iris) {
       canvas.hidden = true;
@@ -43,6 +45,12 @@ export default function WriteToMe() {
 
     const draw = (time: number) => {
       frame = 0;
+      if (journey.on) {
+        // The moon in the valley is the eye instead.
+        send.style.transform = "";
+        if (onScreen && !calm) request();
+        return;
+      }
       const w = canvas.clientWidth;
       const h = canvas.clientHeight;
       const box = stage.getBoundingClientRect();
@@ -96,6 +104,7 @@ export default function WriteToMe() {
     addEventListener("pointermove", onMove, { passive: true });
     addEventListener("pointerdown", onMove, { passive: true });
     return () => {
+      journey.button = null;
       cancelAnimationFrame(frame);
       seen.disconnect();
       resize.disconnect();
@@ -123,10 +132,10 @@ export default function WriteToMe() {
   );
 
   return (
-    <div className="write">
+    <div className="write" data-road="2540 2650" data-shot="20 4 -2 120 40 56 0.2 0.75 0">
       <div className="wrap">
         <h2>Your turn to write</h2>
-        <p>Tap the underlined words until it sounds like you, then press the pupil. It opens WhatsApp, where I&rsquo;m quickest to reach.</p>
+        <p>Tap the underlined words until it sounds like you, then press the pupil of the moon. It opens WhatsApp, where I&rsquo;m quickest to reach.</p>
         <p className="message">
           Hi Ali, I&rsquo;m {word(0)}. I&rsquo;d like to talk about {word(1)}. {word(2)}
         </p>

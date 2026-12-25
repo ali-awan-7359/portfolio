@@ -60,6 +60,10 @@ const NAMES: Record<Piece, string> = {
   wn: "white knight",
 };
 
+const Icon = ({ d, solid }: { d: string; solid?: boolean }) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" fill={solid ? "currentColor" : "none"} stroke="currentColor" strokeWidth={solid ? 1 : 2} strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>
+);
+
 export default function PuzzleDemo() {
   const [state, dispatch] = useReducer(reducer, fresh);
   const { moves, selected, playing } = state;
@@ -109,13 +113,21 @@ export default function PuzzleDemo() {
           </span>
         ))}
       </div>
-      <div className="puzzle-side">
-        <p className="status" aria-live={playing ? "off" : "polite"}>{status}</p>
-        <button type="button" className="button" onClick={() => dispatch({ type: playing ? "stop" : "solve" })}>
-          {playing ? "Stop" : "Show me how"}
+      {/* The score sits in the missing row, and the controls in the three missing squares. */}
+      <p className="score" aria-live={playing ? "off" : "polite"}>{status}</p>
+      <div className="controls">
+        <button type="button" onClick={() => dispatch({ type: playing ? "stop" : "solve" })}>
+          <Icon d={playing ? "M7 6h3.5v12H7zM13.5 6H17v12h-3.5z" : "M8 5l11 7-11 7z"} solid />
+          {playing ? "Stop" : "Show me"}
         </button>
-        <button type="button" className="link" disabled={!moves.length || playing} onClick={() => dispatch({ type: "undo" })}>Undo</button>
-        <button type="button" className="link" disabled={!moves.length} onClick={() => dispatch({ type: "reset" })}>Reset</button>
+        <button type="button" disabled={!moves.length || playing} onClick={() => dispatch({ type: "undo" })}>
+          <Icon d="M9 7L4 12l5 5M4 12h10a5 5 0 0 1 0 10" />
+          Undo
+        </button>
+        <button type="button" disabled={!moves.length} onClick={() => dispatch({ type: "reset" })}>
+          <Icon d="M19 12a7 7 0 1 1-2.2-5.1M17.5 3v4.5H13" />
+          Reset
+        </button>
       </div>
     </div>
   );

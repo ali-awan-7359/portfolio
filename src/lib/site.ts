@@ -10,7 +10,7 @@ export const site = {
   updated: "2026-12-25",
 };
 
-const shareImage = { url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "Muhammad Ali Awan's name inside the pupil of a green and gold eye" };
+const shareImage = { url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "Ali Awan's name among the peaks of a valley at dawn, seen through a pupil" };
 
 /** Everything a page needs for search results and link previews. */
 export function pageMetadata(page: { path: string; title: string; description: string; image?: { url: string; alt: string } }): Metadata {

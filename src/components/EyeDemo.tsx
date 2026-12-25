@@ -86,10 +86,10 @@ export default function EyeDemo() {
         <canvas ref={canvasRef} aria-hidden="true" />
         <svg viewBox="0 0 400 260" aria-hidden="true">
           {shut ? (
-            <path d="M20 130 C110 212 290 212 380 130" fill="none" stroke="#050505" strokeWidth="3" strokeLinecap="round" />
+            <path d="M20 130 C110 212 290 212 380 130" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
           ) : (
             <>
-              <path d={LIDS} fill="none" stroke="#050505" strokeWidth="1.5" strokeLinejoin="round" />
+              <path d={LIDS} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
               <polygon points={LANDMARKS.join(" ")} fill="none" stroke="var(--gaze)" strokeWidth="1" strokeDasharray="4 4" />
               {LANDMARKS.map(([x, y]) => (
                 <circle key={`${x}-${y}`} cx={x} cy={y} r="4.5" fill="#fff" stroke="var(--gaze)" strokeWidth="2.5" />

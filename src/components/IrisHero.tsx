@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { journey } from "@/journey/state";
 import { createIris, irisColour } from "@/lib/iris";
 
 const OPENING = 1900;
@@ -18,7 +19,7 @@ export default function IrisHero({ children }: { children: ReactNode }) {
     const canvas = canvasRef.current;
     const text = pupilRef.current;
     if (!section || !canvas || !text) return;
-    const iris = createIris(canvas);
+    const iris = createIris(canvas, true);
     if (!iris) {
       canvas.hidden = true;
       return;
@@ -31,6 +32,7 @@ export default function IrisHero({ children }: { children: ReactNode }) {
     let onScreen = true;
     let last = 0;
     let slowFrames = 0;
+    let seenThrough = 0;
     const aim = { x: 0, y: 0 };
     const look = { x: 0, y: 0 };
 
@@ -67,6 +69,9 @@ export default function IrisHero({ children }: { children: ReactNode }) {
         else blinkAt = time + 6000 + Math.random() * 7000;
       }
 
+      // The valley waits on the other side of the pupil.
+      seenThrough += ((journey.on ? 1 : 0) - seenThrough) * (calm ? 1 : 0.035);
+      journey.title = clamp((scroll - 0.3) / 0.25);
       iris.draw(
         {
           x: w / 2 + x,
@@ -77,11 +82,12 @@ export default function IrisHero({ children }: { children: ReactNode }) {
           shineY: (-0.27 * h - y * 1.6) * zoom,
           open,
           shade: 1 - scroll,
+          hole: seenThrough * (0.52 + 0.48 * clamp((scroll - 0.12) / 0.3)),
         },
         calm,
       );
       text.style.transform = `translate(${x}px, ${y}px) scale(${1 + scroll * 0.25})`;
-      text.style.opacity = String(1 - clamp((scroll - 0.45) / 0.4));
+      text.style.opacity = String(1 - clamp((scroll - 0.22) / 0.25));
       if (onScreen && !calm) request();
     };
     const request = () => {
@@ -120,7 +126,7 @@ export default function IrisHero({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <section ref={outer} className="hero">
+    <section ref={outer} className="hero" data-road="0 25" data-shot="70 46 0 240 62 52 0">
       <div className="stage" data-gaze="Intro">
         <div className="css-iris" aria-hidden="true" />
         <canvas ref={canvasRef} aria-hidden="true" />

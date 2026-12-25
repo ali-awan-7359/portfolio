@@ -1,26 +1,28 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import Experience from "@/components/Experience";
+import Daylight from "@/components/Daylight";
 import EyeDemo from "@/components/EyeDemo";
 import GazeTrail from "@/components/GazeTrail";
 import Hiring from "@/components/Hiring";
 import IrisHero from "@/components/IrisHero";
+import Journey from "@/components/Journey";
 import JsonLd from "@/components/JsonLd";
-import Mountain from "@/components/Mountain";
 import PageTransition from "@/components/PageTransition";
 import PuzzleDemo from "@/components/PuzzleDemo";
 import ReadingReport from "@/components/ReadingReport";
 import SiteHeader from "@/components/SiteHeader";
 import Skills from "@/components/Skills";
+import Stop from "@/components/Stop";
 import TrailToggle from "@/components/TrailToggle";
 import WriteToMe from "@/components/WriteToMe";
 import { pageMetadata, person, site, website } from "@/lib/site";
 
 export const metadata = pageMetadata({ path: "/", title: site.title, description: site.description });
 
-function Project(props: { lane: string; slug: string; title: string; links: [string, string][]; demo: ReactNode; children: ReactNode }) {
+function Project(props: { lane: string; road: string; shot: string; slug: string; title: string; links: [string, string][]; demo: ReactNode; children: ReactNode }) {
   return (
-    <article className="project wrap" data-gaze={props.lane}>
+    <article className="project wrap" data-gaze={props.lane} data-road={props.road} data-shot={props.shot}>
       <div className="about">
         <h3>{props.title}</h3>
         {props.children}
@@ -42,16 +44,19 @@ export default function Home() {
       <SiteHeader />
 
       <main id="top">
+        <Journey>
         <IrisHero>
           <h1>
-            I&rsquo;m <span data-example="1500">Ali</span>. I build{" "}
+            I&rsquo;m <span data-example="1500">Ali Awan</span>. I build{" "}
             <span data-example="600">full-stack</span> web apps, and I once taught a{" "}
             <span data-example="2400">webcam</span> to follow{" "}
             <span data-example="1000">eyes</span>.
           </h1>
         </IrisHero>
 
-        <section className="black wrap intro" data-gaze="About me">
+        <Stop road="25 130" shot="30 14 -4 110 30 52 0" />
+
+        <section className="black wrap intro" data-gaze="About me" data-road="130 230" data-shot="17 6 -5 50 8 50 0 0.95 0">
           <p>
             I&rsquo;m Muhammad Ali Awan, a software engineer at Vereon Nexus, working in TypeScript, Next.js and Kotlin.
             Before that I built AI tools, ran projects and spent a year in the US as an exchange student.
@@ -65,18 +70,23 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="experience" className="black wrap band" data-gaze="Experience">
-          <h2>Where I&rsquo;ve been</h2>
+        <Stop id="experience" title="Where I&rsquo;ve been" road="230 640" shot="20 7 -6 50 7 50 0" />
+
+        <section className="black wrap band" data-gaze="Experience" data-road="640 800" data-shot="21 8 -7 45 7 50 0 1 0">
           <Experience />
         </section>
 
+        <Stop id="hiring" title="Hiring? Look here." road="800 1190" shot="16 6 -4 40 3 50 0" />
+
         <Hiring />
 
-        <section id="work" className="white" aria-labelledby="work-title">
-          <h2 id="work-title" className="wrap">Things I&rsquo;ve made</h2>
+        <Stop id="work" title="Things I&rsquo;ve made" road="1400 1800" shot="24 7 -6 90 22 56 0" />
 
+        <section className="black">
           <Project
             lane="Dyslexia project"
+            road="1800 1870"
+            shot="24 9 5 110 34 58 0 0.62 0.22"
             slug="dyslexia-eye-tracking"
             title="Spotting dyslexia with a webcam"
             links={[["Early gaze-tracking script", "https://github.com/ali-awan-7359/eyegazeFYP"]]}
@@ -92,22 +102,32 @@ export default function Home() {
             </p>
           </Project>
 
-          <Mountain>
-            <h3>Karakoram Trails</h3>
+          <Project
+            lane="Karakoram Trails"
+            road="1870 1950"
+            shot="26 9 3 130 44 60 0 0 0.72"
+            slug="karakoram-trails"
+            title="Karakoram Trails"
+            links={[
+              ["Visit the site", "https://tourism-website-five-chi.vercel.app"],
+              ["Code", "https://github.com/ali-awan-7359/tourismWebsite"],
+            ]}
+            demo={<Daylight />}
+          >
             <p>
-              A website for Luqman, who runs trips through northern Pakistan from Skardu. Scrolling drives a car up the
-              Karakoram Highway through five stops, and a planner turns your choices into a WhatsApp message he can answer.
-              Keep going to try the road.
+              The road you&rsquo;re on is the Karakoram Highway. I first built it for Luqman, who runs trips through
+              northern Pakistan from Skardu. On his site, scrolling drives a car up it through five stops.
             </p>
-            <p className="links">
-              <Link href="/work/karakoram-trails" transitionTypes={["pupil"]}>How I built it</Link>
-              <a href="https://tourism-website-five-chi.vercel.app">Visit the site</a>
-              <a href="https://github.com/ali-awan-7359/tourismWebsite">Code</a>
+            <p>
+              A planner then turns your choices into a WhatsApp message he can answer. The photo is the real
+              place, the valley behind it is mine, and the slider moves the sun over both.
             </p>
-          </Mountain>
+          </Project>
 
           <Project
             lane="4 Pawn Puzzle"
+            road="1950 2040"
+            shot="24 9 5 110 34 58 0 0.62 0.22"
             slug="4-pawn-puzzle"
             title="4 Pawn Puzzle"
             links={[
@@ -127,17 +147,19 @@ export default function Home() {
           </Project>
         </section>
 
-        <section className="black wrap band" data-gaze="Skills">
-          <h2>What I work with</h2>
+        <Stop title="What I work with" road="2040 2330" shot="22 7 -3 60 12 52 0.12" />
+
+        <section className="black wrap band" data-gaze="Skills" data-road="2330 2440" data-shot="21 7 -2 60 16 52 0.2 0.95 0">
           <Skills />
         </section>
 
         <section id="contact" className="contact black" data-gaze="Contact">
-          <div className="wrap">
+          <div className="wrap band" data-road="2440 2540" data-shot="20 5 -2 90 26 54 0.21 0.95 0">
             <ReadingReport />
           </div>
           <WriteToMe />
         </section>
+        </Journey>
       </main>
       <GazeTrail />
     </PageTransition>

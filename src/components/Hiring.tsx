@@ -4,11 +4,10 @@ import { contact, cvFile } from "@/data/resume";
 
 export default function Hiring() {
   return (
-    <section id="hiring" className="hire" data-gaze="Hiring">
+    <section className="hire black" data-gaze="Hiring" data-road="1190 1400" data-shot="26 9 5 80 14 50 -0.08 0 0.9">
       <div className="wrap">
         <Portrait />
         <div>
-          <h2>Hiring? Look here.</h2>
           <p>I&rsquo;m a full-stack software engineer in Islamabad, and I&rsquo;ve built web apps professionally since 2023.</p>
           <dl>
             <div>

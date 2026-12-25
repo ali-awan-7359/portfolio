@@ -43,13 +43,15 @@ export type Frame = {
   shineY: number;
   open: number;
   shade: number;
+  /** How far you can see through the pupil, 0 to 1. Needs a canvas made with `through`. */
+  hole?: number;
 };
 
-const NAMES = ["uSize", "uCenter", "uShine", "uPupil", "uIris", "uOpen", "uShade", "uDeep", "uLight", "uInner"] as const;
+const NAMES = ["uSize", "uCenter", "uShine", "uPupil", "uIris", "uOpen", "uShade", "uHole", "uDeep", "uLight", "uInner"] as const;
 
 /** Returns null when WebGL isn't available; the CSS iris behind the canvas shows instead. */
-export function createIris(canvas: HTMLCanvasElement) {
-  const gl = canvas.getContext("webgl", { antialias: false, alpha: false });
+export function createIris(canvas: HTMLCanvasElement, through = false) {
+  const gl = canvas.getContext("webgl", { antialias: false, alpha: through });
   const program = gl?.createProgram();
   if (!gl || !program) return null;
 
@@ -112,6 +114,7 @@ export function createIris(canvas: HTMLCanvasElement) {
       gl.uniform1f(at.uIris, f.iris * ratio);
       gl.uniform1f(at.uOpen, f.open);
       gl.uniform1f(at.uShade, f.shade);
+      gl.uniform1f(at.uHole, f.hole ?? 0);
       gl.uniform3fv(at.uDeep, now[0]);
       gl.uniform3fv(at.uLight, now[1]);
       gl.uniform3fv(at.uInner, now[2]);
