@@ -13,11 +13,13 @@ export default function LensHero({ children }: { children: ReactNode }) {
   const outer = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pupilRef = useRef<HTMLDivElement>(null);
+  const cueRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const section = outer.current;
     const canvas = canvasRef.current;
     const text = pupilRef.current;
+    const cue = cueRef.current;
     const stage = canvas?.parentElement;
     if (!section || !canvas || !stage || !text) return;
     const lens = createLens(canvas, "MUHAMMAD ALI AWAN  ·  FULL-STACK SOFTWARE ENGINEER");
@@ -31,22 +33,13 @@ export default function LensHero({ children }: { children: ReactNode }) {
     let snapAt = -Infinity;
     let frame = 0;
     let onScreen = true;
-    let last = 0;
-    let slowFrames = 0;
     let seenThrough = 0;
     const aim = { x: 0, y: 0 };
     const look = { x: 0, y: 0 };
 
     const draw = (time: number) => {
       frame = 0;
-      const gap = time - last;
-      last = time;
-      // Under about 40 frames a second, for a sustained stretch, means the GPU is struggling.
-      if (gap < 500) slowFrames = gap > 25 ? slowFrames + 1 : Math.max(0, slowFrames - 1);
-      if (slowFrames > 15) {
-        lens.lowerQuality();
-        slowFrames = 0;
-      }
+      lens.setLevel(journey.level);
       const w = canvas.clientWidth;
       // The canvas is taller than the stage on a phone, to cover the space the address bar leaves behind.
       const h = stage.clientHeight;
@@ -88,6 +81,11 @@ export default function LensHero({ children }: { children: ReactNode }) {
       );
       text.style.transform = `translate(${x}px, ${y}px) scale(${1 + scroll * 0.25})`;
       text.style.opacity = String(1 - clamp((scroll - 0.22) / 0.25));
+      if (cue) {
+        const seen = 1 - clamp(scroll / 0.12);
+        cue.style.opacity = String(seen);
+        cue.style.visibility = seen ? "" : "hidden";
+      }
       if (onScreen && !calm) request();
     };
     const request = () => {
@@ -125,12 +123,36 @@ export default function LensHero({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  /** Goes through the glass, to where the valley fills the screen. */
+  const enter = () => {
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const section = outer.current;
+    if (section) scrollTo({ top: section.offsetTop + section.offsetHeight - innerHeight, behavior: calm ? "instant" : "smooth" });
+  };
+
   return (
     <section ref={outer} className="hero" data-road="0 25" data-shot="70 46 0 240 62 52 0">
       <div className="stage" data-gaze="Intro">
         <div className="css-lens" aria-hidden="true" />
         <canvas ref={canvasRef} aria-hidden="true" />
         <div ref={pupilRef} className="pupil">{children}</div>
+        <button ref={cueRef} type="button" className="cue" onClick={enter}>
+          <span>Scroll to <br />drive in</span>
+          <svg viewBox="0 0 72 150" aria-hidden="true">
+            <path className="cue-road" d="M0 0H72V150H0Z" />
+            <path className="cue-edge" d="M5 0V150M67 0V150" />
+            <path className="cue-dash" d="M36 -40V190" />
+            <g className="cue-car">
+              <path className="cue-beam" d="M26 70L12 136H60L46 70Z" />
+              <rect x="22" y="18" width="28" height="54" rx="8" />
+              <path className="cue-glass" d="M26 52H46L44 60H28ZM27 27H45V32H27Z" />
+              <path className="cue-lamps" d="M25 70H31M41 70H47" />
+            </g>
+            <defs>
+              <linearGradient id="cue-light" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#fff" stopOpacity="0.75" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
+            </defs>
+          </svg>
+        </button>
       </div>
     </section>
   );

@@ -5,11 +5,11 @@ import EyeDemo from "@/components/EyeDemo";
 import GazeDemo from "@/components/GazeDemo";
 import GazeInvite from "@/components/GazeInvite";
 import JsonLd from "@/components/JsonLd";
-import Mountain from "@/components/Mountain";
 import PageTransition from "@/components/PageTransition";
 import PuzzleDemo from "@/components/PuzzleDemo";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
+import Teaser from "@/components/Teaser";
 import { projects } from "@/data/projects";
 import { breadcrumbs, pageMetadata, person, site } from "@/lib/site";
 
@@ -81,7 +81,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
         </section>
         <div className="white">
           {slug === "karakoram-trails" ? (
-            <Mountain><p>{project.tryIt}</p></Mountain>
+            <Teaser text={project.tryIt} href={project.links[0][1]} />
           ) : (
             <section className="case-demo wrap" aria-label="Try it" data-gaze="Demo">
               <p>{project.tryIt}</p>

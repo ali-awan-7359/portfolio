@@ -50,6 +50,9 @@ export type Frame = {
   turn?: number;
 };
 
+/** How finely the picture is drawn, from sharpest to roughest, for a screen with this many pixels per CSS pixel. */
+const levelsFor = (screen: number) => [Math.max(1.25, Math.min(screen, 2)), Math.min(screen, 1.5), Math.min(screen, 1.5) * 0.85];
+
 const NAMES = ["uSize", "uCenter", "uShine", "uPupil", "uIris", "uOpen", "uShade", "uHole", "uTurn", "uDeep", "uLight", "uInner"] as const;
 
 /** A human eye. Returns null when WebGL isn't available. */
@@ -101,7 +104,8 @@ function create(canvas: HTMLCanvasElement, fragment: string, through: boolean) {
 
   const palette = (i: number) => [rgb(IRISES[i].deep), rgb(IRISES[i].light), rgb(IRISES[i].inner)];
   const now = palette(chosen);
-  let quality = 1;
+  const levels = levelsFor(devicePixelRatio || 1);
+  let ratio = levels[1];
 
   return {
     engrave(strip: HTMLCanvasElement) {
@@ -112,13 +116,12 @@ function create(canvas: HTMLCanvasElement, fragment: string, through: boolean) {
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     },
-    /** Trades sharpness for speed. */
-    lowerQuality() {
-      quality = Math.max(0.4, quality * 0.8);
+    /** Follows how finely the world behind is drawn. The lens is cheap, so it only gets rougher when nothing else is left. */
+    setLevel(level: number) {
+      ratio = levels[level === 0 ? 0 : level < 4 ? 1 : 2];
     },
     /** Draws one frame. Returns true while the colour is still easing to a new choice. */
     draw(f: Frame, instant = false) {
-      const ratio = Math.min(devicePixelRatio || 1, 1.5) * quality;
       const width = canvas.clientWidth;
       const height = canvas.clientHeight;
       const w = Math.round(width * ratio);

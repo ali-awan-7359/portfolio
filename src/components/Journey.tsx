@@ -5,9 +5,10 @@ import { clamp, mix, smooth } from "@/journey/route";
 import { journey } from "@/journey/state";
 import type { Shot, World } from "@/journey/world";
 import { irisColour } from "@/lib/iris";
+import { createPace } from "@/lib/pace";
 
 /** The other worlds, in the order they're built, and the flat element that's laid over each. */
-const PLACES = [["chess", ".chess .puzzle"], ["gaze", ".gaze-world .read"], ["karakoram", ""]] as const;
+const PLACES = [["chess", ".chess .puzzle"], ["gaze", ".gaze-world .read"], ["dyslexia", ""], ["karakoram", ""]] as const;
 /** How long a blink from one world to the next takes. */
 const BLINK = 620;
 
@@ -50,7 +51,8 @@ export default function Journey({ children }: { children: ReactNode }) {
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const parts = [...box.querySelectorAll<HTMLElement>("[data-road]")];
     let world: World | null = null;
-    let gone = false, frame = 0, last = 0, spent = 0, frames = 0;
+    let gone = false, frame = 0, last = 0;
+    let pace: ReturnType<typeof createPace> | null = null;
     let s = -1, light = -1, end = 0, wide = 1;
     type Track = { road: Key[]; shots: Key[] };
     let tracks: Record<string, Track> = {};
@@ -85,16 +87,8 @@ export default function Journey({ children }: { children: ReactNode }) {
       frame = 0;
       if (!world || !tracks.valley) return;
       const gap = Math.min(time - last, 100);
-      // Look at a second at a time: a struggling GPU drops frames in bunches.
-      if (time - last < 400) {
-        spent += time - last;
-        frames++;
-      }
       last = time;
-      if (spent > 1000) {
-        if ((1000 * frames) / spent < 50) world.lowerQuality();
-        spent = frames = 0;
-      }
+      if (pace) world.setLevel((journey.level = pace.tick(time, journey.busy || blinked > 0)));
       const follow = (rate: number) => (calm ? 1 : 1 - Math.exp((-gap / 1000) * rate));
 
       // Between worlds, the picture blinks. It stays shut until the next one is ready.
@@ -187,7 +181,9 @@ export default function Journey({ children }: { children: ReactNode }) {
       world = made;
       world.recolour();
       measure();
-      journey.on = true;
+      // With reduced motion frames are only drawn when something changes, so there's no pace to keep.
+      if (!calm) pace = createPace(made.levels, 1, made.sharp);
+      journey.on = journey.busy = true;
       box.dataset.on = "";
       request();
       // The other worlds are built while this one is being looked at.
@@ -202,12 +198,14 @@ export default function Journey({ children }: { children: ReactNode }) {
           console.warn(`The ${name} world didn't load`, error);
         }
         request();
-      }), Promise.resolve());
+      }), Promise.resolve()).then(() => {
+        if (!gone) journey.busy = false;
+      });
     });
 
     return () => {
       gone = true;
-      journey.on = false;
+      journey.on = journey.busy = false;
       journey.pick = null;
       journey.quiet = false;
       cancelAnimationFrame(frame);

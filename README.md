@@ -23,13 +23,19 @@ The page also borrows the way eye-tracking studies draw reading. Your cursor sta
 
 | Section | Interaction |
 | --- | --- |
-| Opening | A lens whose engraved ring turns with your cursor, and whose shutter snaps when you click |
+| Opening | A lens whose engraved ring turns with your cursor, and whose shutter snaps when you click, with a road that shows you the way in |
 | Whole page | A live reading trail, and four colours that set the accent |
-| 4 Pawn Puzzle | Play it on a giant stone board under the northern lights, or watch the shortest solution (25 moves) |
+| 4 Pawn Puzzle | Play it on a giant stone board under the northern lights, or watch the shortest solution (25 moves), then carry on to the full version |
 | Gaze | Step up to a wall of text, read a paragraph with your cursor or finger and watch the heat build, then make the webcam less accurate |
-| Dyslexia project | An eye that follows you, calls left, center or right, and blinks |
-| Karakoram Trails | Drive towards the real shape of Nanga Parbat, and move the sun over it |
+| Dyslexia project | Hold a drifting sentence still, one word at a time, and see how long it took and how often you went back |
+| Karakoram Trails | Drive towards the real shape of Nanga Parbat, and move the sun over it. Its case study has a short 3D stretch that hands over to the [real site](https://tourism-website-five-chi.vercel.app) |
 | Contact | Build a message from tappable words, then press the moon beside it to send it on WhatsApp |
+
+## How it stays smooth
+
+- **It adapts to the computer.** The site times its own frames and, if it falls behind, gives up edge smoothing first, then glow, and a little sharpness last. It ignores the slow seconds while things load, and goes back up when it can.
+- **It works without 3D.** Browsers without WebGL get flat versions you can still use.
+- **It respects reduced motion.** The camera cuts from place to place instead of travelling.
 
 ## Pages
 
@@ -71,15 +77,14 @@ Then open [http://localhost:3000](http://localhost:3000).
 src/
 ├── app/           Pages, styles, sitemap and robots.txt
 ├── components/    The reading trail and the project demos
-├── journey/       The 3D road, valley and camera
+├── journey/       The 3D worlds, the camera and how they are drawn
 ├── data/          Resume and case studies: edit these to update the content
-└── lib/           Lens and iris shaders, trail storage, puzzle rules, heatmap maths and search details
+└── lib/           Lens and iris shaders, trail storage, puzzle rules, heatmap maths, drawing quality and search details
 tests/             Puzzle and heatmap tests
 ```
 
 ## Credits
 
-- Passu Cones photo by [Jessica Anderson](https://unsplash.com/photos/a-long-road-with-a-mountain-in-the-background-K5VKk53u7ko) on Unsplash, used under the [Unsplash License](https://unsplash.com/license)
 - Chess pieces from [SVG Repo](https://www.svgrepo.com)
 
 ## Contact

@@ -1,8 +1,6 @@
-import Link from "next/link";
-import type { ReactNode } from "react";
 import Experience from "@/components/Experience";
 import Chess from "@/components/Chess";
-import EyeDemo from "@/components/EyeDemo";
+import Dyslexia from "@/components/Dyslexia";
 import Gaze from "@/components/Gaze";
 import GazeTrail from "@/components/GazeTrail";
 import Hiring from "@/components/Hiring";
@@ -20,22 +18,6 @@ import WriteToMe from "@/components/WriteToMe";
 import { pageMetadata, person, site, website } from "@/lib/site";
 
 export const metadata = pageMetadata({ path: "/", title: site.title, description: site.description });
-
-function Project(props: { lane: string; road: string; shot: string; slug: string; title: string; links: [string, string][]; demo: ReactNode; children: ReactNode }) {
-  return (
-    <article className="project wrap" data-gaze={props.lane} data-road={props.road} data-shot={props.shot}>
-      <div className="about">
-        <h3>{props.title}</h3>
-        {props.children}
-        <p className="links">
-          <Link href={`/work/${props.slug}`} transitionTypes={["pupil"]}>How I built it</Link>
-          {props.links.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
-        </p>
-      </div>
-      <div className="demo">{props.demo}</div>
-    </article>
-  );
-}
 
 export default function Home() {
   return (
@@ -87,26 +69,7 @@ export default function Home() {
 
         <Stop title="More things I&rsquo;ve made" road="1400 1800" shot="24 7 -6 90 22 56 0" />
 
-        <section className="black">
-          <Project
-            lane="Dyslexia project"
-            road="1800 1890"
-            shot="24 9 5 110 34 58 0 0.72 0"
-            slug="dyslexia-eye-tracking"
-            title="Spotting dyslexia with a webcam"
-            links={[["Early gaze-tracking script", "https://github.com/ali-awan-7359/eyegazeFYP"]]}
-            demo={<EyeDemo />}
-          >
-            <p>
-              My final year project at COMSATS: a system that tracks the eyes through an ordinary webcam and uses machine
-              learning to help detect dyslexia.
-            </p>
-            <p>
-              The first step was working out which way an eye is pointing. This one does what my early script did: it
-              calls left, center or right, and notices a blink. Press and hold to shut it.
-            </p>
-          </Project>
-        </section>
+        <Dyslexia />
 
         <Karakoram />
 

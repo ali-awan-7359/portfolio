@@ -283,6 +283,8 @@ export async function createKarakoram(renderer: THREE.WebGLRenderer, small: bool
 
   return {
     scene, camera,
+    // Snow in daylight would wash everything out.
+    shine: 0.1,
     recolour() {},
     update(view: View, { time, mouse, w, h, calm }: Moment) {
       const gap = Math.min(0.1, Math.max(0, time - last));

@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { STOPS } from "@/lib/drive";
 
 export type Project = {
   slug: string;
@@ -19,10 +18,19 @@ export type Project = {
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const SEASON = ["usually shut by snow", "possible but cold", "good"];
 
+// For each month from January: 0 is shut, 1 is possible and 2 is good.
+const STOPS = [
+  { name: "Skardu", seasons: "111222222211" },
+  { name: "Fairy Meadows", seasons: "000012222100" },
+  { name: "Hunza", seasons: "111222222211" },
+  { name: "Passu", seasons: "111222222211" },
+  { name: "Khunjerab Pass", seasons: "000122222110" },
+];
+
 const Seasons = () => (
   <ul className="seasons">
-    {STOPS.map(({ id, name, seasons }) => (
-      <li key={id}>
+    {STOPS.map(({ name, seasons }) => (
+      <li key={name}>
         <span>{name}</span>
         <span>
           {MONTHS.map((month, i) => (
@@ -219,7 +227,7 @@ export const projects: Project[] = [
     ],
     repo: "https://github.com/ali-awan-7359/tourismWebsite",
     tech: ["Next.js", "TypeScript", "React", "Three.js", "Tailwind CSS"],
-    tryIt: "Drag the time of day, then keep scrolling to drive a flat version of the road.",
+    tryIt: "A short stretch of the drive. Move the sun, or scroll to get going.",
     sections: [
       {
         heading: "The road is the layout",
@@ -230,8 +238,8 @@ export const projects: Project[] = [
               stop beside the road, with its own land, light and time of day.
             </p>
             <p>
-              The map above is a version I made for this portfolio. The real site has one like it for browsers
-              without 3D, and for people who&rsquo;ve asked their device for less movement.
+              The stretch above is a taste of it, built for this portfolio. The real drive is much longer, and falls back
+              to a flat map for browsers without 3D and for people who&rsquo;ve asked their device for less movement.
             </p>
           </>
         ),

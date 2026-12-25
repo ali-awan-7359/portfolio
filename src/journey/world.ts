@@ -1,8 +1,5 @@
 import * as THREE from "three";
-import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
-import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
-import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
-import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { createFilm } from "./film";
 import { clamp, land, LENGTH, mix, noise, riverD, roadX, roadY, smooth, STOPS, zones } from "./route";
 import type { Moment, Place, View } from "./place";
 
@@ -472,7 +469,9 @@ function scatter(scene: THREE.Scene, share: number) {
   const material = new THREE.MeshLambertMaterial({ vertexColors: true });
   const flat = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true });
   const dummy = new THREE.Object3D();
-  const plant = (geometry: THREE.BufferGeometry, zone: number, most: number, near: number, far: number, size: [number, number], seed: number, options: { flat?: boolean; material?: THREE.Material; shadow?: boolean; steep?: number; sink?: number } = {}) => {
+  // Things too small to see from far away, and how far that is.
+  const small: { mesh: THREE.InstancedMesh; reach: number }[] = [];
+  const plant = (geometry: THREE.BufferGeometry, zone: number, most: number, near: number, far: number, size: [number, number], seed: number, options: { flat?: boolean; material?: THREE.Material; shadow?: boolean; steep?: number; sink?: number; reach?: number } = {}) => {
     const count = Math.ceil(most * share);
     const random = seeded(seed);
     // Kept in short stretches of road, so whatever is out of sight is never drawn.
@@ -501,26 +500,27 @@ function scatter(scene: THREE.Scene, share: number) {
     mesh.castShadow = options.shadow ?? true;
     mesh.receiveShadow = !options.material || options.shadow === false;
     scene.add(mesh);
+    if (options.reach) small.push({ mesh, reach: options.reach + (mesh.boundingSphere?.radius ?? 0) });
     }
   };
   // The same seed puts the crown on its trunk.
   const conifer = leaves(branch());
-  plant(trunk(6.8, 0.13, "#46402a"), 1, 1500, 12, 150, [0.9, 2], 1, { steep: 4 });
+  plant(trunk(6.8, 0.13, "#46402a"), 1, 1500, 12, 150, [0.9, 2], 1, { steep: 4, reach: 260 });
   plant(needles(), 1, 1500, 12, 150, [0.9, 2], 1, { steep: 4, material: conifer });
   plant(tent(), 1, 6, 16, 34, [1, 1.2], 2, { steep: 1.2 });
   const pink = leaves(petals(["#f2a7c3", "#ea8fb2", "#fbd0de", "#ffe6ee"], 5)), white = leaves(petals(["#fff4f4", "#fbdde4", "#ffffff", "#f3c4d2"], 6));
-  plant(trunk(3, 0.24, "#4b3326"), 2, 330, 11, 90, [0.9, 1.7], 3);
+  plant(trunk(3, 0.24, "#4b3326"), 2, 330, 11, 90, [0.9, 1.7], 3, { reach: 320 });
   plant(crown(1, 84), 2, 330, 11, 90, [0.9, 1.7], 3, { material: pink });
-  plant(trunk(3, 0.24, "#4b3326"), 2, 210, 11, 90, [0.9, 1.6], 4);
+  plant(trunk(3, 0.24, "#4b3326"), 2, 210, 11, 90, [0.9, 1.6], 4, { reach: 320 });
   plant(crown(2, 84), 2, 210, 11, 90, [0.9, 1.6], 4, { material: white });
   const grass = leaves(blades());
-  plant(tuft(), 1, 5200, 6, 46, [0.6, 1.3], 31, { material: grass, shadow: false });
-  plant(tuft(), 2, 5200, 6, 46, [0.6, 1.3], 32, { material: grass, shadow: false });
+  plant(tuft(), 1, 5200, 6, 46, [0.6, 1.3], 31, { material: grass, shadow: false, reach: 240 });
+  plant(tuft(), 2, 5200, 6, 46, [0.6, 1.3], 32, { material: grass, shadow: false, reach: 240 });
   plant(goat(), 2, 26, 12, 40, [1, 1.3], 5, { sink: 0 });
   const stone = (hex: string, seed: number) => model([[lump(1, 1, seed), hex, [0, 0.2, 0]]]);
-  plant(stone("#8d7a66", 2), 0, 150, 9, 110, [0.4, 1.8], 6, { flat: true });
-  plant(stone("#8f6844", 5), 3, 420, 9, 70, [0.5, 3.2], 7, { flat: true, steep: 5 });
-  plant(stone("#5a6480", 8), 4, 240, 9, 90, [0.5, 2.6], 8, { flat: true, steep: 5 });
+  plant(stone("#8d7a66", 2), 0, 150, 9, 110, [0.4, 1.8], 6, { flat: true, reach: 420 });
+  plant(stone("#8f6844", 5), 3, 420, 9, 70, [0.5, 3.2], 7, { flat: true, steep: 5, reach: 420 });
+  plant(stone("#5a6480", 8), 4, 240, 9, 90, [0.5, 2.6], 8, { flat: true, steep: 5, reach: 420 });
   plant(yak(), 4, 14, 13, 34, [1, 1.3], 9, { sink: 0 });
 
   // The herd that is standing in the road before Hunza.
@@ -531,7 +531,8 @@ function scatter(scene: THREE.Scene, share: number) {
   const HERD = STOPS[2].at - 175;
   const random = seeded(12);
   const goats = Array.from({ length: 9 }, (_, i) => ({ s: HERD + (i - 4) * 2.6, d: (random() - 0.5) * 6, side: i % 2 ? 1 : -1, turn: random() * 6 }));
-  return (s: number) => {
+  return (s: number, eye: THREE.Vector3) => {
+    for (const { mesh, reach } of small) mesh.visible = !!mesh.boundingSphere && mesh.boundingSphere.center.distanceTo(eye) < reach;
     goats.forEach((g, i) => {
       const run = smooth(58, 16, g.s - s + i);
       const d = mix(g.d, g.side * (10 + (i % 3) * 2.5), run);
@@ -592,12 +593,8 @@ const pause = () => new Promise((done) => setTimeout(done));
 
 export async function createWorld(canvas: HTMLCanvasElement) {
   await document.fonts.ready;
-  const small = Math.min(innerWidth, innerHeight) < 700;
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.0;
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFShadowMap;
+  const film = createFilm(canvas);
+  const { renderer, small } = film;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(50, 1, 0.5, 2600);
   const fog = new THREE.FogExp2("#888", 0.0016);
@@ -718,39 +715,17 @@ export async function createWorld(canvas: HTMLCanvasElement) {
   snow.frustumCulled = false;
   scene.add(snow);
 
-  const target = new THREE.WebGLRenderTarget(2, 2, { type: THREE.HalfFloatType, samples: 4 });
-  const film = new EffectComposer(renderer, target);
-  const bloom = new UnrealBloomPass(new THREE.Vector2(2, 2), 0.34, 0.7, 0.92);
-  const lens = new RenderPass(scene, camera);
-  film.addPass(lens);
-  film.addPass(bloom);
-  film.addPass(new OutputPass());
-
   await renderer.compileAsync(scene, camera);
 
-  let ratio = Math.min(devicePixelRatio || 1, small ? 1.25 : 1.5);
-  bloom.enabled = !small;
   const look = new THREE.Vector3(), eye = new THREE.Vector3();
 
   const places = new Map<string, Place>();
-  /** Follows the size of the window. */
-  const fit = () => {
-    const w = canvas.clientWidth, h = canvas.clientHeight;
-    const size = renderer.getSize(new THREE.Vector2());
-    if (size.x !== w || size.y !== h || renderer.getPixelRatio() !== ratio) {
-      renderer.setPixelRatio(ratio);
-      renderer.setSize(w, h, false);
-      film.setPixelRatio(ratio);
-      film.setSize(w, h);
-    }
-    return [w, h];
-  };
 
   const world = {
     /** Builds another world, while this one is being looked at. */
     async open(name: string) {
       if (places.has(name)) return;
-      const build = name === "chess" ? (await import("./chess")).createChess : name === "gaze" ? (await import("./gaze")).createGaze : (await import("./karakoram")).createKarakoram;
+      const build = name === "chess" ? (await import("./chess")).createChess : name === "gaze" ? (await import("./gaze")).createGaze : name === "dyslexia" ? (await import("./dyslexia")).createDyslexia : (await import("./karakoram")).createKarakoram;
       const place = await build(renderer, small);
       // Draw it once out of sight, so the graphics card has everything before the first blink.
       place.update({ go: 0, eye: [0, 120, 200], look: [0, 0, 0], fov: 70, play: 0 }, { time: 0, mouse: { x: 0, y: 0 }, w: 64, h: 64, ratio: 1, calm: true });
@@ -764,24 +739,20 @@ export async function createWorld(canvas: HTMLCanvasElement) {
     drawPlace(name: string, view: View, moment: Pick<Moment, "time" | "mouse" | "calm">) {
       const place = places.get(name);
       if (!place) return;
-      const [w, h] = fit();
-      place.update(view, { ...moment, w, h, ratio });
-      lens.scene = place.scene;
-      lens.camera = place.camera;
-      film.render();
+      place.update(view, { ...moment, ...film.fit() });
+      film.show(place.scene, place.camera, place.shine);
     },
     /** A CSS matrix that lays a flat element of this size over the thing it stands for. */
     overlay: (name: string, width: number, height: number) => places.get(name)?.overlay(width, height, canvas.clientWidth, canvas.clientHeight),
     pick: (x: number, y: number) => places.get("chess")?.pick?.(x / canvas.clientWidth, y / canvas.clientHeight) ?? null,
-    lowerQuality() {
-      if (bloom.enabled) bloom.enabled = false;
-      else ratio = Math.max(0.55, ratio * 0.8);
-    },
+    levels: film.levels,
+    sharp: film.sharp,
+    setLevel: film.setLevel,
     recolour() {
       places.forEach((place) => place.recolour());
     },
     draw(shot: Shot, time: number, mouse: { x: number; y: number }) {
-      const [w, h] = fit();
+      const { w, h, ratio } = film.fit();
       const { s } = shot;
       const light = lightAt(shot.light);
       uniforms.top.value.copy(light.top);
@@ -804,7 +775,6 @@ export async function createWorld(canvas: HTMLCanvasElement) {
       car.rotation.y = -Math.atan((roadX(s + 3) - roadX(s - 3)) / 6);
       car.rotation.x = Math.atan((roadY(s + 3) - roadY(s - 3)) / 6);
       night(smooth(1960, 2150, shot.light));
-      drive(s);
       roll(s);
 
       const wide = clamp(w / h, 0.5, 1.6);
@@ -815,6 +785,7 @@ export async function createWorld(canvas: HTMLCanvasElement) {
       eye.y = Math.max(roadY(behind) + shot.up, (Math.abs(d) > 4 ? land(d, behind) : roadY(behind)) + 2.2) - mouse.y * 0.8;
       look.set(mix(roadX(s + shot.look), roadX(s), 0.4) + shot.side * -0.25 * (1 - narrow), roadY(s + shot.look) + shot.lift, -(s + shot.look));
       camera.position.copy(eye);
+      drive(s, eye);
       camera.fov = shot.fov + narrow * 14;
       camera.aspect = w / h;
       const pull = shot.moon?.weight ?? 0;
@@ -845,17 +816,13 @@ export async function createWorld(canvas: HTMLCanvasElement) {
       face.opacity = edge.opacity = shot.title * (1 - smooth(110, 200, s));
       name.scale.setScalar(1 - 0.42 * narrow);
       name.visible = s < 200 && shot.title > 0;
-      lens.scene = scene;
-      lens.camera = camera;
-      film.render();
+      film.show(scene, camera);
     },
     dispose() {
       scene.traverse((o) => {
         if (o instanceof THREE.Mesh || o instanceof THREE.Points) o.geometry.dispose();
       });
       film.dispose();
-      target.dispose();
-      renderer.dispose();
     },
   };
 

@@ -90,7 +90,7 @@ const bead = (r: number, from: number, to: number): [number, number][] =>
 const curve = (points: [number, number][], steps: number): [number, number][] =>
   new THREE.SplineCurve(points.map(([x, y]) => new THREE.Vector2(x, y))).getPoints(steps).map((p) => [p.x, p.y]);
 
-const foot: [number, number][] = [[0, 0], [5.1, 0], ...bead(5.3, 0, 1.7), ...bead(4.6, 1.9, 2.9)];
+const foot: [number, number][] = [[0, 0], ...bead(5.3, 0, 1.7), ...bead(4.6, 1.9, 2.9)];
 
 const join = (parts: THREE.BufferGeometry[]) => {
   const flat = parts.map((part) => {

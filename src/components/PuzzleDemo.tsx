@@ -6,10 +6,10 @@ import { journey } from "@/journey/state";
 import { isGap, legalMoves, move, pawnsLeft, SOLUTION, squareName, START, type Board, type Piece } from "@/lib/puzzle";
 
 type Move = readonly [from: number, to: number];
-type State = { moves: readonly Move[]; selected: number | null; playing: boolean };
+type State = { moves: readonly Move[]; selected: number | null; playing: boolean; shown: boolean };
 type Action = { type: "press"; square: number } | { type: "undo" | "reset" | "solve" | "step" | "stop" };
 
-const fresh: State = { moves: [], selected: null, playing: false };
+const fresh: State = { moves: [], selected: null, playing: false, shown: false };
 
 const boardAfter = (moves: readonly Move[]) => moves.reduce<Board>((b, [from, to]) => move(b, from, to), START);
 
@@ -31,24 +31,25 @@ function reducer(state: State, action: Action): State {
     case "press": {
       if (state.playing) return state;
       const board = boardAfter(moves);
+      if (!pawnsLeft(board)) return state;
       if (selected !== null && legalMoves(board, selected).includes(action.square)) {
-        return { ...fresh, moves: [...moves, [selected, action.square]] };
+        return { ...state, selected: null, moves: [...moves, [selected, action.square]] };
       }
       const own = board[action.square]?.[0] === "w" && action.square !== selected;
       return { ...state, selected: own ? action.square : null };
     }
     case "undo":
-      return { ...fresh, moves: moves.slice(0, -1) };
+      return { ...state, selected: null, moves: moves.slice(0, -1) };
     case "reset":
       return fresh;
     case "solve":
-      return { ...fresh, playing: true };
+      return { ...fresh, playing: true, shown: true };
     case "stop":
       return { ...state, playing: false };
     case "step": {
       const next = SOLUTION[moves.length];
       if (!state.playing || !next) return { ...state, playing: false };
-      return { ...fresh, moves: [...moves, next], playing: moves.length + 1 < SOLUTION.length };
+      return { ...state, moves: [...moves, next], playing: moves.length + 1 < SOLUTION.length };
     }
   }
 }
@@ -65,9 +66,10 @@ const Icon = ({ d, solid }: { d: string; solid?: boolean }) => (
   <svg viewBox="0 0 24 24" aria-hidden="true" fill={solid ? "currentColor" : "none"} stroke="currentColor" strokeWidth={solid ? 1 : 2} strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>
 );
 
-export default function PuzzleDemo() {
+/** With `hint`, a line beside the board says what to do next, and where to go once it's solved. */
+export default function PuzzleDemo({ hint = false }: { hint?: boolean }) {
   const [state, dispatch] = useReducer(reducer, fresh);
-  const { moves, selected, playing } = state;
+  const { moves, selected, playing, shown } = state;
   const board = boardAfter(moves);
   const targets = selected === null ? [] : legalMoves(board, selected);
   const left = pawnsLeft(board);
@@ -95,7 +97,7 @@ export default function PuzzleDemo() {
     if (!stage) return;
     const press = (e: Event) => {
       if (!(e instanceof MouseEvent) || !e.detail || !journey.pick) return;
-      if (e.target instanceof Element && e.target.closest(".controls, a")) return;
+      if (e.target instanceof Element && e.target.closest(".controls, .scene-hint")) return;
       const square = journey.pick(e.clientX, e.clientY);
       if (square === null) return;
       e.stopPropagation();
@@ -120,51 +122,69 @@ export default function PuzzleDemo() {
       : `All four in ${moves.length} moves. The shortest way takes 25.`;
   }
 
+  let line = "Your move. Pick a white piece, then where it should go.";
+  if (left === 0) line = shown ? "That’s all four. Now you try it." : "You got all four.";
+  else if (playing) line = "Watch closely. This is the shortest way out.";
+  else if (selected !== null) line = "Now pick where it should go.";
+
   return (
-    <div ref={ref} className="puzzle">
-      <div className="board" role="group" aria-label="4 Pawn Puzzle board">
-        {board.map((piece, i) => {
-          if (isGap(i)) return <span key={i} />;
-          const target = targets.includes(i);
-          const name = piece ? `, ${NAMES[piece]}` : "";
-          return (
-            <button
-              key={i}
-              type="button"
-              className={`${(Math.floor(i / 4) + i) % 2 ? "dark" : "light"}${target ? " target" : ""}`}
-              aria-label={`${squareName(i)}${name}${target ? ", can move here" : ""}`}
-              aria-pressed={selected === i}
-              onClick={() => dispatch({ type: "press", square: i })}
+    <>
+      {hint && (
+        <div className={left ? "scene-hint" : "scene-hint done"}>
+          <p>{line}</p>
+          {left === 0 && (
+            <p className="after">
+              <a href="https://4pawnpuzzle.vercel.app">Play the full version</a>
+              <button type="button" onClick={() => dispatch({ type: "reset" })}>{shown ? "Try it here" : "Play again"}</button>
+            </p>
+          )}
+        </div>
+      )}
+      <div ref={ref} className="puzzle">
+        <div className="board" role="group" aria-label="4 Pawn Puzzle board">
+          {board.map((piece, i) => {
+            if (isGap(i)) return <span key={i} />;
+            const target = targets.includes(i);
+            const name = piece ? `, ${NAMES[piece]}` : "";
+            return (
+              <button
+                key={i}
+                type="button"
+                className={`${(Math.floor(i / 4) + i) % 2 ? "dark" : "light"}${target ? " target" : ""}`}
+                aria-label={`${squareName(i)}${name}${target ? ", can move here" : ""}`}
+                aria-pressed={selected === i}
+                onClick={() => dispatch({ type: "press", square: i })}
+              >
+              </button>
+            );
+          })}
+          {piecesAfter(moves).map(({ id, piece, square, taken }) => (
+            <span
+              key={id}
+              className={taken ? "piece taken" : "piece"}
+              style={{ translate: `${(square % 4) * 100}% ${Math.floor(square / 4) * 100}%` }}
             >
-            </button>
-          );
-        })}
-        {piecesAfter(moves).map(({ id, piece, square, taken }) => (
-          <span
-            key={id}
-            className={taken ? "piece taken" : "piece"}
-            style={{ translate: `${(square % 4) * 100}% ${Math.floor(square / 4) * 100}%` }}
-          >
-            <PieceIcon piece={piece} />
-          </span>
-        ))}
+              <PieceIcon piece={piece} />
+            </span>
+          ))}
+        </div>
+        {/* The score sits in the missing row, and the controls in the three missing squares. */}
+        <p className="score" aria-live={playing ? "off" : "polite"}>{status}</p>
+        <div className="controls">
+          <button type="button" onClick={() => dispatch({ type: playing ? "stop" : "solve" })}>
+            <Icon d={playing ? "M7 6h3.5v12H7zM13.5 6H17v12h-3.5z" : "M8 5l11 7-11 7z"} solid />
+            {playing ? "Stop" : "Show me"}
+          </button>
+          <button type="button" disabled={!moves.length || playing} onClick={() => dispatch({ type: "undo" })}>
+            <Icon d="M9 7L4 12l5 5M4 12h10a5 5 0 0 1 0 10" />
+            Undo
+          </button>
+          <button type="button" disabled={!moves.length} onClick={() => dispatch({ type: "reset" })}>
+            <Icon d="M19 12a7 7 0 1 1-2.2-5.1M17.5 3v4.5H13" />
+            Reset
+          </button>
+        </div>
       </div>
-      {/* The score sits in the missing row, and the controls in the three missing squares. */}
-      <p className="score" aria-live={playing ? "off" : "polite"}>{status}</p>
-      <div className="controls">
-        <button type="button" onClick={() => dispatch({ type: playing ? "stop" : "solve" })}>
-          <Icon d={playing ? "M7 6h3.5v12H7zM13.5 6H17v12h-3.5z" : "M8 5l11 7-11 7z"} solid />
-          {playing ? "Stop" : "Show me"}
-        </button>
-        <button type="button" disabled={!moves.length || playing} onClick={() => dispatch({ type: "undo" })}>
-          <Icon d="M9 7L4 12l5 5M4 12h10a5 5 0 0 1 0 10" />
-          Undo
-        </button>
-        <button type="button" disabled={!moves.length} onClick={() => dispatch({ type: "reset" })}>
-          <Icon d="M19 12a7 7 0 1 1-2.2-5.1M17.5 3v4.5H13" />
-          Reset
-        </button>
-      </div>
-    </div>
+    </>
   );
 }

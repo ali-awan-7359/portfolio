@@ -32,8 +32,7 @@ export default function Chess() {
       </div>
       <div className="scene-play" data-world="chess" data-road="-12 -12" data-shot="0 120 60 0 0 0 34" data-play="1">
         <div className="scene-stage">
-          <p className="scene-hint">Your move. Pick a white piece, then where it should go.</p>
-          <PuzzleDemo />
+          <PuzzleDemo hint />
         </div>
       </div>
       <div className="scene-out" data-world="chess" data-road="-12 -12" data-shot="96 17 150 0 17 0 44" />

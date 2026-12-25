@@ -74,6 +74,24 @@ header nav { display: flex; gap: 24px; }
 .stage canvas { height: 100lvh; }
 .css-lens { background: radial-gradient(circle, #050505 var(--pupil), #777 calc(var(--pupil) + 1px), #111 calc(var(--pupil) * 1.03) calc(var(--pupil) * 1.31), var(--on-black) calc(var(--pupil) * 1.312) calc(var(--pupil) * 1.326), #1a1b1d calc(var(--pupil) * 1.33) calc(var(--pupil) * 1.6), #08090a calc(var(--pupil) * 1.61)); }
 .pupil { position: relative; width: calc(var(--pupil) * 2); aspect-ratio: 1; display: grid; place-items: center; text-align: center; will-change: transform; }
+/* The way in: a strip of road that runs off the foot of the screen, with the car already on it. */
+.cue { position: absolute; right: max(28px, 4vw); bottom: 0; display: flex; align-items: center; gap: 20px; text-align: right; font-size: clamp(24px, 2vw, 32px); line-height: 1.08; font-weight: 600; letter-spacing: -0.03em; color: #fff; text-shadow: 0 0 14px #000; animation: cue-in 1s 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.cue svg { width: 72px; height: 150px; overflow: hidden; mask: linear-gradient(#0000, #000 34%); }
+.cue-road { fill: #26282b; }
+.cue-edge { stroke: #ffffffb0; stroke-width: 2; }
+.cue-dash { stroke: #fff; stroke-width: 3; stroke-dasharray: 16 14; animation: cue-dash 0.9s linear infinite; }
+.cue-car { fill: var(--gaze); animation: cue-car 2.6s ease-in-out infinite; }
+.cue-car .cue-beam { fill: url(#cue-light); }
+.cue-glass { fill: #0b0c0d; }
+.cue-lamps { stroke: #fff; stroke-width: 4; stroke-linecap: round; }
+.cue:hover .cue-dash { animation-duration: 0.35s; }
+@keyframes cue-in { from { opacity: 0; transform: translateY(60px); } }
+@keyframes cue-dash { to { stroke-dashoffset: 30; } }
+@keyframes cue-car { 0%, 100% { transform: translateY(4px); } 50% { transform: translateY(26px); } }
+@media (max-width: 560px) {
+  .cue { right: 50%; translate: 50%; gap: 16px; white-space: nowrap; font-size: 23px; }
+  .cue svg { width: 50px; height: 104px; }
+}
 h1 { font-size: calc(var(--pupil) * 0.208); line-height: 1.08; max-width: 9.4em; }
 
 .intro { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 40px 96px; padding-block: clamp(40px, 6vw, 90px) clamp(72px, 10vw, 150px); }
@@ -102,9 +120,6 @@ h1 { font-size: calc(var(--pupil) * 0.208); line-height: 1.08; max-width: 9.4em;
 .jobs ul { max-width: 720px; padding: 4px 0 28px; display: grid; gap: 10px; }
 
 /* Work */
-.project { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 72px; align-items: center; padding-block: clamp(48px, 7vw, 110px); }
-.project:nth-of-type(even) .about { order: 2; }
-.project:nth-of-type(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 .about { display: grid; gap: 16px; }
 .links { display: flex; flex-wrap: wrap; gap: 4px 24px; font-weight: 600; }
 .links a { display: flex; align-items: center; min-height: 44px; }
@@ -130,41 +145,26 @@ h1 { font-size: calc(var(--pupil) * 0.208); line-height: 1.08; max-width: 9.4em;
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 18px; }
 .row p { font-size: 16px; }
 
-.mountain { position: relative; min-height: 100svh; display: grid; align-items: end; overflow: clip; }
-.karakoram { margin-block: clamp(32px, 5vw, 80px); }
+/* A stretch of the Karakoram drive, pinned while you scroll through it. The picture stays if there's no 3D. */
+.teaser { height: 420svh; margin-block: clamp(32px, 5vw, 80px); }
+.teaser-pin { position: sticky; top: 0; height: 100svh; display: grid; align-items: end; overflow: clip; background: var(--black); }
+.teaser canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s; }
+.teaser[data-on] canvas { opacity: 1; }
+.teaser-foot { position: relative; padding-block: 130px clamp(20px, 3vw, 40px); background: linear-gradient(transparent, #050505c0 60%, #050505f0); }
+.teaser-foot .wrap { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 80px; align-items: center; }
+.teaser-end { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 22px; padding: 20px; text-align: center; background: radial-gradient(ellipse at center, #050505c4 15%, #05050559 75%); opacity: 0; visibility: hidden; }
+.teaser-end h2 { max-width: 11em; }
+.teaser-end p { font-size: clamp(18px, 1.6vw, 24px); }
+.teaser-end .button { display: grid; place-items: center; min-height: 56px; padding-inline: 32px; margin-top: 8px; font-size: 19px; text-decoration: none; color: #050505; background: var(--gaze); }
+.teaser-end .button:hover { background: #fff; }
 .photo { position: absolute; inset: 0; }
 .scene { position: absolute; top: 0; left: 50%; width: max(100vw, 100svh); aspect-ratio: 1; translate: -50% 0; }
 .scene .front { position: absolute; top: 0; width: 100%; height: auto; }
 .behind { position: absolute; top: 9%; left: 50%; translate: -50% 0; font-size: 16.6vw; line-height: 1; font-weight: 700; letter-spacing: -0.05em; }
 .photo i { position: absolute; inset: 0; }
-.photo .ground { background: linear-gradient(transparent 48%, #050505d0 96%); }
-.mountain .wrap { position: relative; width: 100%; padding-block: 45svh clamp(24px, 4vw, 56px); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 28px 80px; align-items: end; }
-.mountain h3 { font-size: clamp(32px, 4vw, 58px); }
 .slider { display: flex; align-items: center; gap: 16px; min-height: 52px; }
 .slider input { flex: 1; min-width: 0; height: 44px; accent-color: var(--gaze); }
 .slider output { width: 3.2em; text-align: right; font-variant-numeric: tabular-nums; }
-
-.drive { height: 460svh; }
-.drive-pin { position: sticky; top: 0; height: 100svh; display: grid; grid-template-rows: minmax(0, 1fr) auto; background: var(--black); }
-.drive-scene { position: relative; overflow: clip; background: #f0ece1; }
-.world { position: absolute; top: 0; left: 0; transform-origin: 0 0; will-change: transform; }
-.world svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.place-name { font-size: 92px; font-weight: 700; letter-spacing: -0.05em; }
-.place-note { font-size: 28px; font-weight: 500; }
-.snow { position: absolute; inset: 0; }
-.snow i { position: absolute; top: -12px; border-radius: 50%; background: #fff; animation: fall linear infinite; }
-@keyframes fall { to { transform: translate(-80px, 105svh); } }
-.climb { width: 100%; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 8px 48px; align-items: end; padding-block: 18px 14px; }
-.climb p { padding-bottom: 12px; font-size: 16px; }
-.climb p b { display: block; font-size: clamp(34px, 3.6vw, 52px); font-weight: 500; line-height: 1.1; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
-.profile { position: relative; height: clamp(48px, 9svh, 84px); }
-.profile svg { width: 100%; height: 100%; overflow: visible; }
-.profile polygon { fill: var(--gaze); opacity: 0.18; }
-.profile polyline { fill: none; stroke: var(--gaze); stroke-width: 2; vector-effect: non-scaling-stroke; }
-.profile i { position: absolute; width: 16px; height: 16px; margin: -8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px var(--black); }
-.stops { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.stops button { min-height: 48px; font-size: 16px; line-height: 1.2; opacity: 0.75; }
-.stops button:hover, .stops [aria-current] { color: var(--gaze); opacity: 1; }
 
 .seasons { display: grid; gap: 14px; font-size: 17px; }
 .seasons li { display: grid; grid-template-columns: 9em minmax(0, 1fr); align-items: center; gap: 4px 16px; }
@@ -215,7 +215,6 @@ h1 { font-size: calc(var(--pupil) * 0.208); line-height: 1.08; max-width: 9.4em;
 .journey .jobs summary { --cols: minmax(0, 1.3fr) minmax(0, 1fr) 170px; gap: 4px 24px; }
 .journey .jobs .track { grid-row: 2; grid-column: 1 / -1; margin-top: 10px; }
 .journey .years { display: none; }
-.journey .project { min-height: 120svh; }
 .journey .write { margin-top: 0; }
 .daylight-photo { position: relative; isolation: isolate; aspect-ratio: 16 / 9; overflow: hidden; }
 .daylight-photo img { object-fit: cover; }
@@ -225,9 +224,6 @@ h1 { font-size: calc(var(--pupil) * 0.208); line-height: 1.08; max-width: 9.4em;
 .journey[data-karakoram] .daylight { align-self: end; margin-bottom: 4svh; }
 .journey[data-karakoram] .daylight-photo { display: none; }
 .journey:not([data-on]) .daylight { width: min(100% - 40px, 720px); margin-inline: auto; }
-.daylight .slider { padding: 4px 20px; background: #050505b8; }
-.journey[data-karakoram] .daylight { align-self: end; margin-bottom: 4svh; }
-.journey[data-karakoram] .daylight-photo { display: none; }
 body:has(.journey) header[data-scrolled] { background: linear-gradient(#050505c9, #05050500); padding-block: 8px 26px; }
 
 @media (max-width: 860px) { .stop h2 { top: 66svh; } }
@@ -244,7 +240,23 @@ body:has(.journey) header[data-scrolled] { background: linear-gradient(#050505c9
 .scene-play { height: 190svh; }
 .scene-stage { position: sticky; top: 0; height: 100svh; display: grid; align-items: center; }
 .scene-out { height: 90svh; }
+/* The dyslexia world is the one bright place, so its words are dark. */
+.dyslexia-world { --gaze: var(--on-white); --ink: #1c2130; --ground: #f8edd6; background: #f1dfb9; color: #1c2130; }
+.journey[data-dyslexia] .dyslexia-world { background: none; }
+.dyslexia-world .about { max-width: 500px; padding: 30px 34px; background: #fbf3e2; }
+.dyslexia-world .scene-in h3 { top: calc(88svh - 11vw); font-size: clamp(40px, 5.6vw, 104px); text-shadow: none; }
+.words { align-self: end; width: min(100% - 40px, 900px); margin: 0 auto 5svh; display: grid; justify-items: center; gap: 14px; text-align: center; }
+.words-note { min-height: 2.8em; max-width: 34em; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.4; font-weight: 500; text-wrap: balance; }
+.words-flat { font-size: clamp(34px, 6vw, 84px); line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8svh; }
+.words-flat span { display: inline-block; margin-inline: 0.13em; }
+.words-flat i { display: inline-block; font-style: normal; transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.words-flat :is(span:hover, [data-still]) i, .words-flat[data-still] i { transform: none !important; }
+.journey[data-dyslexia] .words-flat { display: none; }
 .scene-hint { position: absolute; left: max(20px, calc(50vw - 620px)); bottom: 7svh; max-width: 11em; font-size: clamp(20px, 1.9vw, 28px); line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; }
+.scene-hint .after { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; font-size: 16px; letter-spacing: 0; }
+.scene-hint .after > * { display: grid; place-items: center; min-height: 44px; padding: 0 18px; font-weight: 600; text-decoration: none; color: #fff; background: #050505a8; box-shadow: inset 0 0 0 1px #ffffff59; transition: background-color 0.2s, color 0.2s; }
+.scene-hint .after a { color: #050505; background: var(--gaze); box-shadow: none; }
+.scene-hint .after > :hover { color: #050505; background: #fff; }
 .place .read { width: min(100% - 40px, 680px); margin-inline: auto; }
 .journey[data-gaze-world] .gaze-world .read { --ground: #050505; --ink: #fff; --gaze: var(--on-black); position: fixed; top: 0; left: 0; width: 680px; margin: 0; transform-origin: 0 0; opacity: 0; color: #fff; color-scheme: dark; background: none; box-shadow: none; }
 .journey[data-gaze-world] .gaze-world .read-page { font-size: 20px; }
@@ -261,10 +273,13 @@ body:has(.journey) header[data-scrolled] { background: linear-gradient(#050505c9
 .journey[data-chess] .chess .controls svg { width: 46px; height: 46px; }
 @media (max-width: 860px) {
   .scene-in h3 { top: 66svh; }
+  .dyslexia-world .scene-in h3 { top: 60svh; }
+  .dyslexia-world .about { padding: 24px 22px; }
   .journey[data-gaze-world] .gaze-world .read { width: 370px; }
   .journey[data-gaze-world] .gaze-world .read-page { font-size: 17px; }
   .journey[data-gaze-world] .gaze-world [data-part]:first-of-type { font-size: 28px; }
   .scene-hint { left: 20px; right: 20px; bottom: 3svh; max-width: none; text-align: center; font-size: 17px; }
+  .scene-hint .after { justify-content: center; margin: 10px 0 0; max-width: none; }
 }
 
 /* Skills */
@@ -414,8 +429,7 @@ body:has(.journey) header[data-scrolled] { background: linear-gradient(#050505c9
 @keyframes dilate { from { clip-path: circle(0 at 50% 50svh); } to { clip-path: circle(120vmax at 50% 50svh); } }
 
 @media (max-width: 860px) {
-  .hire > div, .about-top, .intro, .mountain .wrap, .case-body > section, .project, .project:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); }
-  .project:nth-of-type(even) .about { order: 0; }
+  .hire > div, .about-top, .intro, .teaser-foot .wrap, .case-body > section { grid-template-columns: minmax(0, 1fr); }
   .about-top img { grid-area: auto; margin-top: 36px; }
   header[data-scrolled] .irises { display: none; }
   .years { display: none; }
@@ -430,9 +444,6 @@ body:has(.journey) header[data-scrolled] { background: linear-gradient(#050505c9
   .cv article { grid-template-columns: minmax(0, 1fr); }
   .facts, .foot-links { grid-template-columns: minmax(0, 1fr); }
   .case-body section > div { font-size: 18px; }
-  .climb { grid-template-columns: minmax(0, 1fr); padding-top: 12px; }
-  .climb p { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 0; font-size: 15px; }
-  .stops button { font-size: 13px; }
   .seasons li { grid-template-columns: minmax(0, 1fr); }
   header { gap: 0 12px; }
   header nav { order: 3; width: 100%; gap: 0; justify-content: space-between; }
@@ -448,7 +459,7 @@ body:has(.journey) header[data-scrolled] { background: linear-gradient(#050505c9
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .board .piece, .controls svg { transition: none; }
-  .message button span, .snow i { animation: none; }
+  .message button span, .snow i, .cue, .cue * { animation: none; }
   ::view-transition-old(.pupil), ::view-transition-new(.pupil) { animation: none; }
 }
 

@@ -8,6 +8,8 @@ export type Moment = { time: number; mouse: { x: number; y: number }; w: number;
 export type Place = {
   scene: THREE.Scene;
   camera: THREE.PerspectiveCamera;
+  /** How strongly bright things glow, if not as much as usual. */
+  shine?: number;
   recolour(): void;
   update(view: View, moment: Moment): void;
   overlay(width: number, height: number, w: number, h: number): number[];
