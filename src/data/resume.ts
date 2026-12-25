@@ -94,6 +94,8 @@ export const experience: Entry[] = [
   },
 ];
 
+export const cvFile = "/Muhammad-Ali-Awan-CV.pdf";
+
 export type Skill = { name: string; used?: string[] };
 
 const vereon = "Vereon Nexus";

@@ -36,6 +36,7 @@ The page also borrows the way eye-tracking studies draw reading. Your cursor sta
 | --- | --- |
 | `/` | The eye, experience, projects, skills and contact |
 | `/about` | A longer introduction |
+| `/cv` | The CV, which is also what gets printed to `public/Muhammad-Ali-Awan-CV.pdf` |
 | `/work/...` | How each of the three projects was built, with its demo |
 
 Every page has its own title, description, share image and structured data. `src/lib/site.ts` holds the site address and the details search engines read.

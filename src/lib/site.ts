@@ -36,6 +36,7 @@ export const person = {
   familyName: "Awan",
   url: site.url,
   mainEntityOfPage: `${site.url}/about`,
+  image: `${site.url}/images/ali-awan.jpg`,
   jobTitle: "Software Engineer",
   description: site.description,
   worksFor: { "@type": "Organization", name: "Vereon Nexus" },

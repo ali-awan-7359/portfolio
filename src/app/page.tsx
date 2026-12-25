@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import Experience from "@/components/Experience";
 import EyeDemo from "@/components/EyeDemo";
 import GazeTrail from "@/components/GazeTrail";
+import Hiring from "@/components/Hiring";
 import IrisHero from "@/components/IrisHero";
 import JsonLd from "@/components/JsonLd";
 import Mountain from "@/components/Mountain";
@@ -69,6 +70,8 @@ export default function Home() {
           <Experience />
         </section>
 
+        <Hiring />
+
         <section id="work" className="white" aria-labelledby="work-title">
           <h2 id="work-title" className="wrap">Things I&rsquo;ve made</h2>
 
@@ -124,11 +127,9 @@ export default function Home() {
           </Project>
         </section>
 
-        <section className="white" data-gaze="Skills">
-          <div className="wrap band">
+        <section className="black wrap band" data-gaze="Skills">
           <h2>What I work with</h2>
           <Skills />
-          </div>
         </section>
 
         <section id="contact" className="contact black" data-gaze="Contact">

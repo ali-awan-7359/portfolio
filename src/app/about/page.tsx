@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import PageTransition from "@/components/PageTransition";
@@ -25,12 +26,13 @@ export default function About() {
       />
       <SiteHeader />
       <main>
-        <section className="case-top black wrap">
+        <section className="case-top about-top black wrap">
           <h1>Muhammad Ali Awan</h1>
           <p className="lead">
             Ali Awan for short. I&rsquo;m a full-stack software engineer from Pakistan, and I like work where the hard
             part is hidden and the screen stays simple.
           </p>
+          <Image src="/images/ali-awan-portrait.jpg" alt="Muhammad Ali Awan in a dark three-piece suit and sunglasses" width={1200} height={1500} sizes="(max-width: 860px) 92vw, 440px" preload />
         </section>
         <div className="white">
           <div className="case-body wrap">

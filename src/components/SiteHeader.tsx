@@ -9,6 +9,7 @@ export default function SiteHeader() {
         <Link href="/#experience">Experience</Link>
         <Link href="/#work">Work</Link>
         <Link href="/about" transitionTypes={["pupil"]}>About</Link>
+        <Link href="/cv" transitionTypes={["pupil"]}>CV</Link>
         <Link href="/#contact">Contact</Link>
       </nav>
       <IrisPicker />
