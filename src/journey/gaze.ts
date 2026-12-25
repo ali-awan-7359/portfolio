@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { foot } from "./foot";
 import { IRISES, irisColour } from "@/lib/iris";
 import { onScreen, type Moment, type Place, type View } from "./place";
 import { clamp, mix, smooth } from "./route";
@@ -236,11 +237,12 @@ export async function createGaze(renderer: THREE.WebGLRenderer, small: boolean):
       const card = flat();
       const wide = page.size.value.x, tall = (card?.offsetHeight ?? 600) / DOTS, drop = (tall - page.size.value.y) / 2;
       const room = mix(0.8, 0.94, narrow), tan = Math.tan(THREE.MathUtils.degToRad(PLAY_FOV / 2));
-      const far = Math.max(tall / 2 / tan / ((h - 150) / h), wide / 2 / tan / (w / h) / room);
+      const { hidden, sign } = foot(w, h), above = sign ? 84 : 103, below = hidden + (sign ? sign + 8 : 47);
+      const far = Math.max(tall / 2 / tan / ((h - above - below) / h), wide / 2 / tan / (w / h) / room);
       eye.set(...view.eye);
       look.set(...view.look);
       eye.lerp(new THREE.Vector3(0, -drop, FRONT + far), play);
-      look.lerp(new THREE.Vector3(0, -drop + far * tan * (56 / h), FRONT), play);
+      look.lerp(new THREE.Vector3(0, -drop + far * tan * ((above - below) / h), FRONT), play);
       eye.x += mouse.x * mix(5, 1.6, play);
       eye.y -= mouse.y * mix(4, 1, play);
       camera.position.copy(eye);

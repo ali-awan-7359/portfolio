@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { foot } from "./foot";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { IRISES, irisColour } from "@/lib/iris";
@@ -286,8 +287,8 @@ export async function createChess(renderer: THREE.WebGLRenderer, small: boolean)
 
   /** Finds where to stand so the whole board fits this screen. */
   const standBack = (w: number, h: number) => {
-    // On a phone the address bar covers the foot of the picture, and the buttons for a finished game go under the board.
-    const hidden = Math.max(0, h - document.documentElement.clientHeight), under = hidden + (w <= 860 ? 76 : 20);
+    // On a phone the address bar covers the foot of the picture, and the buttons for a finished game and the sign for the next stage go under the board.
+    const { hidden, sign } = foot(w, h), under = hidden + (w > 860 ? (w / h < 1.25 ? 128 : 20) : 64 + (sign || 12));
     if (fitted === `${w} ${h} ${under}`) return;
     fitted = `${w} ${h} ${under}`;
     const probe = new THREE.PerspectiveCamera(PLAY_FOV, w / h, 0.5, 3000);

@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { foot } from "./foot";
 import { IRISES, irisColour } from "@/lib/iris";
 import { foundry } from "./glyphs";
 import type { Moment, Place, View } from "./place";
@@ -206,9 +207,11 @@ export async function createDyslexia(renderer: THREE.WebGLRenderer, small: boole
       roll(view.go);
 
       const narrow = 1 - smooth(0.7, 1.2, w / h), tan = Math.tan(THREE.MathUtils.degToRad(PLAY_FOV / 2));
-      const far = Math.max(wide / 2 / tan / (w / h) / (thin ? 0.9 : 0.74), (tall / 2 / tan) / 0.62);
+      // On a small screen the sentence keeps clear of the words and the button under it.
+      const { hidden, sign } = foot(w, h), tight = w <= 1240, below = hidden + (sign ? sign + 150 : 130);
+      const far = Math.max(wide / 2 / tan / (w / h) / (thin ? 0.9 : 0.74), (tall / 2 / tan) / (tight ? (h - 84 - below) / h : 0.62));
       eye.set(...view.eye).lerp(new THREE.Vector3(HANG.x, HANG.y - 1, HANG.z + far), play);
-      look.set(...view.look).lerp(new THREE.Vector3(HANG.x, HANG.y - tall * 0.09, HANG.z), play);
+      look.set(...view.look).lerp(new THREE.Vector3(HANG.x, HANG.y + (tight ? far * tan * ((84 - below) / h) : -tall * 0.09), HANG.z), play);
       eye.x += mouse.x * mix(2, 5, play);
       eye.y = Math.max(1.4, eye.y - mouse.y * mix(0.8, 2, play));
       camera.position.copy(eye);

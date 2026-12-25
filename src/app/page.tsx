@@ -8,6 +8,7 @@ import Karakoram from "@/components/Karakoram";
 import LensHero from "@/components/LensHero";
 import Journey from "@/components/Journey";
 import JsonLd from "@/components/JsonLd";
+import Onward from "@/components/Onward";
 import PageTransition from "@/components/PageTransition";
 import ReadingReport from "@/components/ReadingReport";
 import SiteHeader from "@/components/SiteHeader";
@@ -43,7 +44,7 @@ export default function Home() {
 
         <Gaze />
 
-        <section className="black wrap intro" data-gaze="About me" data-road="130 230" data-shot="17 6 -5 50 8 50 0 0.95 0">
+        <section className="black wrap intro" data-gaze="About me" data-next="About me" data-road="130 230" data-shot="17 6 -5 50 8 50 0 0.95 0">
           <p>
             I&rsquo;m Muhammad Ali Awan, a software engineer at Vereon Nexus, working in TypeScript, Next.js and Kotlin.
             Before that I built AI tools, ran projects and spent a year in the US as an exchange student.
@@ -79,7 +80,7 @@ export default function Home() {
           <Skills />
         </section>
 
-        <section id="contact" className="contact black" data-gaze="Contact">
+        <section id="contact" className="contact black" data-gaze="Contact" data-next="How you read this page">
           <div className="wrap band" data-road="2440 2540" data-shot="20 5 -2 90 26 54 0.21 0.95 0">
             <ReadingReport />
           </div>
@@ -87,6 +88,7 @@ export default function Home() {
         </section>
         </Journey>
       </main>
+      <Onward />
       <GazeTrail />
     </PageTransition>
   );

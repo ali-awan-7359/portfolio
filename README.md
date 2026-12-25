@@ -15,7 +15,7 @@ The personal portfolio of **Muhammad Ali Awan**, full-stack developer.
 
 </div>
 
-My final year project tracked eyes through a webcam to help detect dyslexia, so this site opens on a camera lens. It's drawn live by a WebGL shader, and scrolling takes you through the glass into one long 3D drive up a mountain valley, from dawn to moonlight.
+My final year project tracked eyes through a webcam to help detect dyslexia, so this site opens on a camera lens. It's drawn live by a WebGL shader, and scrolling takes you through the glass into one long 3D drive up a mountain valley, from dawn to moonlight. Wherever it stops, a small road sign says what's next, and pressing it takes you there.
 
 The page also borrows the way eye-tracking studies draw reading. Your cursor stands in for your eyes: each pause leaves a circle, and at the end the page shows you how you read it. The trail never leaves your browser.
 

@@ -4,7 +4,7 @@ import HoldStill from "@/components/HoldStill";
 /** The dyslexia world: giant solid letters on bright paper, and a sentence that won't hold still. */
 export default function Dyslexia() {
   return (
-    <article className="place dyslexia-world" data-gaze="Dyslexia project">
+    <article className="place dyslexia-world" data-gaze="Dyslexia project" data-next="Spotting dyslexia">
       <div className="scene-in">
         <div data-world="dyslexia" data-road="0 34" data-shot="-5 3 190 5 13 130 60" />
         <div data-world="dyslexia" data-road="34 96" data-shot="4 10 122 0 23 -40 56" />
@@ -26,7 +26,7 @@ export default function Dyslexia() {
           </p>
         </div>
       </div>
-      <div className="scene-play" data-world="dyslexia" data-road="112 112" data-shot="0 26 90 0 26 -40 36" data-play="1">
+      <div className="scene-play" data-next="Hold the letters still" data-world="dyslexia" data-road="112 112" data-shot="0 26 90 0 26 -40 36" data-play="1">
         <div className="scene-stage"><HoldStill /></div>
       </div>
       <div className="scene-out" data-world="dyslexia" data-road="112 150" data-shot="-66 40 96 6 16 -34 52" />

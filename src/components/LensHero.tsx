@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import RoadCar from "@/components/RoadCar";
 import { journey } from "@/journey/state";
 import { createLens, irisColour } from "@/lib/iris";
 
@@ -138,20 +139,7 @@ export default function LensHero({ children }: { children: ReactNode }) {
         <div ref={pupilRef} className="pupil">{children}</div>
         <button ref={cueRef} type="button" className="cue" onClick={enter}>
           <span>Scroll to <br />drive in</span>
-          <svg viewBox="0 0 72 150" aria-hidden="true">
-            <path className="cue-road" d="M0 0H72V150H0Z" />
-            <path className="cue-edge" d="M5 0V150M67 0V150" />
-            <path className="cue-dash" d="M36 -40V190" />
-            <g className="cue-car">
-              <path className="cue-beam" d="M26 70L12 136H60L46 70Z" />
-              <rect x="22" y="18" width="28" height="54" rx="8" />
-              <path className="cue-glass" d="M26 52H46L44 60H28ZM27 27H45V32H27Z" />
-              <path className="cue-lamps" d="M25 70H31M41 70H47" />
-            </g>
-            <defs>
-              <linearGradient id="cue-light" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#fff" stopOpacity="0.75" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
-            </defs>
-          </svg>
+          <RoadCar light />
         </button>
       </div>
     </section>

@@ -7,7 +7,7 @@ import PuzzleDemo from "@/components/PuzzleDemo";
  */
 export default function Chess() {
   return (
-    <article id="work" className="place chess" data-gaze="4 Pawn Puzzle">
+    <article id="work" className="place chess" data-gaze="4 Pawn Puzzle" data-next="4 Pawn Puzzle">
       <div className="scene-in">
         <div data-world="chess" data-road="29 22" data-shot="14.5 2.6 57 20.5 11.5 36 60" />
         <div data-world="chess" data-road="22 -8" data-shot="1 3.4 30 -0.5 9 -14 66" />
@@ -30,7 +30,7 @@ export default function Chess() {
           </p>
         </div>
       </div>
-      <div className="scene-play" data-world="chess" data-road="-12 -12" data-shot="0 120 60 0 0 0 34" data-play="1">
+      <div className="scene-play" data-next="Play the puzzle" data-world="chess" data-road="-12 -12" data-shot="0 120 60 0 0 0 34" data-play="1">
         <div className="scene-stage">
           <PuzzleDemo hint />
         </div>

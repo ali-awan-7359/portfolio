@@ -39,7 +39,7 @@ export default function WriteToMe() {
   );
 
   return (
-    <div className="write" data-road="2540 2650" data-shot="20 4 -2 120 40 56 0.2 0.75 0">
+    <div className="write" data-next="Write to me" data-road="2540 2650" data-shot="20 4 -2 120 40 56 0.2 0.75 0">
       <div className="wrap write-row">
         <div>
           <h2>Your turn to write</h2>

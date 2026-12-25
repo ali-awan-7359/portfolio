@@ -4,7 +4,7 @@ import GazeDemo from "@/components/GazeDemo";
 /** The Gaze world: a curved wall of writing, with a page to read hanging in front of it. */
 export default function Gaze() {
   return (
-    <article className="place gaze-world" data-gaze="Gaze">
+    <article className="place gaze-world" data-gaze="Gaze" data-next="Gaze">
       <div className="scene-in">
         <div data-world="gaze" data-road="0 0" data-shot="-70 6 34 -128 9 -24 58" />
         <div data-world="gaze" data-road="0 0" data-shot="46 22 214 -4 2 0 56" />
@@ -27,7 +27,7 @@ export default function Gaze() {
           </p>
         </div>
       </div>
-      <div className="scene-play" data-world="gaze" data-road="0 0" data-shot="0 0 200 0 0 0 34" data-play="1">
+      <div className="scene-play" data-next="See what you read" data-world="gaze" data-road="0 0" data-shot="0 0 200 0 0 0 34" data-play="1">
         <div className="scene-stage"><GazeDemo /></div>
       </div>
       <div className="scene-out" data-world="gaze" data-road="0 0" data-shot="-128 24 176 22 -4 -10 54" />
