@@ -9,7 +9,6 @@ import Mountain from "@/components/Mountain";
 import PageTransition from "@/components/PageTransition";
 import PuzzleDemo from "@/components/PuzzleDemo";
 import ReadingReport from "@/components/ReadingReport";
-import SalesDemo from "@/components/SalesDemo";
 import SiteHeader from "@/components/SiteHeader";
 import Skills from "@/components/Skills";
 import TrailToggle from "@/components/TrailToggle";
@@ -87,23 +86,6 @@ export default function Home() {
             <p>
               The first step was working out which way an eye is pointing. This one does what my early script did: it
               calls left, center or right, and notices a blink. Press and hold to shut it.
-            </p>
-          </Project>
-
-          <Project
-            lane="Sales OS"
-            slug="elite-cars-sales-os"
-            title="Elite Cars Sales OS"
-            links={[["Code", "https://github.com/ali-awan-7359/elitecarsmyCRM"]]}
-            demo={<SalesDemo />}
-          >
-            <p>
-              A research and outreach tool for a chauffeur company. It finds registered businesses in 18 towns through
-              the Companies House API, scores them, looks for contact details and sends email in slow, polite batches.
-            </p>
-            <p>
-              The part I care about is what it refuses to do. The exclusion list is checked again at the moment of
-              sending, and an address it isn&rsquo;t sure about is held back. Tick a few boxes and send.
             </p>
           </Project>
 

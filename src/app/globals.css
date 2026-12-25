@@ -115,16 +115,6 @@ h1 { font-size: calc(var(--pupil) * 0.208); line-height: 1.08; max-width: 9.4em;
 .shut canvas { visibility: hidden; }
 .reading { display: block; text-align: center; font-size: clamp(30px, 4.4vw, 60px); line-height: 1; font-weight: 500; letter-spacing: -0.03em; color: var(--gaze); }
 
-.sales { background: #f1f1f0; padding: clamp(18px, 3.4vw, 44px); }
-.sales table { width: 100%; border-collapse: collapse; }
-.sales th { text-align: left; font-size: 15px; font-weight: 400; padding: 0 12px 10px 0; vertical-align: bottom; }
-.sales td { border-top: 1px solid #05050533; padding: 12px 12px 12px 0; }
-.sales b, .sales small { display: block; line-height: 1.3; }
-.sales small { font-size: 15px; }
-.sales .ok { color: #08703a; }
-.sales .stop { color: #c4161c; }
-.sales label { display: grid; place-items: center start; min-height: 44px; min-width: 44px; }
-.sales input { width: 24px; height: 24px; accent-color: var(--ink); }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 18px; }
 .row p { font-size: 16px; }
 

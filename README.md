@@ -26,7 +26,6 @@ The page also borrows the way eye-tracking studies draw reading. Your cursor sta
 | Opening | An iris that follows you, blinks when clicked and dilates as you scroll |
 | Whole page | A live reading trail, and four eye colours that set the accent |
 | Dyslexia project | An eye that follows you, calls left, center or right, and blinks |
-| Elite Cars Sales OS | Send a pretend batch and see which emails are refused |
 | Karakoram Trails | Change the time of day, then drive from Skardu to the Chinese border by scrolling |
 | 4 Pawn Puzzle | Play it, or watch the shortest solution (25 moves) |
 | Contact | Build a message from tappable words, then press the pupil to send it on WhatsApp |
@@ -37,7 +36,7 @@ The page also borrows the way eye-tracking studies draw reading. Your cursor sta
 | --- | --- |
 | `/` | The eye, experience, projects, skills and contact |
 | `/about` | A longer introduction |
-| `/work/...` | How each of the four projects was built, with its demo |
+| `/work/...` | How each of the three projects was built, with its demo |
 
 Every page has its own title, description, share image and structured data. `src/lib/site.ts` holds the site address and the details search engines read.
 

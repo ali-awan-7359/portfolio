@@ -6,7 +6,6 @@ import JsonLd from "@/components/JsonLd";
 import Mountain from "@/components/Mountain";
 import PageTransition from "@/components/PageTransition";
 import PuzzleDemo from "@/components/PuzzleDemo";
-import SalesDemo from "@/components/SalesDemo";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { projects } from "@/data/projects";
@@ -14,7 +13,6 @@ import { breadcrumbs, pageMetadata, person, site } from "@/lib/site";
 
 const demos: Record<string, ReactNode> = {
   "dyslexia-eye-tracking": <EyeDemo />,
-  "elite-cars-sales-os": <SalesDemo />,
   "4-pawn-puzzle": <PuzzleDemo />,
 };
 
