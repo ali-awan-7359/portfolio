@@ -9,9 +9,9 @@ The personal portfolio of **Muhammad Ali Awan**, full-stack developer.
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
 
-**[Visit the live site](https://portfolio-nu-weld-1cz43ba4ts.vercel.app)**
+**[Visit the live site](https://ali-awan.vercel.app)**
 
-[![An eye with Muhammad Ali Awan's name in the pupil](src/app/opengraph-image.jpg)](https://portfolio-nu-weld-1cz43ba4ts.vercel.app)
+[![An eye with Muhammad Ali Awan's name in the pupil](src/app/opengraph-image.jpg)](https://ali-awan.vercel.app)
 
 </div>
 
