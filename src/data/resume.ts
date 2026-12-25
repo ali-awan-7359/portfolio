@@ -2,7 +2,13 @@ export const contact = {
   whatsapp: { label: "+92 340 4746647", href: "https://wa.me/923404746647" },
   email: "aliaawan056@gmail.com",
   github: "https://github.com/ali-awan-7359",
-  linkedin: "https://linkedin.com/in/muhammedaliawann",
+  linkedin: "https://www.linkedin.com/in/muhammedaliawann",
+  profiles: [
+    ["LinkedIn", "https://www.linkedin.com/in/muhammedaliawann"],
+    ["X", "https://x.com/MuhammaAli_7359"],
+    ["YouTube", "https://youtube.com/@aliaawaan"],
+    ["Instagram", "https://instagram.com/ali__awan__"],
+  ] as [string, string][],
 };
 
 export type Entry = {

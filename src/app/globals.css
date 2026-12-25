@@ -128,7 +128,8 @@ h1 { font-size: calc(var(--pupil) * 0.208); line-height: 1.08; max-width: 9.4em;
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 18px; }
 .row p { font-size: 16px; }
 
-.mountain { position: relative; min-height: 100svh; display: grid; align-items: end; overflow: clip; margin-block: clamp(32px, 5vw, 80px); }
+.mountain { position: relative; min-height: 100svh; display: grid; align-items: end; overflow: clip; }
+.karakoram { margin-block: clamp(32px, 5vw, 80px); }
 .photo { position: absolute; inset: 0; }
 .scene { position: absolute; top: 0; left: 50%; width: max(100vw, 100svh); aspect-ratio: 1; translate: -50% 0; }
 .scene .front { position: absolute; top: 0; width: 100%; height: auto; }
@@ -140,6 +141,35 @@ h1 { font-size: calc(var(--pupil) * 0.208); line-height: 1.08; max-width: 9.4em;
 .slider { display: flex; align-items: center; gap: 16px; min-height: 52px; }
 .slider input { flex: 1; min-width: 0; height: 44px; accent-color: var(--gaze); }
 .slider output { width: 3.2em; text-align: right; font-variant-numeric: tabular-nums; }
+
+.drive { height: 460svh; }
+.drive-pin { position: sticky; top: 0; height: 100svh; display: grid; grid-template-rows: minmax(0, 1fr) auto; background: var(--black); }
+.drive-scene { position: relative; overflow: clip; background: #f0ece1; }
+.world { position: absolute; top: 0; left: 0; transform-origin: 0 0; will-change: transform; }
+.world svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.place-name { font-size: 92px; font-weight: 700; letter-spacing: -0.05em; }
+.place-note { font-size: 28px; font-weight: 500; }
+.snow { position: absolute; inset: 0; }
+.snow i { position: absolute; top: -12px; border-radius: 50%; background: #fff; animation: fall linear infinite; }
+@keyframes fall { to { transform: translate(-80px, 105svh); } }
+.climb { width: 100%; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 8px 48px; align-items: end; padding-block: 18px 14px; }
+.climb p { padding-bottom: 12px; font-size: 16px; }
+.climb p b { display: block; font-size: clamp(34px, 3.6vw, 52px); font-weight: 500; line-height: 1.1; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
+.profile { position: relative; height: clamp(48px, 9svh, 84px); }
+.profile svg { width: 100%; height: 100%; overflow: visible; }
+.profile polygon { fill: var(--gaze); opacity: 0.18; }
+.profile polyline { fill: none; stroke: var(--gaze); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.profile i { position: absolute; width: 16px; height: 16px; margin: -8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px var(--black); }
+.stops { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.stops button { min-height: 48px; font-size: 16px; line-height: 1.2; opacity: 0.75; }
+.stops button:hover, .stops [aria-current] { color: var(--gaze); opacity: 1; }
+
+.seasons { display: grid; gap: 14px; font-size: 17px; }
+.seasons li { display: grid; grid-template-columns: 9em minmax(0, 1fr); align-items: center; gap: 4px 16px; }
+.seasons span:last-child { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; text-align: center; font-size: 13px; }
+.seasons i { padding-block: 5px; font-style: normal; background: #0505050f; color: #595959; }
+.seasons [data-s="1"] { background: color-mix(in srgb, var(--gaze) 24%, #fff); color: var(--ink); }
+.seasons [data-s="2"] { background: var(--gaze); color: #fff; }
 
 .puzzle { display: flex; gap: 32px; align-items: flex-end; }
 .board { position: relative; flex: 0 1 400px; min-width: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -193,8 +223,45 @@ h1 { font-size: calc(var(--pupil) * 0.208); line-height: 1.08; max-width: 9.4em;
 .write footer { display: flex; flex-wrap: wrap; align-items: center; gap: 0 32px; }
 .write footer a { display: flex; align-items: center; min-height: 44px; }
 
+/* Case studies and the about page */
+.case-top { padding-block: clamp(150px, 20vw, 260px) clamp(48px, 7vw, 100px); }
+.case-top h1 { max-width: 12em; font-size: clamp(44px, 8.4vw, 124px); line-height: 0.98; }
+.lead { max-width: 30em; margin-top: clamp(20px, 3vw, 40px); font-size: clamp(21px, 2.3vw, 31px); line-height: 1.32; letter-spacing: -0.015em; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 48px; margin-block: clamp(40px, 6vw, 80px) 20px; }
+.facts dt { color: var(--gaze); }
+.case-demo { padding-block: clamp(56px, 8vw, 120px); }
+.case-demo > p { max-width: 30em; margin-bottom: 32px; font-size: 21px; line-height: 1.4; }
+.case-demo > div { max-width: 860px; margin-inline: auto; }
+.case-body { padding-block: clamp(40px, 6vw, 90px) clamp(64px, 9vw, 140px); }
+.case-body > section { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px 72px; padding-block: clamp(32px, 4.4vw, 64px); border-top: 1px solid #05050533; }
+.case-body > section:first-child { border-top: 0; }
+.case-body h2 { font-size: clamp(28px, 3.4vw, 48px); }
+.case-body section > div { display: grid; gap: 18px; max-width: 34em; font-size: 20px; line-height: 1.55; }
+.case-body ol { padding-left: 1.3em; list-style: decimal; }
+.case-body ol li { padding-block: 5px; }
+.bars { display: grid; gap: 12px; font-size: 17px; }
+.bars li { display: grid; grid-template-columns: 1fr auto; }
+.bars i { grid-row: 2; grid-column: 1 / -1; height: 8px; border-radius: 4px; background: var(--gaze); }
+.bars b { font-weight: 500; }
+.work-list { display: grid; gap: 26px; }
+.work-list a { font-size: 24px; line-height: 1.6; letter-spacing: -0.02em; }
+
+.site-footer { padding-block: clamp(56px, 8vw, 120px) 40px; }
+.next { display: block; width: fit-content; font-size: clamp(38px, 7.4vw, 108px); line-height: 1.02; letter-spacing: -0.035em; text-decoration: none; }
+.next small { display: block; margin-bottom: 14px; font-size: 18px; letter-spacing: 0; color: var(--gaze); }
+.next:hover { color: var(--gaze); }
+.foot-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 48px; margin-top: clamp(56px, 8vw, 110px); }
+.foot-links b { display: block; font-weight: 500; color: var(--gaze); }
+.foot-links a { display: flex; align-items: center; width: fit-content; min-height: 40px; }
+
+/* The next page opens through a widening pupil */
+::view-transition-old(.pupil) { animation: hold 0.75s both; }
+::view-transition-new(.pupil) { animation: dilate 0.75s cubic-bezier(0.6, 0, 0.2, 1) both; mix-blend-mode: normal; background: var(--black); }
+@keyframes hold { from { opacity: 1; } to { opacity: 1; } }
+@keyframes dilate { from { clip-path: circle(0 at 50% 50svh); } to { clip-path: circle(120vmax at 50% 50svh); } }
+
 @media (max-width: 860px) {
-  .intro, .mountain .wrap, .project, .project:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); }
+  .intro, .mountain .wrap, .case-body > section, .project, .project:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); }
   .project:nth-of-type(even) .about { order: 0; }
   .years { display: none; }
   .jobs summary { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; }
@@ -202,6 +269,12 @@ h1 { font-size: calc(var(--pupil) * 0.208); line-height: 1.08; max-width: 9.4em;
   .jobs .track { grid-row: 3; grid-column: 1 / -1; margin-top: 8px; }
 }
 @media (max-width: 560px) {
+  .facts, .foot-links { grid-template-columns: minmax(0, 1fr); }
+  .case-body section > div { font-size: 18px; }
+  .climb { grid-template-columns: minmax(0, 1fr); padding-top: 12px; }
+  .climb p { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 0; font-size: 15px; }
+  .stops button { font-size: 13px; }
+  .seasons li { grid-template-columns: minmax(0, 1fr); }
   header { gap: 0 12px; }
   header nav { order: 3; width: 100%; }
   header .name { font-size: 16px; }
@@ -214,7 +287,8 @@ h1 { font-size: calc(var(--pupil) * 0.208); line-height: 1.08; max-width: 9.4em;
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .board .piece { transition: none; }
-  .message button span { animation: none; }
+  .message button span, .snow i { animation: none; }
+  ::view-transition-old(.pupil), ::view-transition-new(.pupil) { animation: none; }
 }
 
 /* Browsers without scroll timelines simply show the finished state. */

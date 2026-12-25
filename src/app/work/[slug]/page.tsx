@@ -1,0 +1,103 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
+import EyeDemo from "@/components/EyeDemo";
+import JsonLd from "@/components/JsonLd";
+import Mountain from "@/components/Mountain";
+import PageTransition from "@/components/PageTransition";
+import PuzzleDemo from "@/components/PuzzleDemo";
+import SalesDemo from "@/components/SalesDemo";
+import SiteFooter from "@/components/SiteFooter";
+import SiteHeader from "@/components/SiteHeader";
+import { projects } from "@/data/projects";
+import { breadcrumbs, pageMetadata, person, site } from "@/lib/site";
+
+const demos: Record<string, ReactNode> = {
+  "dyslexia-eye-tracking": <EyeDemo />,
+  "elite-cars-sales-os": <SalesDemo />,
+  "4-pawn-puzzle": <PuzzleDemo />,
+};
+
+// Every case study is prebuilt, so there is no loading state to stream.
+export const instant = false;
+
+export function generateStaticParams() {
+  return projects.map(({ slug }) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const project = projects.find((p) => p.slug === slug);
+  if (!project) return {};
+  return pageMetadata({
+    path: `/work/${slug}`,
+    title: project.title,
+    description: project.description,
+    image: { url: `/og/${slug}.jpg`, alt: `${project.name}, by ${site.name}` },
+  });
+}
+
+export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
+  const { slug } = await params;
+  const index = projects.findIndex((p) => p.slug === slug);
+  if (index < 0) notFound();
+  const project = projects[index];
+  const path = `/work/${slug}`;
+
+  return (
+    <PageTransition>
+      <JsonLd
+        graph={[
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": `${site.url}${path}#project`,
+            name: project.name,
+            description: project.description,
+            url: site.url + path,
+            image: `${site.url}/og/${slug}.jpg`,
+            codeRepository: project.repo,
+            keywords: project.tech.join(", "),
+            author: { "@id": person["@id"] },
+            creator: { "@id": person["@id"] },
+          },
+          person,
+          breadcrumbs(project.name, path),
+        ]}
+      />
+      <SiteHeader />
+      <main>
+        <section className="case-top black wrap">
+          <h1>{project.name}</h1>
+          <p className="lead">{project.lead}</p>
+          <dl className="facts">
+            {project.facts.map(([label, value]) => (
+              <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+            ))}
+          </dl>
+          <p className="links">
+            {project.links.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
+          </p>
+        </section>
+        <div className="white">
+          {slug === "karakoram-trails" ? (
+            <Mountain><p>{project.tryIt}</p></Mountain>
+          ) : (
+            <section className="case-demo wrap" aria-label="Try it">
+              <p>{project.tryIt}</p>
+              <div>{demos[slug]}</div>
+            </section>
+          )}
+          <div className="case-body wrap">
+            {project.sections.map(({ heading, body }) => (
+              <section key={heading}>
+                <h2>{heading}</h2>
+                <div>{body}</div>
+              </section>
+            ))}
+          </div>
+        </div>
+      </main>
+      <SiteFooter next={projects[(index + 1) % projects.length]} />
+    </PageTransition>
+  );
+}

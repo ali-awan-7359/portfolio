@@ -27,9 +27,19 @@ The page also borrows the way eye-tracking studies draw reading. Your cursor sta
 | Whole page | A live reading trail, and four eye colours that set the accent |
 | Dyslexia project | An eye that follows you, calls left, center or right, and blinks |
 | Elite Cars Sales OS | Send a pretend batch and see which emails are refused |
-| Karakoram Trails | Scroll the name into the clouds, and change the time of day |
+| Karakoram Trails | Change the time of day, then drive from Skardu to the Chinese border by scrolling |
 | 4 Pawn Puzzle | Play it, or watch the shortest solution (25 moves) |
 | Contact | Build a message from tappable words, then press the pupil to send it on WhatsApp |
+
+## Pages
+
+| Address | What's there |
+| --- | --- |
+| `/` | The eye, experience, projects, skills and contact |
+| `/about` | A longer introduction |
+| `/work/...` | How each of the four projects was built, with its demo |
+
+Every page has its own title, description, share image and structured data. `src/lib/site.ts` holds the site address and the details search engines read.
 
 ## Getting started
 
@@ -58,13 +68,18 @@ Then open [http://localhost:3000](http://localhost:3000).
 
 ```text
 src/
-├── app/           Page, layout and styles
+├── app/           Pages, styles, sitemap and robots.txt
 ├── components/    The reading trail and the project demos
-├── data/          Resume content: edit this to update jobs, skills and links
-└── lib/           Iris shader, trail storage and puzzle rules
+├── data/          Resume and case studies: edit these to update the content
+└── lib/           Iris shader, trail storage, puzzle rules and search details
 tests/             Puzzle tests
 ```
 
+## Credits
+
+- Passu Cones photo by [Jessica Anderson](https://unsplash.com/photos/a-long-road-with-a-mountain-in-the-background-K5VKk53u7ko) on Unsplash, used under the [Unsplash License](https://unsplash.com/license)
+- Chess pieces from [SVG Repo](https://www.svgrepo.com)
+
 ## Contact
 
-[GitHub](https://github.com/ali-awan-7359) · [LinkedIn](https://linkedin.com/in/muhammedaliawann)
+[GitHub](https://github.com/ali-awan-7359) · [LinkedIn](https://linkedin.com/in/muhammedaliawann) · [Website](https://ali-awan.vercel.app)

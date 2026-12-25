@@ -1,24 +1,31 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import Experience from "@/components/Experience";
 import EyeDemo from "@/components/EyeDemo";
 import GazeTrail from "@/components/GazeTrail";
 import IrisHero from "@/components/IrisHero";
-import IrisPicker from "@/components/IrisPicker";
+import JsonLd from "@/components/JsonLd";
 import Mountain from "@/components/Mountain";
+import PageTransition from "@/components/PageTransition";
 import PuzzleDemo from "@/components/PuzzleDemo";
 import ReadingReport from "@/components/ReadingReport";
 import SalesDemo from "@/components/SalesDemo";
+import SiteHeader from "@/components/SiteHeader";
 import Skills from "@/components/Skills";
 import TrailToggle from "@/components/TrailToggle";
 import WriteToMe from "@/components/WriteToMe";
+import { pageMetadata, person, site, website } from "@/lib/site";
 
-function Project(props: { lane: string; title: string; links: [string, string][]; demo: ReactNode; children: ReactNode }) {
+export const metadata = pageMetadata({ path: "/", title: site.title, description: site.description });
+
+function Project(props: { lane: string; slug: string; title: string; links: [string, string][]; demo: ReactNode; children: ReactNode }) {
   return (
     <article className="project wrap" data-gaze={props.lane}>
       <div className="about">
         <h3>{props.title}</h3>
         {props.children}
         <p className="links">
+          <Link href={`/work/${props.slug}`} transitionTypes={["pupil"]}>How I built it</Link>
           {props.links.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
         </p>
       </div>
@@ -29,17 +36,10 @@ function Project(props: { lane: string; title: string; links: [string, string][]
 
 export default function Home() {
   return (
-    <>
+    <PageTransition>
+      <JsonLd graph={[website, person]} />
       <a className="skip" href="#experience">Skip to experience</a>
-      <header className="black">
-        <a className="name" href="#top">Muhammad Ali Awan</a>
-        <nav aria-label="Main">
-          <a href="#experience">Experience</a>
-          <a href="#work">Work</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <IrisPicker />
-      </header>
+      <SiteHeader />
 
       <main id="top">
         <IrisHero>
@@ -53,8 +53,8 @@ export default function Home() {
 
         <section className="black wrap intro" data-gaze="About me">
           <p>
-            I&rsquo;m a software engineer at Vereon Nexus, working in TypeScript, Next.js and Kotlin. Before that I built
-            AI tools, ran projects and spent a year in the US as an exchange student.
+            I&rsquo;m Muhammad Ali Awan, a software engineer at Vereon Nexus, working in TypeScript, Next.js and Kotlin.
+            Before that I built AI tools, ran projects and spent a year in the US as an exchange student.
           </p>
           <div className="key">
             <p>
@@ -75,6 +75,7 @@ export default function Home() {
 
           <Project
             lane="Dyslexia project"
+            slug="dyslexia-eye-tracking"
             title="Spotting dyslexia with a webcam"
             links={[["Early gaze-tracking script", "https://github.com/ali-awan-7359/eyegazeFYP"]]}
             demo={<EyeDemo />}
@@ -91,6 +92,7 @@ export default function Home() {
 
           <Project
             lane="Sales OS"
+            slug="elite-cars-sales-os"
             title="Elite Cars Sales OS"
             links={[["Code", "https://github.com/ali-awan-7359/elitecarsmyCRM"]]}
             demo={<SalesDemo />}
@@ -110,8 +112,10 @@ export default function Home() {
             <p>
               A website for Luqman, who runs trips through northern Pakistan from Skardu. Scrolling drives a car up the
               Karakoram Highway through five stops, and a planner turns your choices into a WhatsApp message he can answer.
+              Keep going to try the road.
             </p>
             <p className="links">
+              <Link href="/work/karakoram-trails" transitionTypes={["pupil"]}>How I built it</Link>
               <a href="https://tourism-website-five-chi.vercel.app">Visit the site</a>
               <a href="https://github.com/ali-awan-7359/tourismWebsite">Code</a>
             </p>
@@ -119,6 +123,7 @@ export default function Home() {
 
           <Project
             lane="4 Pawn Puzzle"
+            slug="4-pawn-puzzle"
             title="4 Pawn Puzzle"
             links={[
               ["Full version", "https://4pawnpuzzle.vercel.app"],
@@ -152,6 +157,6 @@ export default function Home() {
         </section>
       </main>
       <GazeTrail />
-    </>
+    </PageTransition>
   );
 }
