@@ -286,8 +286,10 @@ export async function createChess(renderer: THREE.WebGLRenderer, small: boolean)
 
   /** Finds where to stand so the whole board fits this screen. */
   const standBack = (w: number, h: number) => {
-    if (fitted === `${w} ${h}`) return;
-    fitted = `${w} ${h}`;
+    // On a phone the address bar covers the foot of the picture, and the buttons for a finished game go under the board.
+    const hidden = Math.max(0, h - document.documentElement.clientHeight), under = hidden + (w <= 860 ? 76 : 20);
+    if (fitted === `${w} ${h} ${under}`) return;
+    fitted = `${w} ${h} ${under}`;
     const probe = new THREE.PerspectiveCamera(PLAY_FOV, w / h, 0.5, 3000);
     const corners = [-32, 32].flatMap((x) => [new THREE.Vector3(x, 14, -46), new THREE.Vector3(x, 0, 49)]);
     let far = 150, z = 0;
@@ -297,7 +299,7 @@ export async function createChess(renderer: THREE.WebGLRenderer, small: boolean)
       probe.updateMatrixWorld();
       const seen = corners.map((c) => projected.copy(c).project(probe).clone());
       const top = Math.max(...seen.map((p) => p.y)), low = Math.min(...seen.map((p) => p.y)), side = Math.max(...seen.map((p) => p.x));
-      const ceiling = 1 - (2 * 84) / h, floor = -1 + 40 / h;
+      const ceiling = 1 - (2 * 84) / h, floor = -1 + (2 * under) / h;
       z -= ((top + low) / 2 - (ceiling + floor) / 2) * 22;
       far *= mix(1, Math.max((top - low) / (ceiling - floor), side / 0.93), 0.6);
     }

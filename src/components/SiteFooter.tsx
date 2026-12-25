@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LensLinks from "@/components/LensLinks";
 import { contact } from "@/data/resume";
 import { projects } from "@/data/projects";
 
@@ -23,11 +24,10 @@ export default function SiteFooter({ next }: { next: { name: string; slug: strin
             <a href={contact.whatsapp.href}>WhatsApp</a>
             <a href={`mailto:${contact.email}`}>{contact.email}</a>
           </p>
-          <p>
+          <div>
             <b>Elsewhere</b>
-            <a href={contact.github} rel="me">GitHub</a>
-            {contact.profiles.map(([label, href]) => <a key={href} href={href} rel="me">{label}</a>)}
-          </p>
+            <LensLinks />
+          </div>
         </div>
       </div>
     </footer>

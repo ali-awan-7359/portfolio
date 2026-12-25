@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import CopyEmail from "@/components/CopyEmail";
+import LensLinks from "@/components/LensLinks";
 import { contact } from "@/data/resume";
 import { journey } from "@/journey/state";
 
@@ -64,8 +65,7 @@ export default function WriteToMe() {
         <a href={contact.whatsapp.href}>{contact.whatsapp.label}</a>
         <a href={`mailto:${contact.email}`}>{contact.email}</a>
         <CopyEmail email={contact.email} />
-        <a href={contact.github}>GitHub</a>
-        <a href={contact.linkedin}>LinkedIn</a>
+        <LensLinks only={["GitHub", "LinkedIn"]} />
       </footer>
     </div>
   );

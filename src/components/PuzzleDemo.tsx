@@ -122,6 +122,11 @@ export default function PuzzleDemo({ hint = false }: { hint?: boolean }) {
       : `All four in ${moves.length} moves. The shortest way takes 25.`;
   }
 
+  // On a phone there's no room beside the board, so what to do next goes on it.
+  let short = status;
+  if (!playing && left && selected !== null) short = "Now pick where it should go.";
+  else if (!playing && !moves.length) short = "Your move. Pick a white piece.";
+
   let line = "Your move. Pick a white piece, then where it should go.";
   if (left === 0) line = shown ? "That’s all four. Now you try it." : "You got all four.";
   else if (playing) line = "Watch closely. This is the shortest way out.";
@@ -169,7 +174,10 @@ export default function PuzzleDemo({ hint = false }: { hint?: boolean }) {
           ))}
         </div>
         {/* The score sits in the missing row, and the controls in the three missing squares. */}
-        <p className="score" aria-live={playing ? "off" : "polite"}>{status}</p>
+        <p className="score" aria-live={playing ? "off" : "polite"}>
+          <span className={hint ? "wide" : undefined}>{status}</span>
+          {hint && <span className="slim">{short}</span>}
+        </p>
         <div className="controls">
           <button type="button" onClick={() => dispatch({ type: playing ? "stop" : "solve" })}>
             <Icon d={playing ? "M7 6h3.5v12H7zM13.5 6H17v12h-3.5z" : "M8 5l11 7-11 7z"} solid />

@@ -253,6 +253,9 @@ body:has(.journey) header[data-scrolled] { background: linear-gradient(#050505c9
 .words-flat :is(span:hover, [data-still]) i, .words-flat[data-still] i { transform: none !important; }
 .journey[data-dyslexia] .words-flat { display: none; }
 .scene-hint { position: absolute; left: max(20px, calc(50vw - 620px)); bottom: 7svh; max-width: 11em; font-size: clamp(20px, 1.9vw, 28px); line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; }
+.journey[data-chess] .scene-hint { position: fixed; opacity: 0; visibility: hidden; transition: opacity 0.25s, visibility 0.25s; }
+.journey[data-chess] .scene-stage:has([data-laid]) .scene-hint { opacity: 1; visibility: visible; }
+.score .slim { display: none; }
 .scene-hint .after { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; font-size: 16px; letter-spacing: 0; }
 .scene-hint .after > * { display: grid; place-items: center; min-height: 44px; padding: 0 18px; font-weight: 600; text-decoration: none; color: #fff; background: #050505a8; box-shadow: inset 0 0 0 1px #ffffff59; transition: background-color 0.2s, color 0.2s; }
 .scene-hint .after a { color: #050505; background: var(--gaze); box-shadow: none; }
@@ -278,8 +281,10 @@ body:has(.journey) header[data-scrolled] { background: linear-gradient(#050505c9
   .journey[data-gaze-world] .gaze-world .read { width: 370px; }
   .journey[data-gaze-world] .gaze-world .read-page { font-size: 17px; }
   .journey[data-gaze-world] .gaze-world [data-part]:first-of-type { font-size: 28px; }
-  .scene-hint { left: 20px; right: 20px; bottom: 3svh; max-width: none; text-align: center; font-size: 17px; }
-  .scene-hint .after { justify-content: center; margin: 10px 0 0; max-width: none; }
+  .scene-hint { left: 20px; right: 20px; bottom: 16px; max-width: none; }
+  .scene-hint > p:first-child, .score .wide { display: none; }
+  .score .slim { display: inline; }
+  .scene-hint .after { flex-wrap: nowrap; justify-content: center; margin: 0; max-width: none; white-space: nowrap; }
 }
 
 /* Skills */
@@ -324,7 +329,20 @@ body:has(.journey) header[data-scrolled] { background: linear-gradient(#050505c9
   .send { --moon: clamp(110px, min(18svh, 37vw), 170px); justify-self: center; }
 }
 .write footer { display: flex; flex-wrap: wrap; align-items: center; gap: 0 32px; }
-.write footer a { display: flex; align-items: center; min-height: 44px; }
+.write footer > a { display: flex; align-items: center; min-height: 44px; }
+.write footer .lens-links { margin-left: auto; }
+.lens-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.lens-links a { display: block; width: 116px; border-radius: 50%; }
+.lens-links svg { display: block; width: 100%; height: auto; }
+.lens-rim { fill: none; stroke: var(--gaze); stroke-width: 1.4; }
+.lens-ring { fill: #ffffffd9; font-size: 11px; font-weight: 600; transform-origin: 60px 60px; animation: lens-turn 9s linear infinite paused; }
+.lens-glass { fill: #1b2430; stroke: #000; stroke-width: 3; transition: fill 0.25s; }
+.lens-glare { fill: none; stroke: #ffffff59; stroke-width: 3; stroke-linecap: round; }
+.lens-icon { fill: #fff; transition: fill 0.25s; }
+.lens-links a:is(:hover, :focus-visible) .lens-ring { animation-play-state: running; }
+.lens-links a:is(:hover, :focus-visible) .lens-glass { fill: var(--gaze); }
+.lens-links a:is(:hover, :focus-visible) .lens-icon { fill: #050505; }
+@keyframes lens-turn { to { transform: rotate(360deg); } }
 
 /* For recruiters. The colour follows the chosen eye. */
 .hire { padding-block: clamp(64px, 9vw, 130px); overflow: clip; }
@@ -416,9 +434,11 @@ body:has(.journey) header[data-scrolled] { background: linear-gradient(#050505c9
 .next { display: block; width: fit-content; font-size: clamp(38px, 7.4vw, 108px); line-height: 1.02; letter-spacing: -0.035em; text-decoration: none; }
 .next small { display: block; margin-bottom: 14px; font-size: 18px; letter-spacing: 0; color: var(--gaze); }
 .next:hover { color: var(--gaze); }
-.foot-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 48px; margin-top: clamp(56px, 8vw, 110px); }
+.foot-links { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 372px); gap: 32px 48px; margin-top: clamp(56px, 8vw, 110px); }
 .foot-links b { display: block; font-weight: 500; color: var(--gaze); }
-.foot-links a { display: flex; align-items: center; width: fit-content; min-height: 40px; }
+.foot-links .lens-links { max-width: 372px; margin-top: 14px; }
+.foot-links .lens-links a { width: calc((100% - 24px) / 3); }
+.foot-links > p a { display: flex; align-items: center; width: fit-content; min-height: 40px; }
 
 /* The next page opens through a widening pupil */
 /* Clicks still reach the page while it plays. */
@@ -443,6 +463,7 @@ body:has(.journey) header[data-scrolled] { background: linear-gradient(#050505c9
   .read .slider input { order: 1; flex: 1 0 100%; }
   .cv article { grid-template-columns: minmax(0, 1fr); }
   .facts, .foot-links { grid-template-columns: minmax(0, 1fr); }
+  .write footer .lens-links { margin: 12px 0 0; }
   .case-body section > div { font-size: 18px; }
   .seasons li { grid-template-columns: minmax(0, 1fr); }
   header { gap: 0 12px; }
@@ -459,7 +480,7 @@ body:has(.journey) header[data-scrolled] { background: linear-gradient(#050505c9
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .board .piece, .controls svg { transition: none; }
-  .message button span, .snow i, .cue, .cue * { animation: none; }
+  .message button span, .cue, .cue *, .lens-ring { animation: none; }
   ::view-transition-old(.pupil), ::view-transition-new(.pupil) { animation: none; }
 }
 

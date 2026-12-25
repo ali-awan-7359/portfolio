@@ -124,6 +124,7 @@ export default function Journey({ children }: { children: ReactNode }) {
         if (!flat || !ready.has(name)) continue;
         const shown = name === here ? laid : 0;
         flat.style.opacity = String(shown);
+        flat.toggleAttribute("data-laid", shown > 0.9);
         flat.style.pointerEvents = shown > 0.9 ? "" : "none";
         const matrix = shown && world.overlay(name, flat.offsetWidth, flat.offsetHeight);
         if (matrix) flat.style.transform = `matrix3d(${matrix.map((v) => v.toFixed(7)).join()})`;
