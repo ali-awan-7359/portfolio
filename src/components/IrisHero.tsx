@@ -18,7 +18,8 @@ export default function IrisHero({ children }: { children: ReactNode }) {
     const section = outer.current;
     const canvas = canvasRef.current;
     const text = pupilRef.current;
-    if (!section || !canvas || !text) return;
+    const stage = canvas?.parentElement;
+    if (!section || !canvas || !stage || !text) return;
     const iris = createIris(canvas, true);
     if (!iris) {
       canvas.hidden = true;
@@ -47,7 +48,9 @@ export default function IrisHero({ children }: { children: ReactNode }) {
         slowFrames = 0;
       }
       const w = canvas.clientWidth;
-      const h = canvas.clientHeight;
+      // The canvas is taller than the stage on a phone, to cover the space the address bar leaves behind.
+      const h = stage.clientHeight;
+      const cover = canvas.clientHeight;
       const travel = Math.max(1, section.offsetHeight - h);
       const scroll = clamp(-section.getBoundingClientRect().top / travel);
 
@@ -59,7 +62,7 @@ export default function IrisHero({ children }: { children: ReactNode }) {
 
       // Scrolling dilates the pupil until it swallows the screen.
       const base = text.offsetWidth / 2;
-      const zoom = ((Math.hypot(w, h) * 0.62) / base) ** (scroll ** 1.4);
+      const zoom = ((Math.hypot(w, cover * 2 - h) * 0.62) / base) ** (scroll ** 1.4);
       const breath = calm ? 1 : 1 + 0.012 * Math.sin(time / 900) + 0.008 * Math.sin(time / 370);
 
       let open = calm ? 1 : ease(clamp((time - born - 150) / OPENING));

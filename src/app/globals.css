@@ -69,8 +69,9 @@ header nav { display: flex; gap: 24px; }
 
 /* Hero: the headline sits in the pupil, and scrolling goes through it */
 .hero { height: 220svh; --gaze: var(--on-black); color: #fff; }
-.stage { --pupil: min(36svh, 47vw); position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; place-items: center; background: var(--black); }
+.stage { --pupil: min(36svh, 47vw); position: sticky; top: 0; height: 100svh; overflow: clip visible; display: grid; place-items: center; background: var(--black); }
 .stage canvas, .css-iris { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage canvas { height: 100lvh; }
 .css-iris { background: radial-gradient(circle, #050505 var(--pupil), #c4883c calc(var(--pupil) + 8px), #5d8a78 calc(var(--pupil) * 1.4), #050505 calc(var(--pupil) * 2)); }
 .pupil { position: relative; width: calc(var(--pupil) * 2); aspect-ratio: 1; display: grid; place-items: center; text-align: center; will-change: transform; }
 h1 { font-size: calc(var(--pupil) * 0.208); line-height: 1.08; max-width: 9.4em; }
