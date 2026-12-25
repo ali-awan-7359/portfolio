@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useReducer } from "react";
+import PieceIcon from "@/components/PieceIcon";
 import { isGap, legalMoves, move, pawnsLeft, SOLUTION, squareName, START, type Board, type Piece } from "@/lib/puzzle";
 
 type Move = readonly [from: number, to: number];
@@ -59,13 +60,6 @@ const NAMES: Record<Piece, string> = {
   wn: "white knight",
 };
 
-const SHAPES: Record<string, string> = {
-  p: "M20 6a6 6 0 0 1 4 10.500c4 3 3 8 5 12.500H11c2-4.500 1-9.500 5-12.500A6 6 0 0 1 20 6ZM9 29h22v5H9Z",
-  r: "M10 7h5v4h3V7h4v4h3V7h5v9l-3 2v11H13V18l-3-2ZM9 29h22v5H9Z",
-  b: "M20 4a2.500 2.500 0 0 1 1.800 4.300C27 12 29 17 25 23l1 6H14l1-6c-4-6-2-11 3.200-14.700A2.500 2.500 0 0 1 20 4ZM9 29h22v5H9Z",
-  n: "M14 6l4 3c8 0 12 7 11 20H12c0-6 6-8 6-12-3 0-5 3-8 3l-3-4 7-7ZM9 29h22v5H9Z",
-};
-
 export default function PuzzleDemo() {
   const [state, dispatch] = useReducer(reducer, fresh);
   const { moves, selected, playing } = state;
@@ -106,15 +100,13 @@ export default function PuzzleDemo() {
           );
         })}
         {piecesAfter(moves).map(({ id, piece, square, taken }) => (
-          <svg
+          <span
             key={id}
             className={taken ? "piece taken" : "piece"}
             style={{ translate: `${(square % 4) * 100}% ${Math.floor(square / 4) * 100}%` }}
-            viewBox="0 0 40 40"
-            aria-hidden="true"
           >
-            <path d={SHAPES[piece[1]]} fill={piece[0] === "w" ? "#fff" : "#050505"} stroke="#050505" strokeWidth="1.5" strokeLinejoin="round" />
-          </svg>
+            <PieceIcon piece={piece} />
+          </span>
         ))}
       </div>
       <div className="puzzle-side">

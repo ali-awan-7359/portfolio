@@ -33,7 +33,12 @@ export default function Mountain({ children }: { children: ReactNode }) {
   return (
     <article className="mountain black" data-gaze="Karakoram Trails">
       <div className="photo">
-        <Image src="/images/passu-cones.jpg" alt="The road to the Passu Cones, rock spires half hidden in cloud" fill sizes="(max-aspect-ratio: 1/1) 100vh, 100vw" />
+        <div className="scene">
+          <Image src="/images/passu-cones.jpg" alt="The road to the Passu Cones, rock spires half hidden in cloud" fill sizes="max(100vw, 100vh)" />
+          <span className="behind" aria-hidden="true">KARAKORAM</span>
+          {/* The same photo without its sky, so the clouds and peaks cover the word. */}
+          <Image className="front" src="/images/passu-front.webp" alt="" width={2000} height={1200} sizes="max(100vw, 100vh)" />
+        </div>
         <i style={{ background: colour, opacity: strength, mixBlendMode: "multiply" }} />
         <i style={{ background: `radial-gradient(ellipse at 50% 45%, ${colour}, transparent 65%)`, opacity: glow, mixBlendMode: "screen" }} />
         <i className="ground" />

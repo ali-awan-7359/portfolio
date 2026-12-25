@@ -102,8 +102,8 @@ export const skills: { group: string; items: Skill[] }[] = [
   {
     group: "Languages",
     items: [
-      { name: "TypeScript", used: [vereon, sales, trails] },
-      { name: "JavaScript", used: [gsp, pawns] },
+      { name: "TypeScript", used: [vereon, sales, trails, pawns] },
+      { name: "JavaScript", used: [gsp] },
       { name: "Python", used: [vereon, eyes] },
       { name: "Kotlin", used: [vereon] },
       { name: "Java" },
@@ -114,7 +114,7 @@ export const skills: { group: string; items: Skill[] }[] = [
     group: "Front end",
     items: [
       { name: "React", used: [horizon, gsp, sales, trails, pawns] },
-      { name: "Next.js", used: [vereon, sales, trails] },
+      { name: "Next.js", used: [vereon, sales, trails, pawns] },
       { name: "Redux", used: [gsp] },
       { name: "Tailwind", used: [sales, trails, pawns] },
     ],
@@ -123,7 +123,7 @@ export const skills: { group: string; items: Skill[] }[] = [
     group: "Back end",
     items: [
       { name: "Node.js", used: [horizon, gsp, sales] },
-      { name: "Express", used: [gsp, pawns] },
+      { name: "Express", used: [gsp] },
       { name: "REST APIs", used: [vereon, horizon] },
       { name: "SOAP APIs", used: [vereon] },
     ],
@@ -132,7 +132,7 @@ export const skills: { group: string; items: Skill[] }[] = [
     group: "Data",
     items: [
       { name: "Elasticsearch", used: [vereon] },
-      { name: "MongoDB", used: [gsp, pawns] },
+      { name: "MongoDB", used: [gsp] },
       { name: "SQL", used: [sales] },
       { name: "MySQL" },
     ],

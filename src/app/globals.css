@@ -130,11 +130,13 @@ h1 { font-size: calc(var(--pupil) * 0.208); line-height: 1.08; max-width: 9.4em;
 
 .mountain { position: relative; min-height: 100svh; display: grid; align-items: end; overflow: clip; margin-block: clamp(32px, 5vw, 80px); }
 .photo { position: absolute; inset: 0; }
-.photo img { object-fit: cover; object-position: 50% 62%; }
+.scene { position: absolute; top: 0; left: 50%; width: max(100vw, 100svh); aspect-ratio: 1; translate: -50% 0; }
+.scene .front { position: absolute; top: 0; width: 100%; height: auto; }
+.behind { position: absolute; top: 9%; left: 50%; translate: -50% 0; font-size: 16.6vw; line-height: 1; font-weight: 700; letter-spacing: -0.05em; }
 .photo i { position: absolute; inset: 0; }
 .photo .ground { background: linear-gradient(transparent 48%, #050505d0 96%); }
 .mountain .wrap { position: relative; width: 100%; padding-block: 45svh clamp(24px, 4vw, 56px); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 28px 80px; align-items: end; }
-.mountain h3 { font-size: clamp(40px, 6.6vw, 96px); line-height: 0.98; }
+.mountain h3 { font-size: clamp(32px, 4vw, 58px); }
 .slider { display: flex; align-items: center; gap: 16px; min-height: 52px; }
 .slider input { flex: 1; min-width: 0; height: 44px; accent-color: var(--gaze); }
 .slider output { width: 3.2em; text-align: right; font-variant-numeric: tabular-nums; }
@@ -143,12 +145,12 @@ h1 { font-size: calc(var(--pupil) * 0.208); line-height: 1.08; max-width: 9.4em;
 .board { position: relative; flex: 0 1 400px; min-width: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .board > * { aspect-ratio: 1; }
 .board button { position: relative; display: grid; place-items: center; }
-.board .light { background: #ecebe8; }
-.board .dark { background: color-mix(in srgb, var(--gaze) 55%, #fff); }
+.board .light { background: #e6c08a; }
+.board .dark { background: #a56b3f; }
 .board .piece { position: absolute; top: 0; left: 0; width: 25%; padding: 1.5%; pointer-events: none; transition: translate 0.32s cubic-bezier(0.3, 0.8, 0.3, 1), scale 0.25s, opacity 0.25s; }
 .board .taken { scale: 0.4; opacity: 0; }
-.board [aria-pressed="true"] { box-shadow: inset 0 0 0 5px var(--gaze); }
-.board .target::after { content: ""; position: absolute; width: 26%; aspect-ratio: 1; border-radius: 50%; background: var(--gaze); }
+.board [aria-pressed="true"] { background: #f4cf57; }
+.board .target::after { content: ""; position: absolute; width: 26%; aspect-ratio: 1; border-radius: 50%; background: #17382f; }
 .board button:focus-visible { z-index: 1; }
 .puzzle-side { flex: 1 1 160px; min-width: 0; }
 .puzzle-side .status { font-size: 22px; line-height: 1.25; font-weight: 600; margin-bottom: 16px; min-height: 2.5em; }
@@ -220,9 +222,9 @@ h1 { font-size: calc(var(--pupil) * 0.208); line-height: 1.08; max-width: 9.4em;
   @media (prefers-reduced-motion: no-preference) {
     @keyframes grow { from { transform: scaleX(0); } }
     @keyframes rise { from { transform: translateY(70px); } }
-    @keyframes settle { from { transform: scale(1.18); } }
+    @keyframes sink { from { transform: translateY(-35%); } to { transform: translateY(60%); } }
     .jobs .track i { animation: grow linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
     .demo { animation: rise ease-out both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
-    .photo { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% exit 0%; }
+    .behind { animation: sink linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
   }
 }

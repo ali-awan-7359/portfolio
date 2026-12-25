@@ -9,6 +9,10 @@ The personal portfolio of **Muhammad Ali Awan**, full-stack developer.
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
 
+**[Visit the live site](https://portfolio-nu-weld-1cz43ba4ts.vercel.app)**
+
+[![An eye with Muhammad Ali Awan's name in the pupil](src/app/opengraph-image.jpg)](https://portfolio-nu-weld-1cz43ba4ts.vercel.app)
+
 </div>
 
 My final year project tracked eyes through a webcam to help detect dyslexia, so this site opens on an eye. The iris is drawn live by a WebGL shader, the headline sits in the pupil, and scrolling takes you through it.
@@ -23,7 +27,7 @@ The page also borrows the way eye-tracking studies draw reading. Your cursor sta
 | Whole page | A live reading trail, and four eye colours that set the accent |
 | Dyslexia project | An eye that follows you, calls left, center or right, and blinks |
 | Elite Cars Sales OS | Send a pretend batch and see which emails are refused |
-| Karakoram Trails | Change the time of day over the Passu Cones |
+| Karakoram Trails | Scroll the name into the clouds, and change the time of day |
 | 4 Pawn Puzzle | Play it, or watch the shortest solution (25 moves) |
 | Contact | Build a message from tappable words, then press the pupil to send it on WhatsApp |
 

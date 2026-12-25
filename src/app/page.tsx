@@ -108,8 +108,8 @@ export default function Home() {
           <Mountain>
             <h3>Karakoram Trails</h3>
             <p>
-              A website for Luqman, who shows people around northern Pakistan: Hunza, Passu, Skardu and Fairy Meadows.
-              Built with Next.js and Motion, it opens on film of the mountains and lets them do the selling.
+              A website for Luqman, who runs trips through northern Pakistan from Skardu. Scrolling drives a car up the
+              Karakoram Highway through five stops, and a planner turns your choices into a WhatsApp message he can answer.
             </p>
             <p className="links">
               <a href="https://tourism-website-five-chi.vercel.app">Visit the site</a>
@@ -130,7 +130,10 @@ export default function Home() {
               A chess puzzle on a board with holes in it. Capture all four black pawns. Only White moves, and only the
               knight can jump the gap, so first you have to dig it out.
             </p>
-            <p>The board and its move rules are written from scratch in React. The shortest solution is 25 moves.</p>
+            <p>
+              The shortest solution is 25 moves. The full version, in Next.js and TypeScript, has a solver that finds
+              the quickest way out of whatever mess you&rsquo;ve made, or tells you there isn&rsquo;t one.
+            </p>
           </Project>
         </section>
 
