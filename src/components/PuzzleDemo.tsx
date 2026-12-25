@@ -3,30 +3,40 @@
 import { useEffect, useReducer } from "react";
 import { isGap, legalMoves, move, pawnsLeft, SOLUTION, squareName, START, type Board, type Piece } from "@/lib/puzzle";
 
-type State = { board: Board; past: readonly Board[]; selected: number | null; playing: boolean };
+type Move = readonly [from: number, to: number];
+type State = { moves: readonly Move[]; selected: number | null; playing: boolean };
 type Action = { type: "press"; square: number } | { type: "undo" | "reset" | "solve" | "step" | "stop" };
 
-const fresh: State = { board: START, past: [], selected: null, playing: false };
+const fresh: State = { moves: [], selected: null, playing: false };
 
-function apply(state: State, from: number, to: number): State {
-  return { ...state, board: move(state.board, from, to), past: [...state.past, state.board], selected: null };
+const boardAfter = (moves: readonly Move[]) => moves.reduce<Board>((b, [from, to]) => move(b, from, to), START);
+
+/** Every piece keeps its identity, so it can slide to its square. */
+function piecesAfter(moves: readonly Move[]) {
+  const pieces = START.flatMap((piece, square) => (piece ? [{ id: square, piece, square, taken: false }] : []));
+  for (const [from, to] of moves) {
+    const taken = pieces.find((p) => p.square === to && !p.taken);
+    const mover = pieces.find((p) => p.square === from && !p.taken);
+    if (taken) taken.taken = true;
+    if (mover) mover.square = to;
+  }
+  return pieces;
 }
 
 function reducer(state: State, action: Action): State {
+  const { moves, selected } = state;
   switch (action.type) {
     case "press": {
-      const { board, selected } = state;
       if (state.playing) return state;
+      const board = boardAfter(moves);
       if (selected !== null && legalMoves(board, selected).includes(action.square)) {
-        return apply(state, selected, action.square);
+        return { ...fresh, moves: [...moves, [selected, action.square]] };
       }
       const own = board[action.square]?.[0] === "w" && action.square !== selected;
       return { ...state, selected: own ? action.square : null };
     }
     case "undo":
-      return state.past.length
-        ? { ...fresh, board: state.past[state.past.length - 1], past: state.past.slice(0, -1) }
-        : state;
+      return { ...fresh, moves: moves.slice(0, -1) };
     case "reset":
       return fresh;
     case "solve":
@@ -34,10 +44,9 @@ function reducer(state: State, action: Action): State {
     case "stop":
       return { ...state, playing: false };
     case "step": {
-      const next = SOLUTION[state.past.length];
+      const next = SOLUTION[moves.length];
       if (!state.playing || !next) return { ...state, playing: false };
-      const after = apply(state, next[0], next[1]);
-      return { ...after, playing: after.past.length < SOLUTION.length };
+      return { ...fresh, moves: [...moves, next], playing: moves.length + 1 < SOLUTION.length };
     }
   }
 }
@@ -59,7 +68,8 @@ const SHAPES: Record<string, string> = {
 
 export default function PuzzleDemo() {
   const [state, dispatch] = useReducer(reducer, fresh);
-  const { board, past, selected, playing } = state;
+  const { moves, selected, playing } = state;
+  const board = boardAfter(moves);
   const targets = selected === null ? [] : legalMoves(board, selected);
   const left = pawnsLeft(board);
 
@@ -67,13 +77,13 @@ export default function PuzzleDemo() {
     if (!playing) return;
     const timer = setTimeout(() => dispatch({ type: "step" }), 550);
     return () => clearTimeout(timer);
-  }, [playing, past.length]);
+  }, [playing, moves.length]);
 
-  let status = `${past.length} moves, ${left} ${left === 1 ? "pawn" : "pawns"} left`;
+  let status = `${moves.length} moves, ${left} ${left === 1 ? "pawn" : "pawns"} left`;
   if (left === 0) {
-    status = past.length === SOLUTION.length
+    status = moves.length === SOLUTION.length
       ? "All four in 25 moves. It can't be done in fewer."
-      : `All four in ${past.length} moves. The shortest way takes 25.`;
+      : `All four in ${moves.length} moves. The shortest way takes 25.`;
   }
 
   return (
@@ -92,22 +102,28 @@ export default function PuzzleDemo() {
               aria-pressed={selected === i}
               onClick={() => dispatch({ type: "press", square: i })}
             >
-              {piece && (
-                <svg viewBox="0 0 40 40" aria-hidden="true">
-                  <path d={SHAPES[piece[1]]} fill={piece[0] === "w" ? "#fff" : "#14130f"} stroke="#14130f" strokeWidth="1.8" strokeLinejoin="round" />
-                </svg>
-              )}
             </button>
           );
         })}
+        {piecesAfter(moves).map(({ id, piece, square, taken }) => (
+          <svg
+            key={id}
+            className={taken ? "piece taken" : "piece"}
+            style={{ translate: `${(square % 4) * 100}% ${Math.floor(square / 4) * 100}%` }}
+            viewBox="0 0 40 40"
+            aria-hidden="true"
+          >
+            <path d={SHAPES[piece[1]]} fill={piece[0] === "w" ? "#fff" : "#050505"} stroke="#050505" strokeWidth="1.5" strokeLinejoin="round" />
+          </svg>
+        ))}
       </div>
       <div className="puzzle-side">
         <p className="status" aria-live={playing ? "off" : "polite"}>{status}</p>
         <button type="button" className="button" onClick={() => dispatch({ type: playing ? "stop" : "solve" })}>
           {playing ? "Stop" : "Show me how"}
         </button>
-        <button type="button" className="link" disabled={!past.length || playing} onClick={() => dispatch({ type: "undo" })}>Undo</button>
-        <button type="button" className="link" disabled={!past.length} onClick={() => dispatch({ type: "reset" })}>Reset</button>
+        <button type="button" className="link" disabled={!moves.length || playing} onClick={() => dispatch({ type: "undo" })}>Undo</button>
+        <button type="button" className="link" disabled={!moves.length} onClick={() => dispatch({ type: "reset" })}>Reset</button>
       </div>
     </div>
   );

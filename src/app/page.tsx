@@ -1,15 +1,16 @@
 import type { ReactNode } from "react";
-import Controls from "@/components/Controls";
-import CopyEmail from "@/components/CopyEmail";
 import Experience from "@/components/Experience";
 import EyeDemo from "@/components/EyeDemo";
 import GazeTrail from "@/components/GazeTrail";
-import MountainDemo from "@/components/MountainDemo";
+import IrisHero from "@/components/IrisHero";
+import IrisPicker from "@/components/IrisPicker";
+import Mountain from "@/components/Mountain";
 import PuzzleDemo from "@/components/PuzzleDemo";
 import ReadingReport from "@/components/ReadingReport";
 import SalesDemo from "@/components/SalesDemo";
 import Skills from "@/components/Skills";
-import { contact } from "@/data/resume";
+import TrailToggle from "@/components/TrailToggle";
+import WriteToMe from "@/components/WriteToMe";
 
 function Project(props: { lane: string; title: string; links: [string, string][]; demo: ReactNode; children: ReactNode }) {
   return (
@@ -30,42 +31,46 @@ export default function Home() {
   return (
     <>
       <a className="skip" href="#experience">Skip to experience</a>
-      <header className="wrap">
+      <header className="black">
         <a className="name" href="#top">Muhammad Ali Awan</a>
         <nav aria-label="Main">
           <a href="#experience">Experience</a>
           <a href="#work">Work</a>
           <a href="#contact">Contact</a>
         </nav>
-        <Controls />
+        <IrisPicker />
       </header>
 
       <main id="top">
-        <section className="hero wrap" data-gaze="Intro">
+        <IrisHero>
           <h1>
             I&rsquo;m <span data-example="1500">Ali</span>. I build{" "}
-            <span data-example="700">full-stack</span> web apps, and I once taught a{" "}
-            <span data-example="2600">webcam</span> to follow{" "}
-            <span data-example="1100">eyes</span>.
+            <span data-example="600">full-stack</span> web apps, and I once taught a{" "}
+            <span data-example="2400">webcam</span> to follow{" "}
+            <span data-example="1000">eyes</span>.
           </h1>
-          <div className="hero-foot">
+        </IrisHero>
+
+        <section className="black wrap intro" data-gaze="About me">
+          <p>
+            I&rsquo;m a software engineer at Vereon Nexus, working in TypeScript, Next.js and Kotlin. Before that I built
+            AI tools, ran projects and spent a year in the US as an exchange student.
+          </p>
+          <div className="key">
             <p>
-              I&rsquo;m a software engineer at Vereon Nexus, working in TypeScript, Next.js and Kotlin. Before that I built
-              AI tools, ran projects and spent a year in the US as an exchange student.
+              Those circles are how eye-tracking studies draw reading: one for each pause, bigger the longer it lasts.
+              Here your cursor stands in for your eyes. On a phone, it&rsquo;s wherever you stop scrolling.
             </p>
-            <p className="key">
-              The blue circles are how eye-tracking studies draw reading: a circle for each pause, bigger the longer
-              it lasts. Here your cursor stands in for your eyes. On a phone, it&rsquo;s wherever you stop scrolling.
-            </p>
+            <TrailToggle />
           </div>
         </section>
 
-        <section id="experience" className="wrap band" data-gaze="Experience">
+        <section id="experience" className="black wrap band" data-gaze="Experience">
           <h2>Where I&rsquo;ve been</h2>
           <Experience />
         </section>
 
-        <section id="work" aria-labelledby="work-title">
+        <section id="work" className="white" aria-labelledby="work-title">
           <h2 id="work-title" className="wrap">Things I&rsquo;ve made</h2>
 
           <Project
@@ -100,21 +105,17 @@ export default function Home() {
             </p>
           </Project>
 
-          <Project
-            lane="Karakoram Trails"
-            title="Karakoram Trails"
-            links={[
-              ["Visit the site", "https://tourism-website-five-chi.vercel.app"],
-              ["Code", "https://github.com/ali-awan-7359/tourismWebsite"],
-            ]}
-            demo={<MountainDemo />}
-          >
+          <Mountain>
+            <h3>Karakoram Trails</h3>
             <p>
               A website for Luqman, who shows people around northern Pakistan: Hunza, Passu, Skardu and Fairy Meadows.
               Built with Next.js and Motion, it opens on film of the mountains and lets them do the selling.
             </p>
-            <p>These are the Passu Cones. Drag the sun across them.</p>
-          </Project>
+            <p className="links">
+              <a href="https://tourism-website-five-chi.vercel.app">Visit the site</a>
+              <a href="https://github.com/ali-awan-7359/tourismWebsite">Code</a>
+            </p>
+          </Mountain>
 
           <Project
             lane="4 Pawn Puzzle"
@@ -133,25 +134,18 @@ export default function Home() {
           </Project>
         </section>
 
-        <section className="wrap band" data-gaze="Skills">
+        <section className="white" data-gaze="Skills">
+          <div className="wrap band">
           <h2>What I work with</h2>
           <Skills />
+          </div>
         </section>
 
-        <section id="contact" className="contact" data-gaze="Contact">
+        <section id="contact" className="contact black" data-gaze="Contact">
           <div className="wrap">
             <ReadingReport />
-            <div className="write">
-              <h2>Your turn to write</h2>
-              <p>If you have a project or a role in mind, email is the best way to reach me.</p>
-              <a className="email" href={`mailto:${contact.email}`}>{contact.email}</a>
-              <CopyEmail email={contact.email} />
-              <p className="links">
-                <a href={contact.github}>GitHub</a>
-                <a href={contact.linkedin}>LinkedIn</a>
-              </p>
-            </div>
           </div>
+          <WriteToMe />
         </section>
       </main>
       <GazeTrail />

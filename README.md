@@ -11,17 +11,21 @@ The personal portfolio of **Muhammad Ali Awan**, full-stack developer.
 
 </div>
 
-My final year project tracked eyes through a webcam to help detect dyslexia, so this site borrows the way eye-tracking studies draw reading. Your cursor stands in for your eyes: each pause leaves a circle, and at the end the page shows you how you read it. The trail never leaves your browser.
+My final year project tracked eyes through a webcam to help detect dyslexia, so this site opens on an eye. The iris is drawn live by a WebGL shader, the headline sits in the pupil, and scrolling takes you through it.
+
+The page also borrows the way eye-tracking studies draw reading. Your cursor stands in for your eyes: each pause leaves a circle, and at the end the page shows you how you read it. The trail never leaves your browser.
 
 ## What you can play with
 
 | Section | Interaction |
 | --- | --- |
-| Whole page | A live reading trail, and a choice of paper colour |
+| Opening | An iris that follows you, blinks when clicked and dilates as you scroll |
+| Whole page | A live reading trail, and four eye colours that set the accent |
 | Dyslexia project | An eye that follows you, calls left, center or right, and blinks |
 | Elite Cars Sales OS | Send a pretend batch and see which emails are refused |
-| Karakoram Trails | Move the sun across the Passu Cones |
+| Karakoram Trails | Change the time of day over the Passu Cones |
 | 4 Pawn Puzzle | Play it, or watch the shortest solution (25 moves) |
+| Contact | Build a message from tappable words, then press the pupil to send it on WhatsApp |
 
 ## Getting started
 
@@ -53,7 +57,7 @@ src/
 ├── app/           Page, layout and styles
 ├── components/    The reading trail and the project demos
 ├── data/          Resume content: edit this to update jobs, skills and links
-└── lib/           Trail storage and puzzle rules
+└── lib/           Iris shader, trail storage and puzzle rules
 tests/             Puzzle tests
 ```
 

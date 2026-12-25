@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { gaze } from "@/lib/gaze";
 
-const LANES = ["Intro", "Experience", "Dyslexia project", "Sales OS", "Karakoram Trails", "4 Pawn Puzzle", "Skills", "Contact"];
+const LANES = ["Intro", "About me", "Experience", "Dyslexia project", "Sales OS", "Karakoram Trails", "4 Pawn Puzzle", "Skills", "Contact"];
 const LANE = 36;
 const SHOWN = 60;
 

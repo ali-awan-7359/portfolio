@@ -7,7 +7,7 @@ export default function CopyEmail({ email }: { email: string }) {
   return (
     <button
       type="button"
-      className="button"
+      className="link"
       aria-live="polite"
       onClick={async () => {
         try {

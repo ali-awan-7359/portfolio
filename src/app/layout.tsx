@@ -1,12 +1,10 @@
-import type { Metadata } from "next";
-import { Atkinson_Hyperlegible_Next } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Host_Grotesk } from "next/font/google";
 import "./globals.css";
 
-// Drawn by the Braille Institute to keep similar letters easy to tell apart.
-const atkinson = Atkinson_Hyperlegible_Next({
-  variable: "--font-atkinson",
+const grotesk = Host_Grotesk({
+  variable: "--font-grotesk",
   subsets: ["latin"],
-  adjustFontFallback: false,
 });
 
 const title = "Muhammad Ali Awan, software engineer";
@@ -19,9 +17,11 @@ export const metadata: Metadata = {
   openGraph: { title, description, type: "website" },
 };
 
+export const viewport: Viewport = { themeColor: "#050505" };
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={atkinson.variable}>
+    <html lang="en" className={grotesk.variable}>
       <body>{children}</body>
     </html>
   );

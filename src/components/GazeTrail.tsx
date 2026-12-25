@@ -2,14 +2,14 @@
 
 import { useEffect, useRef } from "react";
 import { gaze, type Fixation } from "@/lib/gaze";
+import { irisColour } from "@/lib/iris";
 
 const MOVE = 44; // px the cursor may drift and still count as resting
 const MIN_MS = 260;
 const MAX_MS = 6000; // so a parked cursor doesn't swamp everything else
 const TAIL = 7;
-const BLUE = "26, 52, 224";
 
-const radius = (ms: number) => Math.min(9 + Math.sqrt(ms) * 0.5, 40);
+const radius = (ms: number) => Math.min(6 + Math.sqrt(ms) * 0.42, 32);
 
 type Point = { x: number; y: number };
 
@@ -43,6 +43,13 @@ export default function GazeTrail() {
       return null;
     };
 
+    // Each section sets its own accent, so the trail stays visible on black and white.
+    const inks = new Map<string, string>();
+    const readInks = () => {
+      for (const el of sections) inks.set(el.dataset.gaze ?? "", getComputedStyle(el).getPropertyValue("--gaze"));
+    };
+    readInks();
+
     const place = (f: Fixation): Point => {
       const box = sections.find((el) => el.dataset.gaze === f.section)?.getBoundingClientRect();
       return box
@@ -72,29 +79,33 @@ export default function GazeTrail() {
       const tail = all.slice(first);
       const points = tail.map(place);
 
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 1.5;
+      ctx.font = `500 13px ${getComputedStyle(document.body).fontFamily}`;
       points.forEach((p, i) => {
         const fade = all === demo ? 1 : (i + 1) / tail.length;
         const r = radius(tail[i].ms);
+        const ink = inks.get(tail[i].section) ?? "#fff";
         const prev = points[i - 1];
-        if (prev) {
-          ctx.strokeStyle = `rgba(${BLUE}, ${0.75 * fade})`;
+        ctx.strokeStyle = ink;
+        ctx.fillStyle = ink;
+        // Only join pauses that share a screen, or scrolling would rule lines through the text.
+        if (prev && prev.y > 0 && prev.y < height) {
+          ctx.globalAlpha = 0.6 * fade;
           ctx.beginPath();
           ctx.moveTo(prev.x, prev.y);
           ctx.lineTo(p.x, p.y);
           ctx.stroke();
         }
-        ctx.fillStyle = `rgba(${BLUE}, ${0.2 * fade})`;
-        ctx.strokeStyle = `rgba(${BLUE}, ${fade})`;
+        ctx.globalAlpha = 0.14 * fade;
         ctx.beginPath();
         ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
         ctx.fill();
+        ctx.globalAlpha = fade;
         ctx.stroke();
         // The number sits on the rim, clear of the text being read.
-        ctx.fillStyle = `rgba(${BLUE}, ${fade})`;
-        ctx.font = `700 14px ${getComputedStyle(document.body).fontFamily}`;
         ctx.fillText(String(first + i + 1), p.x + r * 0.75 + 4, p.y - r * 0.75 - 2);
       });
+      ctx.globalAlpha = 1;
     };
     const redraw = () => {
       frame ||= requestAnimationFrame(draw);
@@ -143,13 +154,17 @@ export default function GazeTrail() {
         const f = locate({ x: box.left + box.width / 2, y: box.top + box.height / 2 });
         if (f) demo = [...demo, { ...f, ms: Number(el.dataset.example) }];
         redraw();
-      }, calm ? 0 : 500 + i * 380),
+      }, calm ? 0 : 2100 + i * 420),
     );
 
     const tick = setInterval(() => {
       if (current && dwell() < MAX_MS) redraw();
     }, 60);
     const unsubscribe = gaze.subscribe(redraw);
+    const forgetColour = irisColour.subscribe(() => {
+      readInks();
+      redraw();
+    });
     const resize = new ResizeObserver(redraw);
     resize.observe(document.body);
     addEventListener("pointermove", onMove, { passive: true });
@@ -163,6 +178,7 @@ export default function GazeTrail() {
       clearInterval(tick);
       cancelAnimationFrame(frame);
       unsubscribe();
+      forgetColour();
       resize.disconnect();
       removeEventListener("pointermove", onMove);
       removeEventListener("scroll", onScroll);

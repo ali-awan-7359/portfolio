@@ -1,4 +1,5 @@
 export const contact = {
+  whatsapp: { label: "+92 340 4746647", href: "https://wa.me/923404746647" },
   email: "aliaawan056@gmail.com",
   github: "https://github.com/ali-awan-7359",
   linkedin: "https://linkedin.com/in/muhammedaliawann",
