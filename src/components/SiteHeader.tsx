@@ -1,9 +1,10 @@
 import Link from "next/link";
 import IrisPicker from "@/components/IrisPicker";
+import StickyBar from "@/components/StickyBar";
 
 export default function SiteHeader() {
   return (
-    <header className="black">
+    <StickyBar>
       <Link className="name" href="/">Muhammad Ali Awan</Link>
       <nav aria-label="Main">
         <Link href="/#experience">Experience</Link>
@@ -13,6 +14,6 @@ export default function SiteHeader() {
         <Link href="/#contact">Contact</Link>
       </nav>
       <IrisPicker />
-    </header>
+    </StickyBar>
   );
 }

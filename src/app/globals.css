@@ -15,7 +15,7 @@
 .black { --ground: var(--black); --ink: #fff; --gaze: var(--on-black); color: var(--ink); color-scheme: dark; }
 .white { --ground: #fff; --ink: #050505; --gaze: var(--on-white); color: var(--ink); background: #fff; }
 
-html { scroll-behavior: smooth; background: var(--black); }
+html { scroll-behavior: smooth; scroll-padding-top: 60px; background: var(--black); }
 
 body {
   background: var(--black);
@@ -55,11 +55,12 @@ button:disabled { opacity: 0.45; cursor: default; }
 
 .gaze-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
 
-/* Header, laid over the eye */
-header { position: absolute; inset: 0 0 auto; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 0 32px; padding: 18px max(20px, 4vw); font-weight: 500; }
+/* Header, laid over the eye and then following the reader */
+header { position: fixed; inset: 0 0 auto; z-index: 40; transition: background-color 0.25s, padding 0.25s; display: flex; flex-wrap: wrap; align-items: center; gap: 0 32px; padding: 18px max(20px, 4vw); font-weight: 500; }
 header .name { margin-right: auto; }
 header a { display: flex; align-items: center; min-height: 44px; text-decoration: none; }
 header a:hover { text-decoration: underline; }
+header[data-scrolled] { padding-block: 8px; background: var(--black); }
 header nav { display: flex; gap: 24px; }
 .irises { display: flex; }
 .irises button { width: 34px; height: 44px; display: grid; place-items: center; }
@@ -297,6 +298,8 @@ h1 { font-size: calc(var(--pupil) * 0.208); line-height: 1.08; max-width: 9.4em;
 .foot-links a { display: flex; align-items: center; width: fit-content; min-height: 40px; }
 
 /* The next page opens through a widening pupil */
+/* Clicks still reach the page while it plays. */
+::view-transition { pointer-events: none; }
 ::view-transition-old(.pupil) { animation: hold 0.75s both; }
 ::view-transition-new(.pupil) { animation: dilate 0.75s cubic-bezier(0.6, 0, 0.2, 1) both; mix-blend-mode: normal; background: var(--black); }
 @keyframes hold { from { opacity: 1; } to { opacity: 1; } }
@@ -306,6 +309,7 @@ h1 { font-size: calc(var(--pupil) * 0.208); line-height: 1.08; max-width: 9.4em;
   .hire > div, .about-top, .intro, .mountain .wrap, .case-body > section, .project, .project:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); }
   .project:nth-of-type(even) .about { order: 0; }
   .about-top img { grid-area: auto; margin-top: 36px; }
+  header[data-scrolled] .irises { display: none; }
   .years { display: none; }
   .jobs summary { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; }
   .jobs .place { grid-column: 1 / -1; }
@@ -322,6 +326,9 @@ h1 { font-size: calc(var(--pupil) * 0.208); line-height: 1.08; max-width: 9.4em;
   header { gap: 0 12px; }
   header nav { order: 3; width: 100%; gap: 0; justify-content: space-between; }
   header .name { font-size: 16px; }
+  /* On a phone, only the links follow, so they take up one short row. */
+  header[data-scrolled] { padding-block: 2px; }
+  header[data-scrolled] :is(.name, .irises) { display: none; }
   .irises button { width: 28px; }
   .puzzle { flex-direction: column; align-items: stretch; gap: 18px; }
   .skills dl > div { grid-template-columns: minmax(0, 1fr); }
