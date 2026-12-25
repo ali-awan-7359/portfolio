@@ -11,7 +11,17 @@ The personal portfolio of **Muhammad Ali Awan**, full-stack developer.
 
 </div>
 
-> **Status:** early development. The project is set up and the site design is up next.
+My final year project tracked eyes through a webcam to help detect dyslexia, so this site borrows the way eye-tracking studies draw reading. Your cursor stands in for your eyes: each pause leaves a circle, and at the end the page shows you how you read it. The trail never leaves your browser.
+
+## What you can play with
+
+| Section | Interaction |
+| --- | --- |
+| Whole page | A live reading trail, and a choice of paper colour |
+| Dyslexia project | An eye that follows you, calls left, center or right, and blinks |
+| Elite Cars Sales OS | Send a pretend batch and see which emails are refused |
+| Karakoram Trails | Move the sun across the Passu Cones |
+| 4 Pawn Puzzle | Play it, or watch the shortest solution (25 moves) |
 
 ## Getting started
 
@@ -34,17 +44,17 @@ Then open [http://localhost:3000](http://localhost:3000).
 | `npm run build` | Creates a production build |
 | `npm run start` | Serves the production build |
 | `npm run lint` | Checks the code with ESLint |
+| `npm test` | Checks the puzzle rules and solution (needs Node.js 22.18 or later) |
 
 ## Project structure
 
 ```text
-portfolio/
-├── public/           Static files
-├── src/app/
-│   ├── layout.tsx    Root layout, fonts and metadata
-│   ├── page.tsx      Home page
-│   └── globals.css   Global styles and theme
-└── next.config.ts    Next.js configuration
+src/
+├── app/           Page, layout and styles
+├── components/    The reading trail and the project demos
+├── data/          Resume content: edit this to update jobs, skills and links
+└── lib/           Trail storage and puzzle rules
+tests/             Puzzle tests
 ```
 
 ## Contact
