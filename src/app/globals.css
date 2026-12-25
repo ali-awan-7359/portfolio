@@ -326,6 +326,10 @@ body:has(.journey) header[data-scrolled] { background: linear-gradient(#050505c9
 .case-demo { padding-block: clamp(56px, 8vw, 120px); }
 .case-demo > p { max-width: 30em; margin-bottom: 32px; font-size: 21px; line-height: 1.4; }
 .case-demo > div { max-width: 860px; margin-inline: auto; }
+.gaze-invite { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 72px; }
+.gaze-invite > div { max-width: 34em; }
+.gaze-invite h2 { font-size: clamp(28px, 3.4vw, 48px); }
+.gaze-invite p { margin-top: 14px; font-size: 20px; line-height: 1.5; }
 .case-body { padding-block: clamp(40px, 6vw, 90px) clamp(64px, 9vw, 140px); }
 .case-body > section { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px 72px; padding-block: clamp(32px, 4.4vw, 64px); border-top: 1px solid #05050533; }
 .case-body > section:first-child { border-top: 0; }

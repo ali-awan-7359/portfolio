@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import EyeDemo from "@/components/EyeDemo";
 import GazeDemo from "@/components/GazeDemo";
+import GazeInvite from "@/components/GazeInvite";
 import JsonLd from "@/components/JsonLd";
 import Mountain from "@/components/Mountain";
 import PageTransition from "@/components/PageTransition";
@@ -66,7 +67,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
       />
       <SiteHeader />
       <main>
-        <section className="case-top black wrap">
+        <section className="case-top black wrap" data-gaze="Introduction">
           <h1>{project.name}</h1>
           <p className="lead">{project.lead}</p>
           <dl className="facts">
@@ -82,14 +83,15 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
           {slug === "karakoram-trails" ? (
             <Mountain><p>{project.tryIt}</p></Mountain>
           ) : (
-            <section className="case-demo wrap" aria-label="Try it">
+            <section className="case-demo wrap" aria-label="Try it" data-gaze="Demo">
               <p>{project.tryIt}</p>
               <div>{demos[slug]}</div>
             </section>
           )}
+          {slug === "gaze" && <GazeInvite />}
           <div className="case-body wrap">
             {project.sections.map(({ heading, body }) => (
-              <section key={heading}>
+              <section key={heading} data-gaze={heading}>
                 <h2>{heading}</h2>
                 <div>{body}</div>
               </section>

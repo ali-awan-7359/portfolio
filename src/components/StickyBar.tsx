@@ -28,5 +28,5 @@ export default function StickyBar({ children }: { children: ReactNode }) {
     return () => removeEventListener("click", rescue);
   }, []);
 
-  return <header ref={bar} className="black" data-scrolled={scrolled || undefined}>{children}</header>;
+  return <header ref={bar} className="black" data-gaze-ignore="" data-scrolled={scrolled || undefined}>{children}</header>;
 }
