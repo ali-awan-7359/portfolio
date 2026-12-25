@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
   publisher: site.name,
+  verification: { google: "Rgnl8vuaPsRLuoVqouL7LsAvinMDOU1XSqdTPwzPaVE" },
   robots: { googleBot: { "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
 };
 
