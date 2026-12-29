@@ -8,7 +8,7 @@ import { irisColour } from "@/lib/iris";
 import { createPace } from "@/lib/pace";
 
 /** The other worlds, in the order they're built, and the flat element that's laid over each. */
-const PLACES = [["chess", ".chess .puzzle"], ["gaze", ".gaze-world .read"], ["dyslexia", ""], ["karakoram", ""]] as const;
+const PLACES = [["chess", ".chess .puzzle"], ["gaze", ".gaze-world .read"], ["steps", ""], ["dyslexia", ""], ["karakoram", ""]] as const;
 /** How long a blink from one world to the next takes. */
 const BLINK = 620;
 

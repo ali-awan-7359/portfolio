@@ -27,6 +27,7 @@ The page also borrows the way eye-tracking studies draw reading. Your cursor sta
 | Whole page | A live reading trail, and four colours that set the accent |
 | 4 Pawn Puzzle | Play it on a giant stone board under the northern lights, or watch the shortest solution (25 moves), then carry on to the full version |
 | Gaze | Step up to a wall of text, read a paragraph with your cursor or finger and watch the heat build, then make the webcam less accurate |
+| Steps | Walk up the real Baltoro Glacier behind a hiker who leaves footprints, then choose how many steps you take a day and see how many days it is to K2 Base Camp |
 | Dyslexia project | Hold a drifting sentence still, one word at a time, and see how long it took and how often you went back |
 | Karakoram Trails | Drive towards the real shape of Nanga Parbat, and move the sun over it. Its case study has a short 3D stretch that hands over to the [real site](https://tourism-website-five-chi.vercel.app) |
 | Contact | Build a message from tappable words, then press the moon beside it to send it on WhatsApp |
@@ -44,7 +45,7 @@ The page also borrows the way eye-tracking studies draw reading. Your cursor sta
 | `/` | The lens, projects, experience, skills and contact |
 | `/about` | A longer introduction |
 | `/cv` | The CV, which is also what gets printed to `public/Muhammad-Ali-Awan-CV.pdf` |
-| `/work/...` | How each of the four projects was built, with its demo |
+| `/work/...` | How each of the five projects was built, with its demo |
 
 Every page has its own title, description, share image and structured data. `src/lib/site.ts` holds the site address and the details search engines read.
 
@@ -86,6 +87,7 @@ tests/             Puzzle and heatmap tests
 ## Credits
 
 - Chess pieces from [SVG Repo](https://www.svgrepo.com)
+- The Baltoro Glacier: pictures from [Sentinel-2 cloudless](https://cloudless.eox.at) by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 & 2017), CC BY 4.0, relit; heights from [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/); path © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL
 
 ## Contact
 

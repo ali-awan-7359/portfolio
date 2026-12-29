@@ -139,6 +139,99 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "steps",
+    name: "Steps",
+    title: "Steps, a Free Step Counter App in Flutter | Muhammad Ali Awan",
+    description:
+      "How Muhammad Ali Awan built Steps: a free step counter in Flutter, Kotlin and Swift with real 3D routes to walk, no ads, no account and no subscription.",
+    lead: "A free step counter that turns your daily walk into the way to K2, the Camino or once around the Moon. No ads, no account, no subscription.",
+    facts: [
+      ["What", "Step counter and walking companion"],
+      ["Built with", "Flutter, Kotlin, Swift, SQLite"],
+      ["Runs on", "Android 8 or later, and iPhone if you build it yourself"],
+    ],
+    links: [
+      ["Get it for Android", "https://github.com/ali-awan-7359/Steps/releases/latest"],
+      ["Code on GitHub", "https://github.com/ali-awan-7359/Steps"],
+    ],
+    repo: "https://github.com/ali-awan-7359/Steps",
+    tech: ["Flutter", "Dart", "Kotlin", "Swift", "SQLite"],
+    tryIt: "Choose how many steps you’d take a day, and see how long it is to the foot of K2. Each white dot is where you’d sleep.",
+    sections: [
+      {
+        heading: "What others charge for",
+        body: (
+          <p>
+            Many step counters put the good parts behind a subscription. Steps just includes them: reports, GPS
+            workouts, training plans with a coach, water, sleep and weight, and a daily goal worked out for you.
+          </p>
+        ),
+      },
+      {
+        heading: "Counting while you forget about it",
+        body: (
+          <>
+            <p>
+              Android phones have a small chip that counts steps by itself. A Kotlin service reads it in the background,
+              and on iPhone a Swift bridge asks Core Motion.
+            </p>
+            <p>
+              The chip only gives one running total, and it goes back to zero when the phone restarts. If the app was
+              closed for a while, there&rsquo;s a pile of steps and no times. Steps works out how long the gap was and
+              spreads them over those hours, so the chart by hour stays believable.
+            </p>
+          </>
+        ),
+      },
+      {
+        heading: "Real places to walk to",
+        body: (
+          <>
+            <p>
+              There are eleven journeys, from 7 km up Snowdon to 10,921 km around the Moon, all at their real length. I
+              wrote a Python tool that joins satellite pictures, measured heights and the mapped path into one small
+              model of each place. It ships inside the app, so it works offline.
+            </p>
+            <p>
+              The app has no 3D engine. It works out where every corner of the land falls on the screen and hands the
+              triangles to Flutter&rsquo;s own canvas. The map above and the glacier on my home page come from the same
+              sources, with evening light added.
+            </p>
+          </>
+        ),
+      },
+      {
+        heading: "Yours, on your phone",
+        body: (
+          <p>
+            Everything is stored on the phone. The daily backup can go to your own Google Drive without signing in to
+            anything: Android&rsquo;s file picker makes one file there, and that file is all the app can reach.
+          </p>
+        ),
+      },
+      {
+        heading: "Updates without an app store",
+        body: (
+          <p>
+            Steps updates itself from GitHub. It checks each download against its
+            SHA-256 fingerprint before installing. Its first question goes to a small file published with every
+            version, because GitHub&rsquo;s own service allows 60 questions an hour from one connection, which a whole
+            household or mobile network may share.
+          </p>
+        ),
+      },
+      {
+        heading: "What it doesn’t do",
+        body: (
+          <p>
+            There&rsquo;s no smartwatch app and no sync with Apple Health. On iPhone you have to build and sign it
+            yourself, and a few things are missing there, such as the live notification and the home screen widget.
+          </p>
+        ),
+      },
+    ],
+  },
+  {
     slug: "dyslexia-eye-tracking",
     name: "Spotting dyslexia with a webcam",
     title: "Dyslexia Detection with Webcam Eye Tracking | Muhammad Ali Awan",

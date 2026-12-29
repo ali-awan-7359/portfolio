@@ -9,12 +9,25 @@ import PageTransition from "@/components/PageTransition";
 import PuzzleDemo from "@/components/PuzzleDemo";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
+import StepsScreens from "@/components/StepsScreens";
 import Teaser from "@/components/Teaser";
+import Trek from "@/components/Trek";
 import { projects } from "@/data/projects";
 import { breadcrumbs, pageMetadata, person, site } from "@/lib/site";
 
 const demos: Record<string, ReactNode> = {
   gaze: <GazeDemo />,
+  steps: (
+    <>
+      <Trek />
+      <p className="map-credit">
+        Pictures: <a href="https://cloudless.eox.at">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified
+        Copernicus Sentinel data 2016 &amp; 2017), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, relit.
+        Heights: <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a>. Path: &copy;{" "}
+        <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.
+      </p>
+    </>
+  ),
   "dyslexia-eye-tracking": <EyeDemo />,
   "4-pawn-puzzle": <PuzzleDemo />,
 };
@@ -89,6 +102,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
             </section>
           )}
           {slug === "gaze" && <GazeInvite />}
+          {slug === "steps" && <StepsScreens />}
           <div className="case-body wrap">
             {project.sections.map(({ heading, body }) => (
               <section key={heading} data-gaze={heading}>

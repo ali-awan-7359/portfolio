@@ -105,6 +105,7 @@ const eyes = "my dyslexia project";
 const gaze = "Gaze";
 const pawns = "the 4 Pawn Puzzle";
 const trails = "Karakoram Trails";
+const walk = "Steps";
 
 export const skills: { group: string; items: Skill[] }[] = [
   {
@@ -113,7 +114,8 @@ export const skills: { group: string; items: Skill[] }[] = [
       { name: "TypeScript", used: [vereon, gaze, trails, pawns] },
       { name: "JavaScript", used: [gsp] },
       { name: "Python", used: [vereon, eyes] },
-      { name: "Kotlin", used: [vereon] },
+      { name: "Kotlin", used: [vereon, walk] },
+      { name: "Dart", used: [walk] },
       { name: "Java" },
       { name: "C++" },
     ],
@@ -125,6 +127,7 @@ export const skills: { group: string; items: Skill[] }[] = [
       { name: "Next.js", used: [vereon, gaze, trails, pawns] },
       { name: "Redux", used: [gsp] },
       { name: "Tailwind", used: [trails, pawns] },
+      { name: "Flutter", used: [walk] },
     ],
   },
   {
@@ -142,7 +145,7 @@ export const skills: { group: string; items: Skill[] }[] = [
       { name: "Elasticsearch", used: [vereon] },
       { name: "MongoDB", used: [gsp] },
       { name: "PostgreSQL", used: [gaze] },
-      { name: "SQL" },
+      { name: "SQL", used: [walk] },
       { name: "MySQL" },
     ],
   },
@@ -159,7 +162,7 @@ export const skills: { group: string; items: Skill[] }[] = [
     group: "Process",
     items: [
       { name: "Playwright", used: [gaze] },
-      { name: "CI/CD", used: [vereon, gaze] },
+      { name: "CI/CD", used: [vereon, gaze, walk] },
       { name: "Agile", used: [vereon] },
       { name: "Git", used: [vereon, gsp] },
       { name: "Jira" },

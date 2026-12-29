@@ -30,6 +30,8 @@ export const journey = {
   heat: null as Heat | null,
   /** The dyslexia sentence: where someone is looking (-1 to 1, up is positive), whether it's been told to stay still, and who to tell. */
   words: { look: null as { x: number; y: number } | null, still: false, reset: false, tell: (() => {}) as (news: Held) => void },
+  /** The walk to K2: how many steps a day, and how many kilometres of it the walker has done. */
+  trek: { steps: 8000, km: 0 },
   /** Someone is playing with a world, so everything else keeps off it. */
   quiet: false,
   /** Asks for a new frame. With reduced motion nothing is drawn until something changes. */

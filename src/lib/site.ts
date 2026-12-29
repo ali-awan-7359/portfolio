@@ -7,7 +7,7 @@ export const site = {
   title: "Muhammad Ali Awan | Full-Stack Software Engineer",
   description:
     "Portfolio of Muhammad Ali Awan (Ali Awan), a full-stack software engineer from Pakistan working in TypeScript, Next.js, React, Node.js and Python.",
-  updated: "2026-12-25",
+  updated: "2026-12-30",
 };
 
 const shareImage = { url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "Ali Awan's name among the peaks of a valley at dawn, seen through a pupil" };
@@ -42,7 +42,7 @@ export const person = {
   worksFor: { "@type": "Organization", name: "Vereon Nexus" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "COMSATS University Islamabad" },
   nationality: { "@type": "Country", name: "Pakistan" },
-  knowsAbout: ["Full-stack web development", "TypeScript", "JavaScript", "Next.js", "React", "Node.js", "Python", "Kotlin", "Elasticsearch", "MongoDB", "LLM integration", "Eye tracking"],
+  knowsAbout: ["Full-stack web development", "TypeScript", "JavaScript", "Next.js", "React", "Node.js", "Python", "Kotlin", "Flutter", "Elasticsearch", "MongoDB", "LLM integration", "Eye tracking"],
   sameAs: [contact.github, ...contact.profiles.map(([, href]) => href)],
 };
 

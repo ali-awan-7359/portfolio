@@ -725,7 +725,7 @@ export async function createWorld(canvas: HTMLCanvasElement) {
     /** Builds another world, while this one is being looked at. */
     async open(name: string) {
       if (places.has(name)) return;
-      const build = name === "chess" ? (await import("./chess")).createChess : name === "gaze" ? (await import("./gaze")).createGaze : name === "dyslexia" ? (await import("./dyslexia")).createDyslexia : (await import("./karakoram")).createKarakoram;
+      const build = name === "chess" ? (await import("./chess")).createChess : name === "gaze" ? (await import("./gaze")).createGaze : name === "steps" ? (await import("./steps")).createSteps : name === "dyslexia" ? (await import("./dyslexia")).createDyslexia : (await import("./karakoram")).createKarakoram;
       const place = await build(renderer, small);
       // Draw it once out of sight, so the graphics card has everything before the first blink.
       place.update({ go: 0, eye: [0, 120, 200], look: [0, 0, 0], fov: 70, play: 0 }, { time: 0, mouse: { x: 0, y: 0 }, w: 64, h: 64, ratio: 1, calm: true });

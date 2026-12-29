@@ -13,6 +13,7 @@ import PageTransition from "@/components/PageTransition";
 import ReadingReport from "@/components/ReadingReport";
 import SiteHeader from "@/components/SiteHeader";
 import Skills from "@/components/Skills";
+import Steps from "@/components/Steps";
 import Stop from "@/components/Stop";
 import TrailToggle from "@/components/TrailToggle";
 import WriteToMe from "@/components/WriteToMe";
@@ -69,6 +70,8 @@ export default function Home() {
         <Hiring />
 
         <Stop title="More things I&rsquo;ve made" road="1400 1800" shot="24 7 -6 90 22 56 0" />
+
+        <Steps />
 
         <Dyslexia />
 
