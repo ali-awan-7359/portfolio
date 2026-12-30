@@ -24,9 +24,9 @@ export default function Hiring() {
             </div>
           </dl>
           <p className="hire-links">
-            <a className="button" href={cvFile} download>Download my CV</a>
+            <Link className="button" href="/cv" transitionTypes={["pupil"]}>View my CV</Link>
+            <a href={cvFile} download>Download it as a PDF</a>
             <a href={contact.whatsapp.href}>Message me on WhatsApp</a>
-            <Link href="/cv" transitionTypes={["pupil"]}>Read the CV here</Link>
           </p>
         </div>
       </div>

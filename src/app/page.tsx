@@ -33,7 +33,8 @@ export default function Home() {
               recently I did that at Vereon Nexus for a UK client, in TypeScript, Next.js and Kotlin.
             </p>
             <p className="actions">
-              <a className="button" href={cvFile} download>Download my CV</a>
+              <Link className="button" href="/cv" transitionTypes={["pupil"]}>View my CV</Link>
+              <a className="button quiet" href={cvFile} download>Download PDF</a>
               <a className="button quiet" href={contact.whatsapp.href}>Message me on WhatsApp</a>
             </p>
             <Link className="peek" href="/drive" transitionTypes={["pupil"]}>

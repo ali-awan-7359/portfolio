@@ -441,6 +441,7 @@ body:has(.journey) header[data-scrolled] { background: linear-gradient(#050505c9
 .cv dl > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding-block: 3px; }
 .cv dt { font-weight: 600; }
 .cv-download { display: flex; align-items: center; justify-content: center; width: fit-content; margin: 28px auto 0; background: var(--on-black); color: #050505; text-decoration: none; }
+.cv-download.first { margin: 0 auto 28px; }
 @media print {
   @page { size: A4; margin: 9mm 14mm; }
   html, body { background: #fff; }

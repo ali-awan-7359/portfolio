@@ -35,6 +35,7 @@ export default function Cv() {
       <JsonLd graph={[person, breadcrumbs("CV", "/cv")]} />
       <SiteHeader />
       <main className="cv-page">
+        <a className="button cv-download first" href={cvFile} download>Download as PDF</a>
         <div className="cv white">
           <h1>Muhammad Ali Awan</h1>
           <p className="cv-role">Full-stack software engineer, Islamabad, Pakistan</p>
