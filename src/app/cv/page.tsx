@@ -47,7 +47,7 @@ export default function Cv() {
           </p>
           <p>
             Full-stack engineer working in TypeScript, Next.js and Python, building web applications professionally since
-            2023. Currently at Vereon Nexus, building enterprise applications for a UK client.
+            2023. My most recent engineering role was at Vereon Nexus, building enterprise applications for a UK client.
           </p>
           <h2>Experience</h2>
           <Entries items={experience.filter((e) => isWork(e.place))} />
@@ -66,6 +66,11 @@ export default function Cv() {
             ))}
           </dl>
           <h2>Education and leadership</h2>
+          {/* Only here, because the rest of the site is about engineering. */}
+          <article>
+            <h3>B2B sales team lead, Nexaserve Client Solutions (Elite Cars)</h3>
+            <p>Jul 2026 to now</p>
+          </article>
           <Entries items={experience.filter((e) => !isWork(e.place)).sort((a, b) => (b.end ?? 0) - (a.end ?? 0))} />
         </div>
         <a className="button cv-download" href={cvFile} download>Download as PDF</a>

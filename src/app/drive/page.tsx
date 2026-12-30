@@ -51,7 +51,7 @@ export default function Drive() {
 
         <section className="black wrap intro" data-gaze="About me" data-next="About me" data-road="130 230" data-shot="17 6 -5 50 8 50 0 0.95 0">
           <p>
-            I&rsquo;m Muhammad Ali Awan, a software engineer at Vereon Nexus, working in TypeScript, Next.js and Kotlin.
+            I&rsquo;m Muhammad Ali Awan, a full-stack software engineer working in TypeScript, Next.js and Kotlin, most recently at Vereon Nexus.
             Before that I built AI tools, ran projects and spent a year in the US as an exchange student.
           </p>
           <div className="key">

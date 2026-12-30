@@ -24,11 +24,12 @@ export type Entry = {
 export const experience: Entry[] = [
   {
     place: "Vereon Nexus",
-    role: "Software engineer, hybrid",
-    dates: "Nov 2025 to now",
-    start: 2025.83,
+    role: "Associate software engineer, hybrid",
+    dates: "Dec 2025 to Jul 2026",
+    start: 2025.92,
+    end: 2026.58,
     points: [
-      "I build full-stack enterprise applications for a UK client in TypeScript, Next.js and Kotlin.",
+      "I built full-stack enterprise applications for a UK client in TypeScript, Next.js and Kotlin.",
       "I connected REST and SOAP APIs, including Xero, to automate financial workflows.",
       "I put search and analytics on Elasticsearch, and sped up the backend with better queries, caching and API tuning.",
       "I wrote Python tools that clean data and process Excel files.",
@@ -37,9 +38,9 @@ export const experience: Entry[] = [
   {
     place: "Horizon Tech Services",
     role: "Software engineer",
-    dates: "Mar to Sep 2025",
+    dates: "Mar to Aug 2025",
     start: 2025.17,
-    end: 2025.75,
+    end: 2025.67,
     points: [
       "I built AI-powered web apps with React, Node.js and REST APIs.",
       "I integrated machine learning models and LLM-based systems for automation and analytics.",

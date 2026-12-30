@@ -29,8 +29,8 @@ export default function Home() {
             <h1>Muhammad Ali Awan</h1>
             <p className="role">Full-stack software engineer in Islamabad, Pakistan</p>
             <p>
-              I build web apps from the screens people use to the APIs and search behind them. Right now I do that at
-              Vereon Nexus for a UK client, in TypeScript, Next.js and Kotlin.
+              I build web apps from the screens people use to the APIs and search behind them. Most
+              recently I did that at Vereon Nexus for a UK client, in TypeScript, Next.js and Kotlin.
             </p>
             <p className="actions">
               <a className="button" href={cvFile} download>Download my CV</a>

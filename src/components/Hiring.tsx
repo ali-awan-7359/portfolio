@@ -12,7 +12,7 @@ export default function Hiring() {
           <dl>
             <div>
               <dt>I work across the whole stack</dt>
-              <dd>TypeScript, Next.js, Kotlin and Elasticsearch, for a UK client at Vereon Nexus.</dd>
+              <dd>TypeScript, Next.js, Kotlin and Elasticsearch, most recently for a UK client at Vereon Nexus.</dd>
             </div>
             <div>
               <dt>I&rsquo;ve put AI into working products</dt>

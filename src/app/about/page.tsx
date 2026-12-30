@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
   path: "/about",
   title: "About Muhammad Ali Awan | Software Engineer from Pakistan",
   description:
-    "Muhammad Ali Awan, or Ali Awan, is a software engineer at Vereon Nexus, a COMSATS University Islamabad graduate and a former Kennedy-Lugar YES exchange student.",
+    "Muhammad Ali Awan, or Ali Awan, is a full-stack software engineer in Islamabad, a COMSATS University Islamabad graduate and a former Kennedy-Lugar YES exchange student.",
 });
 
 export default function About() {
@@ -37,11 +37,11 @@ export default function About() {
         <div className="white">
           <div className="case-body wrap">
             <section>
-              <h2>What I do now</h2>
+              <h2>Most recently</h2>
               <div>
                 <p>
-                  Since November 2025 I&rsquo;ve been a software engineer at Vereon Nexus, building enterprise web
-                  applications for a UK client in TypeScript, Next.js and Kotlin. A lot of it is connecting systems that
+                  From December 2025 to July 2026 I was an associate software engineer at Vereon Nexus, building enterprise web
+                  applications for a UK client in TypeScript, Next.js and Kotlin. A lot of it was connecting systems that
                   weren&rsquo;t designed to meet: REST and SOAP APIs, Xero, and search built on Elasticsearch.
                 </p>
               </div>
