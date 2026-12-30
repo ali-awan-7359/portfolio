@@ -63,7 +63,7 @@ export default function About() {
                 <p>
                   I have a BS in Computer Science from COMSATS University Islamabad. My{" "}
                   <Link href="/work/dyslexia-eye-tracking" transitionTypes={["pupil"]}>final year project</Link> tracked eyes
-                  through a webcam to help detect dyslexia, which is why this whole site is built around an eye.
+                  through a webcam to help detect dyslexia, and it grew into Gaze, which shows what people really read.
                 </p>
               </div>
             </section>

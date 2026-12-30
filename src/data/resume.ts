@@ -106,12 +106,13 @@ const gaze = "Gaze";
 const pawns = "the 4 Pawn Puzzle";
 const trails = "Karakoram Trails";
 const walk = "Steps";
+const opens = "Chess Openings";
 
 export const skills: { group: string; items: Skill[] }[] = [
   {
     group: "Languages",
     items: [
-      { name: "TypeScript", used: [vereon, gaze, trails, pawns] },
+      { name: "TypeScript", used: [vereon, gaze, opens, trails, pawns] },
       { name: "JavaScript", used: [gsp] },
       { name: "Python", used: [vereon, eyes] },
       { name: "Kotlin", used: [vereon, walk] },
@@ -123,7 +124,7 @@ export const skills: { group: string; items: Skill[] }[] = [
   {
     group: "Front end",
     items: [
-      { name: "React", used: [horizon, gsp, gaze, trails, pawns] },
+      { name: "React", used: [horizon, gsp, gaze, opens, trails, pawns] },
       { name: "Next.js", used: [vereon, gaze, trails, pawns] },
       { name: "Redux", used: [gsp] },
       { name: "Tailwind", used: [trails, pawns] },

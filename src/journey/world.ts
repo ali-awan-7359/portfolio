@@ -408,7 +408,7 @@ function needles() {
   return foliage(cards, 1.5);
 }
 
-const leaves = (map: THREE.Texture) => {
+export const leaves = (map: THREE.Texture) => {
   const material = new THREE.MeshLambertMaterial({ map, vertexColors: true, alphaTest: 0.42, side: THREE.DoubleSide });
   // Both faces of a leaf take the light of the crown they belong to.
   material.onBeforeCompile = (shader) => {
@@ -416,7 +416,7 @@ const leaves = (map: THREE.Texture) => {
   };
   return material;
 };
-const petals = (tones: string[], seed: number) => paint(256, 256, (c) => {
+export const petals = (tones: string[], seed: number) => paint(256, 256, (c) => {
   const random = seeded(seed);
   for (let i = 0; i < 250; i++) {
     const a = random() * 6.28, r = Math.sqrt(random()) * 108, x = 128 + Math.cos(a) * r, y = 128 + Math.sin(a) * r, size = 5 + random() * 5;
@@ -725,7 +725,7 @@ export async function createWorld(canvas: HTMLCanvasElement) {
     /** Builds another world, while this one is being looked at. */
     async open(name: string) {
       if (places.has(name)) return;
-      const build = name === "chess" ? (await import("./chess")).createChess : name === "gaze" ? (await import("./gaze")).createGaze : name === "steps" ? (await import("./steps")).createSteps : name === "dyslexia" ? (await import("./dyslexia")).createDyslexia : (await import("./karakoram")).createKarakoram;
+      const build = name === "chess" ? (await import("./chess")).createChess : name === "openings" ? (await import("./openings")).createOpenings : name === "gaze" ? (await import("./gaze")).createGaze : name === "steps" ? (await import("./steps")).createSteps : name === "dyslexia" ? (await import("./dyslexia")).createDyslexia : (await import("./karakoram")).createKarakoram;
       const place = await build(renderer, small);
       // Draw it once out of sight, so the graphics card has everything before the first blink.
       place.update({ go: 0, eye: [0, 120, 200], look: [0, 0, 0], fov: 70, play: 0 }, { time: 0, mouse: { x: 0, y: 0 }, w: 64, h: 64, ratio: 1, calm: true });

@@ -1,4 +1,4 @@
-import type { Scene, WorldName } from "@/data/show";
+import type { Move } from "@/lib/book";
 
 /** How warm each part of the page being read is, 0 to 1, row by row. */
 export type Heat = { warm: Float32Array; w: number; h: number };
@@ -34,8 +34,8 @@ export const journey = {
   words: { look: null as { x: number; y: number } | null, still: false, reset: false, tell: (() => {}) as (news: Held) => void },
   /** The walk to K2: how many steps a day, and how many kilometres of it the walker has done. */
   trek: { steps: 8000, km: 0 },
-  /** The project being shown: what to call it, its world if it has one, the worlds to build first, and whether someone is playing. */
-  show: { name: "", scene: undefined as Scene | undefined, near: [] as WorldName[], play: false },
+  /** The opening being played, for the giant board and the tree of openings to copy. */
+  book: [] as Move[],
   /** Someone is playing with a world, so everything else keeps off it. */
   quiet: false,
   /** Asks for a new frame. With reduced motion nothing is drawn until something changes. */

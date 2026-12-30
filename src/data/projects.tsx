@@ -232,6 +232,85 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "chess-openings",
+    name: "Chess Openings",
+    title: "Chess Openings, a Free Opening Trainer | Muhammad Ali Awan",
+    description:
+      "How Muhammad Ali Awan built Chess Openings: a free trainer with 3,865 named lines, twelve bots, games with friends and game review, all in the browser.",
+    lead: "Learn 3,865 chess openings, play bots or friends, and get every game reviewed. All free, with no account.",
+    facts: [
+      ["What", "Chess trainer, with bots and game review"],
+      ["Built with", "TypeScript, React, Vite, Stockfish"],
+      ["License", "Open source, GPL-3.0"],
+    ],
+    links: [
+      ["Learn an opening", "https://chessopens.vercel.app"],
+      ["Code on GitHub", "https://github.com/ali-awan-7359/chessOpenings"],
+    ],
+    repo: "https://github.com/ali-awan-7359/chessOpenings",
+    tech: ["TypeScript", "React", "Vite", "Stockfish", "WebRTC"],
+    tryIt: "Pick a move, then the reply, and watch the opening’s name change as you go.",
+    sections: [
+      {
+        heading: "Learning by playing it",
+        body: (
+          <p>
+            Arrows show you a new line once, then you play it from memory. Get it right and it comes back after 1, 3, 7,
+            16, 35 and 80 days. Slip up and it&rsquo;s back tomorrow.
+          </p>
+        ),
+      },
+      {
+        heading: "Twelve bots, one engine",
+        body: (
+          <p>
+            Stockfish is one of the strongest chess engines there is, and it runs inside the browser tab. Beating it is
+            hopeless, so the easier bots get habits instead. Dot can&rsquo;t stop pushing pawns, Bruno takes anything he
+            can reach, and Echo copies your moves until you set a trap for it. The last one is Stockfish with no limits.
+          </p>
+        ),
+      },
+      {
+        heading: "Game review, free",
+        body: (
+          <p>
+            Finish a game, or paste one from anywhere, and it grades every move, scores both sides for accuracy and lets
+            you try your mistakes again. The work happens on your own computer, so there&rsquo;s no server to pay for
+            and nothing to put behind a paywall. To save you waiting, it runs up to four copies of Stockfish at once.
+          </p>
+        ),
+      },
+      {
+        heading: "Playing a friend without a server",
+        body: (
+          <p>
+            Send a friend a link and your two browsers talk to each other directly over WebRTC. A free public service
+            introduces them, and passes the moves along if they can&rsquo;t connect. Nothing about the game is stored.
+          </p>
+        ),
+      },
+      {
+        heading: "A page for every opening",
+        body: (
+          <p>
+            An app that draws itself in the browser is hard for search engines to read. So the build writes a real page
+            for every opening and its bigger variations, each with its own title and description.
+          </p>
+        ),
+      },
+      {
+        heading: "What it doesn’t do",
+        body: (
+          <p>
+            Your progress lives in your browser, so it doesn&rsquo;t follow you to another device unless you back it up
+            and restore it there. The names and moves come from the{" "}
+            <a href="https://github.com/lichess-org/chess-openings">Lichess opening book</a>, which is free for anyone to use.
+          </p>
+        ),
+      },
+    ],
+  },
+  {
     slug: "dyslexia-eye-tracking",
     name: "Spotting dyslexia with a webcam",
     title: "Dyslexia Detection with Webcam Eye Tracking | Muhammad Ali Awan",
@@ -315,7 +394,7 @@ export const projects: Project[] = [
       ["Built with", "Next.js, TypeScript, Three.js, Tailwind CSS"],
     ],
     links: [
-      ["Take the drive", "https://tourism-website-five-chi.vercel.app"],
+      ["Visit the site", "https://tourism-website-five-chi.vercel.app"],
       ["Code on GitHub", "https://github.com/ali-awan-7359/tourismWebsite"],
     ],
     repo: "https://github.com/ali-awan-7359/tourismWebsite",

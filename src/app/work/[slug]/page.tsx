@@ -5,6 +5,7 @@ import EyeDemo from "@/components/EyeDemo";
 import GazeDemo from "@/components/GazeDemo";
 import GazeInvite from "@/components/GazeInvite";
 import JsonLd from "@/components/JsonLd";
+import OpeningDemo from "@/components/OpeningDemo";
 import PageTransition from "@/components/PageTransition";
 import PuzzleDemo from "@/components/PuzzleDemo";
 import SiteFooter from "@/components/SiteFooter";
@@ -25,6 +26,14 @@ const demos: Record<string, ReactNode> = {
         Copernicus Sentinel data 2016 &amp; 2017), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, relit.
         Heights: <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a>. Path: &copy;{" "}
         <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.
+      </p>
+    </>
+  ),
+  "chess-openings": (
+    <>
+      <OpeningDemo />
+      <p className="map-credit">
+        Pieces by Colin M.L. Burnett, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.
       </p>
     </>
   ),

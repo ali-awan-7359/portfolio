@@ -124,11 +124,11 @@ function bishop() {
     const drop = Math.hypot(r * (1 + Math.max(0, y - 15.2) * 0.13), (y - 15.2) * 0.78) - 2.75;
     // The mitre's cut, leaning over the shoulder.
     const cut = Math.max(Math.abs((y - 16.4) * 0.8 + (x - 1.5) * 0.62) - 0.3, 0.2 - x);
-    return Math.max(drop, -cut);
+    return -melt(-drop, cut, 0.45);
   };
   return join([
     turned([...foot, ...curve([[4.2, 3], [2.8, 5], [1.9, 8.5], [1.6, 11.4]], 22), ...bead(3.2, 11.2, 12), ...bead(2.5, 12.1, 12.8), [0, 12.8]]),
-    carve(head, [[-3.4, 11.6, -3.4], [3.4, 20, 3.4]], 0.2),
+    carve(head, [[-3.4, 11.6, -3.4], [3.4, 20, 3.4]], 0.11),
     new THREE.SphereGeometry(0.72, 24, 16).translate(0, 19.1, 0),
   ]);
 }
@@ -171,4 +171,28 @@ function knight() {
   return join([turned([...foot, ...bead(4.2, 3, 4.1), [0, 4.1]]), carve(solid, [[-4.6, 3, -7.6], [4.6, 20.4, 5.6]], 0.19)]);
 }
 
-export const carvings = { p: pawn, r: rook, b: bishop, n: knight };
+function queen() {
+  const parts: THREE.BufferGeometry[] = [turned([...foot, ...curve([[4.4, 3], [3, 5.4], [2, 10], [1.8, 15]], 24), ...bead(3.5, 14.8, 15.7), ...bead(2.7, 15.8, 16.5), ...curve([[2.1, 16.5], [2.3, 18.4], [3.5, 20.6]], 12), [3.5, 20.6], [2.7, 20.6], [2.7, 20.6], ...curve([[2.2, 20.3], [1.6, 21.4], [0, 21.9]], 8)])];
+  for (let i = 0; i < 9; i++) {
+    const a = (i / 9) * Math.PI * 2;
+    parts.push(new THREE.SphereGeometry(0.62, 16, 12).translate(Math.cos(a) * 3.05, 20.9, Math.sin(a) * 3.05));
+  }
+  parts.push(new THREE.SphereGeometry(0.95, 24, 16).translate(0, 22.6, 0));
+  return join(parts);
+}
+
+function king() {
+  return join([
+    turned([...foot, ...curve([[4.5, 3], [3.2, 5.4], [2.2, 10], [2, 15.6]], 24), ...bead(3.7, 15.4, 16.3), ...bead(2.9, 16.4, 17.1), ...curve([[2.3, 17.1], [2.6, 19], [3.3, 21.2]], 12), ...bead(3.4, 21.2, 21.9), ...curve([[3, 21.9], [1.8, 22.9], [0, 23.2]], 10)]),
+    new THREE.BoxGeometry(0.95, 3.6, 0.95).translate(0, 24.6, 0),
+    new THREE.BoxGeometry(2.9, 0.95, 0.95).translate(0, 25, 0),
+  ]);
+}
+
+/** Each is only carved once, however many boards it stands on. */
+const once = (make: () => THREE.BufferGeometry) => {
+  let made: THREE.BufferGeometry | undefined;
+  return () => (made ??= make());
+};
+export const carvings = { p: once(pawn), r: once(rook), b: once(bishop), n: once(knight) };
+export const royals = { q: once(queen), k: once(king) };

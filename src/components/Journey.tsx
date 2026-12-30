@@ -2,16 +2,13 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { clamp, mix, smooth } from "@/journey/route";
-import type { Scene } from "@/data/show";
 import { journey } from "@/journey/state";
 import type { Shot, World } from "@/journey/world";
 import { irisColour } from "@/lib/iris";
 import { createPace } from "@/lib/pace";
 
-/** The flat element that's laid over the thing it stands for in some worlds. */
-const LAID: Partial<Record<string, string>> = { chess: ".puzzle", gaze: ".read" };
-/** The camera takes this many seconds to settle in a world, and this long to go to the thing you play with. */
-const SETTLE = 4.6, REACH = 1.3;
+/** The other worlds, in the order they're built, and the flat element that's laid over each. */
+const PLACES = [["chess", ".chess .puzzle"], ["gaze", ".gaze-world .read"], ["steps", ""], ["openings", ""], ["dyslexia", ""], ["karakoram", ""]] as const;
 /** How long a blink from one world to the next takes. */
 const BLINK = 620;
 
@@ -38,8 +35,7 @@ const build = (canvas: HTMLCanvasElement) => {
 /**
  * One continuous shot behind the page. Every element with data-road="from to" and
  * data-shot="back up side look lift fov pan left right" (the last two darken that side for the words) says where the car is, and how it's filmed, while that element is read.
- * The projects are other worlds, and a blink takes you there. Their shots run on a clock instead of the scroll, so a
- * project takes no room on the page.
+ * Elements with data-world belong to another world, with its own shots, and a blink takes you there.
  */
 export default function Journey({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
@@ -54,25 +50,31 @@ export default function Journey({ children }: { children: ReactNode }) {
     if (!box || !canvas) return;
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const parts = [...box.querySelectorAll<HTMLElement>("[data-road]")];
-    const stage = box.querySelector<HTMLElement>(".projects");
     let world: World | null = null;
     let gone = false, frame = 0, last = 0;
     let pace: ReturnType<typeof createPace> | null = null;
     let s = -1, light = -1, end = 0, wide = 1;
-    let road: Key[] = [], shots: Key[] = [];
-    let here = "valley", scene: Scene | undefined, blinked = 0, since = 0, reach = 0, asked = "", filling = false;
-    const built = new Set<string>(), failed = new Set<string>();
+    type Track = { road: Key[]; shots: Key[] };
+    let tracks: Record<string, Track> = {};
+    let places: { y: number; world: string }[] = [];
+    let here = "valley", blinked = 0, go = NaN;
+    const ready = new Set(["valley"]), failed = new Set<string>();
+    const flats = PLACES.map(([name, selector]) => ({ name, flat: selector ? box.querySelector<HTMLElement>(selector) : null }));
     const aim = { x: 0, y: 0 }, mouse = { x: 0, y: 0 };
 
     const measure = () => {
-      road = [];
-      shots = [];
+      tracks = {};
+      places = [];
       parts.forEach((part, i) => {
         const top = part.getBoundingClientRect().top + scrollY - innerHeight / 2;
         const height = part.offsetHeight;
         const [from, to] = (part.dataset.road ?? "0 0").split(" ").map(Number);
         const given = (part.dataset.shot ?? "").split(" ").map(Number);
-        const shot = Array.from({ length: 9 }, (_, k) => given[k] ?? 0);
+        const shot = Array.from({ length: 10 }, (_, k) => given[k] ?? 0);
+        shot[9] = Number(part.dataset.play ?? 0);
+        const place = part.dataset.world ?? "valley";
+        const { road, shots } = (tracks[place] ??= { road: [], shots: [] });
+        if (places.at(-1)?.world !== place) places.push({ y: i ? top : -Infinity, world: place });
         const hold = Math.min(height * 0.4, innerHeight * 0.45);
         // With reduced motion the camera cuts from place to place instead of travelling.
         const middle = (from + to) / 2;
@@ -83,33 +85,20 @@ export default function Journey({ children }: { children: ReactNode }) {
 
     const draw = (time: number) => {
       frame = 0;
-      if (!world || !road.length) return;
+      if (!world || !tracks.valley) return;
       const gap = Math.min(time - last, 100);
       last = time;
       if (pace) world.setLevel((journey.level = pace.tick(time, journey.busy || blinked > 0)));
       const follow = (rate: number) => (calm ? 1 : 1 - Math.exp((-gap / 1000) * rate));
 
       // Between worlds, the picture blinks. It stays shut until the next one is ready.
-      const room = stage?.getBoundingClientRect();
-      const inside = !!room && room.top <= innerHeight / 2 && room.bottom > innerHeight * 0.7;
-      const { show } = journey;
-      const next = inside ? show.name : "valley";
-      if (show.name !== asked) {
-        asked = show.name;
-        fill();
-      }
+      const wanted = places.findLast((p) => p.y <= scrollY)?.world ?? "valley";
+      const next = failed.has(wanted) ? "valley" : wanted;
       if (next !== here && !blinked) blinked = time;
       const blink = blinked ? (time - blinked) / BLINK : 1;
       if (blinked && (calm || blink >= 0.5)) {
-        if (next === "valley" || !show.scene || built.has(next) || failed.has(next)) {
-          if (here !== next) since = time;
-          here = next;
-          scene = inside && built.has(here) ? show.scene : undefined;
-          reach = 0;
-          box.toggleAttribute("data-inside", inside);
-          // A project without a world has a picture instead.
-          box.toggleAttribute("data-still", inside && !scene);
-        } else blinked = time - BLINK / 2;
+        if (ready.has(next)) here = next;
+        else blinked = time - BLINK / 2;
       }
       if (blink >= 1 || (calm && here === next)) blinked = 0;
       const open = blinked ? Math.abs(Math.min(1, (time - blinked) / BLINK) * 2 - 1) ** 1.6 : 1;
@@ -118,39 +107,35 @@ export default function Journey({ children }: { children: ReactNode }) {
 
       mouse.x = mix(mouse.x, aim.x, follow(3));
       mouse.y = mix(mouse.y, aim.y, follow(3));
+      const track = here === "valley" ? null : tracks[here];
       let laid = 0;
-      if (scene && room) {
-        const t = calm ? 1e3 : (time - since) / 1000;
-        // Scrolling away lets go of whatever is being played with.
-        const near = Math.min(clamp((room.bottom / innerHeight - 0.62) / 0.3), clamp(1 - (room.top / innerHeight - 0.08) / 0.3));
-        const aimed = show.play ? 1 : 0;
-        reach = calm ? aimed : clamp(reach + Math.sign(aimed - reach) * Math.min(Math.abs(aimed - reach), gap / 1000 / REACH));
-        const play = smooth(0, 1, reach) * near;
-        const past = smooth(0, SETTLE * 0.65, t), rest = smooth(SETTLE * 0.3, SETTLE, t);
-        const [a, b, c, d] = scene.poses;
-        const [ex, ey, ez, lx, ly, lz, fov, lay] = c.map((_, i) => mix(mix(mix(a[i], b[i], past), c[i], rest), d[i], play));
-        const [r0, r1, r2, r3] = scene.road;
-        const go = mix(mix(r0, r1, smooth(0, SETTLE, t)) + (r2 - r1) * (1 - Math.exp(-Math.max(0, t - SETTLE * 0.7) / 9)), r3, play);
-        world.drawPlace(here, { go, eye: [ex, ey, ez], look: [lx, ly, lz], fov, play: lay }, { time: time / 1000, mouse, calm });
-        laid = smooth(0.85, 1, lay);
+      if (track) {
+        const [ex, ey, ez, lx, ly, lz, fov, left, right, play] = between(track.shots, scrollY, true);
+        const [spot] = between(track.road, scrollY, false);
+        go = Number.isNaN(go) ? spot : mix(go, spot, follow(5));
+        world.drawPlace(here, { go, eye: [ex, ey, ez], look: [lx, ly, lz], fov, play }, { time: time / 1000, mouse, calm });
+        laid = smooth(0.85, 1, play);
+        if (leftRef.current) leftRef.current.style.opacity = String(left);
+        if (rightRef.current) rightRef.current.style.opacity = String(right);
       }
-      journey.quiet = laid > 0.5 || (inside && show.play);
+      journey.quiet = laid > 0.5;
       journey.pick = here === "chess" && laid > 0.9 ? world.pick : null;
-      const over = scene && LAID[here];
-      const flat = over ? stage?.querySelector<HTMLElement>(over) : null;
-      if (flat) {
-        flat.style.opacity = String(laid);
-        flat.toggleAttribute("data-laid", laid > 0.9);
-        flat.style.pointerEvents = laid > 0.9 ? "" : "none";
-        const matrix = laid && world.overlay(here, flat.offsetWidth, flat.offsetHeight);
+      for (const { name, flat } of flats) {
+        if (!flat || !ready.has(name)) continue;
+        const shown = name === here ? laid : 0;
+        flat.style.opacity = String(shown);
+        flat.toggleAttribute("data-laid", shown > 0.9);
+        flat.style.pointerEvents = shown > 0.9 ? "" : "none";
+        const matrix = shown && world.overlay(name, flat.offsetWidth, flat.offsetHeight);
         if (matrix) flat.style.transform = `matrix3d(${matrix.map((v) => v.toFixed(7)).join()})`;
       }
-      if (here !== "valley") {
-        for (const shade of [leftRef.current, rightRef.current]) if (shade) shade.style.opacity = "0";
+      if (track) {
         s = light = -1;
         if (!calm) request();
         return;
       }
+      go = NaN;
+      const { road, shots } = tracks.valley;
       const [target] = between(road, scrollY, false);
       s = s < 0 ? target : mix(s, target, follow(6));
       light = light < 0 ? s : mix(light, s, follow(9));
@@ -174,28 +159,6 @@ export default function Journey({ children }: { children: ReactNode }) {
       frame ||= requestAnimationFrame(draw);
     };
     journey.redraw = request;
-
-    // Worlds are built one at a time while something else is being looked at, nearest first. Ones further along the film
-    // wait until you get closer, so more projects don't make the page heavier.
-    const fill = async () => {
-      if (filling || !world) return;
-      filling = journey.busy = true;
-      for (;;) {
-        const name = journey.show.near.find((n) => !built.has(n) && !failed.has(n));
-        if (!name || gone) break;
-        try {
-          await world.open(name);
-          built.add(name);
-          box.toggleAttribute(name === "gaze" ? "data-gaze-world" : `data-${name}`, true);
-        } catch (error) {
-          failed.add(name);
-          console.warn(`The ${name} world didn't load`, error);
-        }
-        request();
-      }
-      filling = false;
-      if (!gone) journey.busy = false;
-    };
 
     const onMove = (e: PointerEvent) => {
       if (calm || e.pointerType !== "mouse") return;
@@ -221,10 +184,24 @@ export default function Journey({ children }: { children: ReactNode }) {
       measure();
       // With reduced motion frames are only drawn when something changes, so there's no pace to keep.
       if (!calm) pace = createPace(made.levels, 1, made.sharp);
-      journey.on = true;
+      journey.on = journey.busy = true;
       box.dataset.on = "";
       request();
-      fill();
+      // The other worlds are built while this one is being looked at.
+      return PLACES.reduce((before, [name]) => before.then(async () => {
+        if (gone) return;
+        try {
+          await made.open(name);
+          ready.add(name);
+          box.toggleAttribute(name === "gaze" ? "data-gaze-world" : `data-${name}`, true);
+        } catch (error) {
+          failed.add(name);
+          console.warn(`The ${name} world didn't load`, error);
+        }
+        request();
+      }), Promise.resolve()).then(() => {
+        if (!gone) journey.busy = false;
+      });
     });
 
     return () => {

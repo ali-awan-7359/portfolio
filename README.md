@@ -15,20 +15,22 @@ The personal portfolio of **Muhammad Ali Awan**, full-stack developer.
 
 </div>
 
-My final year project tracked eyes through a webcam to help detect dyslexia, so this site opens on a camera lens. It's drawn live by a WebGL shader, and scrolling takes you through the glass into one long 3D drive up a mountain valley, from dawn to moonlight. The projects share one screen: pick a frame from the strip of film, the eye blinks, and you’re in that project’s world. Wherever it stops, a small road sign says what's next, and pressing it takes you there.
+The home page is short on purpose: who I am, what I've built, where I've worked and how to reach me.
 
-The page also borrows the way eye-tracking studies draw reading. Your cursor stands in for your eyes: each pause leaves a circle, and at the end the page shows you how you read it. The trail never leaves your browser.
+For anyone with a few more minutes there's [the drive](https://ali-awan.vercel.app/drive), the same portfolio as one long 3D road from dawn to moonlight. It opens through a camera lens, because my final year project tracked eyes through a webcam to help detect dyslexia. Each project is a world of its own, and a blink takes you from one to the next. A small road sign always says what's next.
 
-## What you can play with
+The drive also borrows the way eye-tracking studies draw reading. Your cursor stands in for your eyes: each pause leaves a circle, and at the end the page shows you how you read it. The trail never leaves your browser.
+
+## What you can play with on the drive
 
 | Section | Interaction |
 | --- | --- |
 | Opening | A lens whose engraved ring turns with your cursor, and whose shutter snaps when you click, with a road that shows you the way in |
 | Whole page | A live reading trail, and four colours that set the accent |
-| Projects | Pick a frame from the film, press the arrow keys or swipe |
 | 4 Pawn Puzzle | Play it on a giant stone board under the northern lights, or watch the shortest solution (25 moves), then carry on to the full version |
 | Gaze | Step up to a wall of text, read a paragraph with your cursor or finger and watch the heat build, then make the webcam less accurate |
 | Steps | Walk up the real Baltoro Glacier behind a hiker who leaves footprints, then choose how many steps you take a day and see how many days it is to K2 Base Camp |
+| Chess Openings | Watch a tree grow where every branch is a real move from the opening book, then play an opening on the board in front of it and see your branch light up |
 | Dyslexia project | Hold a drifting sentence still, one word at a time, and see how long it took and how often you went back |
 | Karakoram Trails | Drive towards the real shape of Nanga Parbat, and move the sun over it. Its case study has a short 3D stretch that hands over to the [real site](https://tourism-website-five-chi.vercel.app) |
 | Contact | Build a message from tappable words, then press the moon beside it to send it on WhatsApp |
@@ -41,23 +43,22 @@ The page also borrows the way eye-tracking studies draw reading. Your cursor sta
 
 ## Adding a project
 
-The page stays the same length however many there are.
+The home page shows the first six and links to the rest, so it stays short however many there are.
 
-1. Add its case study to `src/data/projects.tsx`. The order there is the order on the film.
-2. Put a 3:2 picture at `public/images/work/<slug>.webp` and a 1200 by 630 share image at `public/og/<slug>.jpg`.
-3. If you like, give it a shorter line or a 3D world in `src/data/show.ts`. Without a world, the picture is shown instead.
-
-Worlds are only built when someone gets near them on the film.
+1. Add its case study to `src/data/projects.tsx`.
+2. Put a 3:2 picture at `public/images/projects/<slug>.webp` and a 1200 by 630 share image at `public/og/<slug>.jpg`.
+3. If you like, give it a shorter line in `src/data/show.ts`. A stop on the drive is optional too: its words go in a component like `src/components/Openings.tsx`, and its world in `src/journey`.
 
 ## Pages
 
 | Address | What's there |
 | --- | --- |
-| `/` | The lens, projects, experience, skills and contact |
+| `/` | Projects, experience, skills and contact |
+| `/drive` | The 3D version |
 | `/about` | A longer introduction |
 | `/cv` | The CV, which is also what gets printed to `public/Muhammad-Ali-Awan-CV.pdf` |
 | `/work` | Every project at once |
-| `/work/...` | How each of the five projects was built, with its demo |
+| `/work/...` | How each project was built, with its demo |
 
 Every page has its own title, description, share image and structured data. `src/lib/site.ts` holds the site address and the details search engines read.
 
@@ -98,6 +99,7 @@ tests/             Puzzle and heatmap tests
 
 ## Credits
 
+- Chess Openings pieces by Colin M.L. Burnett, CC BY-SA 3.0; its names and moves from [Lichess](https://github.com/lichess-org/chess-openings), CC0
 - Chess pieces from [SVG Repo](https://www.svgrepo.com)
 - The Baltoro Glacier: pictures from [Sentinel-2 cloudless](https://cloudless.eox.at) by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 & 2017), CC BY 4.0, relit; heights from [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/); path © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL
 

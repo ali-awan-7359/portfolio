@@ -103,8 +103,16 @@ export default function PuzzleDemo({ hint = false }: { hint?: boolean }) {
       e.stopPropagation();
       dispatch({ type: "press", square });
     };
+    // Reaching the board by keyboard brings it into view.
+    const arrive = () => {
+      if (!journey.pick) stage.parentElement?.scrollIntoView({ block: "center" });
+    };
     stage.addEventListener("click", press, true);
-    return () => stage.removeEventListener("click", press, true);
+    stage.addEventListener("focusin", arrive);
+    return () => {
+      stage.removeEventListener("click", press, true);
+      stage.removeEventListener("focusin", arrive);
+    };
   }, []);
 
   let status = `${moves.length} moves, ${left} ${left === 1 ? "pawn" : "pawns"} left`;

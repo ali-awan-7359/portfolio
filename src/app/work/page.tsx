@@ -42,10 +42,10 @@ export default function Work() {
             {projects.map(({ slug, name, lead, tech }) => (
               <li key={slug}>
                 <Link href={`/work/${slug}`} transitionTypes={["pupil"]}>
-                  <Image src={`/images/work/${slug}.webp`} alt="" width={660} height={440} sizes="(max-width: 560px) 92vw, (max-width: 1100px) 46vw, 390px" />
+                  <Image src={`/images/projects/${slug}.webp`} alt="" width={660} height={440} sizes="(max-width: 560px) 92vw, (max-width: 1100px) 46vw, 390px" />
                   <h2>{name}</h2>
                 </Link>
-                <p>{show[slug]?.line ?? lead}</p>
+                <p>{show[slug] ?? lead}</p>
                 <p className="tech">{tech.join(", ")}</p>
               </li>
             ))}
