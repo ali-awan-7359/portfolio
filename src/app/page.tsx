@@ -1,19 +1,15 @@
 import Experience from "@/components/Experience";
-import Chess from "@/components/Chess";
-import Dyslexia from "@/components/Dyslexia";
-import Gaze from "@/components/Gaze";
 import GazeTrail from "@/components/GazeTrail";
 import Hiring from "@/components/Hiring";
-import Karakoram from "@/components/Karakoram";
 import LensHero from "@/components/LensHero";
 import Journey from "@/components/Journey";
 import JsonLd from "@/components/JsonLd";
 import Onward from "@/components/Onward";
 import PageTransition from "@/components/PageTransition";
+import Projects from "@/components/Projects";
 import ReadingReport from "@/components/ReadingReport";
 import SiteHeader from "@/components/SiteHeader";
 import Skills from "@/components/Skills";
-import Steps from "@/components/Steps";
 import Stop from "@/components/Stop";
 import TrailToggle from "@/components/TrailToggle";
 import WriteToMe from "@/components/WriteToMe";
@@ -41,11 +37,9 @@ export default function Home() {
 
         <Stop road="25 130" shot="30 14 -4 110 30 52 0" />
 
-        <Chess />
+        <Projects />
 
-        <Gaze />
-
-        <section className="black wrap intro" data-gaze="About me" data-next="About me" data-road="130 230" data-shot="17 6 -5 50 8 50 0 0.95 0">
+        <section className="black wrap intro" data-gaze="About me" data-next="About me" data-road="205 290" data-shot="17 6 -5 50 8 50 0 0.95 0">
           <p>
             I&rsquo;m Muhammad Ali Awan, a software engineer at Vereon Nexus, working in TypeScript, Next.js and Kotlin.
             Before that I built AI tools, ran projects and spent a year in the US as an exchange student.
@@ -59,7 +53,7 @@ export default function Home() {
           </div>
         </section>
 
-        <Stop id="experience" title="Where I&rsquo;ve been" road="230 640" shot="20 7 -6 50 7 50 0" />
+        <Stop id="experience" title="Where I&rsquo;ve been" road="290 640" shot="20 7 -6 50 7 50 0" />
 
         <section className="black wrap band" data-gaze="Experience" data-road="640 800" data-shot="21 8 -7 45 7 50 0 1 0">
           <Experience />
@@ -69,15 +63,7 @@ export default function Home() {
 
         <Hiring />
 
-        <Stop title="More things I&rsquo;ve made" road="1400 1800" shot="24 7 -6 90 22 56 0" />
-
-        <Steps />
-
-        <Dyslexia />
-
-        <Karakoram />
-
-        <Stop title="What I work with" road="1980 2330" shot="22 7 -3 60 12 52 0.12" />
+        <Stop title="What I work with" road="1400 2330" shot="22 7 -3 60 12 52 0.12" />
 
         <section className="black wrap band" data-gaze="Skills" data-road="2330 2440" data-shot="21 7 -2 60 16 52 0.2 0.95 0">
           <Skills />

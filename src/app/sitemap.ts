@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("", "/opengraph-image.jpg"),
     page("/about", "/images/ali-awan-portrait.jpg"),
     page("/cv", "/opengraph-image.jpg"),
+    page("/work", "/opengraph-image.jpg"),
     ...projects.map(({ slug }) => page(`/work/${slug}`, `/og/${slug}.jpg`)),
   ];
 }

@@ -68,7 +68,7 @@ header nav { display: flex; gap: 24px; }
 .irises [aria-pressed="true"] span { transform: scale(1.25); box-shadow: 0 0 0 2px var(--black), 0 0 0 3px #fff; }
 
 /* Hero: the headline sits in a lens, and scrolling goes through the glass */
-.hero { height: 220svh; --gaze: var(--on-black); color: #fff; }
+.hero { height: 185svh; --gaze: var(--on-black); color: #fff; }
 .stage { --pupil: min(36svh, 47vw); position: sticky; top: 0; height: 100svh; overflow: clip visible; display: grid; place-items: center; background: var(--black); }
 .stage canvas, .css-lens { position: absolute; inset: 0; width: 100%; height: 100%; }
 .stage canvas { height: 100lvh; }
@@ -183,6 +183,7 @@ h1 { font-size: calc(var(--pupil) * 0.208); line-height: 1.08; max-width: 9.4em;
 .board .taken { scale: 0.4; opacity: 0; }
 .board [aria-pressed="true"] { background: #f4cf57; }
 .board .target::after { content: ""; position: absolute; width: 26%; aspect-ratio: 1; border-radius: 50%; background: #17382f; }
+.journey:not([data-on]) .place .puzzle { width: min(100% - 40px, 440px, calc((100svh - 154px) * 0.667)); }
 .board button:focus-visible { z-index: 1; }
 .score { position: absolute; inset: 16.667% 0 auto; height: 16.667%; display: grid; place-content: center; text-align: center; padding-inline: 12px; font-size: clamp(18px, 1.7vw, 23px); line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; pointer-events: none; }
 .controls { position: absolute; bottom: 0; left: 0; width: 75%; height: 16.667%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -201,7 +202,7 @@ h1 { font-size: calc(var(--pupil) * 0.208); line-height: 1.08; max-width: 9.4em;
 .journey .stage { background: none; }
 .journey[data-on] .css-lens { display: none; }
 .journey[data-on] .send { background: none; }
-.stop { min-height: 150svh; padding-top: 34svh; }
+.stop { min-height: 105svh; padding-top: 20svh; }
 .stop h2 { position: sticky; top: calc(90svh - 7.4vw); width: 100%; font-size: clamp(44px, 7.4vw, 136px); line-height: 0.95; font-weight: 700; letter-spacing: -0.055em; text-shadow: 0 1px 34px #05050580; }
 
 /* Words sit on the dark side of the frame, and the car on the other. */
@@ -281,21 +282,104 @@ body:has(.journey) header[data-scrolled] { background: linear-gradient(#050505c9
   .journey .trek-foot { grid-template-columns: 1fr auto; padding: 8px 16px 0; }
 }
 
-/* The other worlds: an entrance, then the words, then the part to play with */
-.scene-in { position: relative; height: 210svh; padding-top: 80svh; }
-.scene-in > div { position: absolute; inset: 0 0 auto; height: 100svh; }
-.scene-in > div + div { inset: 100svh 0 0; height: auto; }
-.scene-in h3 { position: sticky; top: calc(90svh - 7.4vw); font-size: clamp(44px, 7.4vw, 136px); line-height: 0.95; font-weight: 700; letter-spacing: -0.055em; text-shadow: 0 2px 16px #050505b0, 0 0 90px #050505, 0 0 60px #050505; }
-.scene-about { min-height: 120svh; display: grid; align-items: center; }
-.scene-about .about { max-width: 440px; }
-.scene-play { height: 190svh; }
-.scene-stage { position: sticky; top: 0; height: 100svh; display: grid; align-items: center; }
-.scene-out { height: 90svh; }
+/* Every project takes its turn on one screen, with a strip of film to pick from. */
+.projects { position: relative; height: 135svh; scroll-margin-top: -70px; }
+.projects-pin { position: sticky; top: 0; height: 100svh; overflow: clip; touch-action: pan-y; }
+.scene-stage { position: absolute; inset: 0; display: grid; align-items: center; animation: words-in 0.5s 0.2s backwards; }
+.scrim { position: absolute; inset: 0; transition: opacity 0.6s; background: linear-gradient(75deg, var(--ground) 8%, color-mix(in srgb, var(--ground) 88%, transparent) 32%, transparent 60%), linear-gradient(0deg, var(--ground), transparent 34%); }
+/* Words over a wall of words need more behind them. */
+.gaze-world .scrim { background: linear-gradient(80deg, var(--ground) 30%, color-mix(in srgb, var(--ground) 85%, transparent) 42%, transparent 66%), linear-gradient(0deg, var(--ground), transparent 34%); }
+/* Behind the glass rather than on the page, so it has no edge as the page scrolls. */
+.journey[data-on] .scrim { position: fixed; height: 100lvh; transition: opacity 0.3s; }
+.journey[data-on]:not([data-inside]) .scrim, .projects[data-playing] .scrim { opacity: 0; }
+.words-of { position: absolute; left: max(20px, 4vw, calc(50vw - 580px)); bottom: 224px; max-width: 500px; }
+.words-of h2 { font-size: clamp(42px, 5.6vw, 92px); line-height: 0.95; font-weight: 700; letter-spacing: -0.05em; animation: words-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.words-of p { margin-top: 20px; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.45; animation: words-in 0.6s 0.15s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.words-of .links { width: max-content; max-width: min(100vw - 40px, 700px); align-items: center; font-size: 18px; animation-delay: 0.3s; }
+.words-of .button { display: grid; place-items: center; min-height: 52px; padding-inline: 26px; font-size: 19px; text-decoration: none; background: var(--gaze); color: var(--ground); }
+.words-of .button:hover { background: var(--ink); color: var(--ground); }
+@keyframes words-in { from { opacity: 0; transform: translateY(26px); } }
+.back { position: absolute; top: 72px; left: max(20px, 4vw); display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px 0 12px; font-weight: 600; color: #fff; background: #050505d9; box-shadow: inset 0 0 0 1px #ffffff59; transition: background-color 0.2s, color 0.2s; }
+.back:hover { color: #050505; background: #fff; }
+.back svg, .film > button svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+/* A picture stands in where there's no 3D, or the project hasn't got a world. */
+.shot { position: absolute; inset: 14svh 4vw 250px auto; width: 50vw; }
+.shot img { object-fit: cover; }
+.journey[data-on]:not([data-still]) .shot { display: none; }
+.journey[data-still] .valley { visibility: hidden; }
+
+.journey:not([data-on]) .scene-stage { align-items: safe center; overflow-y: auto; padding-block: 130px 24px; }
+body:has(.journey:not([data-on]) .projects[data-playing]) .onward { display: none; }
+@media (max-width: 1240px) { .back span { display: none; } }
+
+/* The film. The holes along both edges are drawn, so it can be any length. */
+/* The sign for the next stage has the corner beside it. */
+.film { --left: max(20px, 4vw, calc(50vw - 580px)); position: absolute; left: var(--left); bottom: 28px; display: flex; max-width: calc(100% - var(--left) - max(28px, 4vw) - 330px); color: #fff; background: #050505; box-shadow: 0 0 0 1px #ffffff3d, 0 8px 40px #05050566; }
+.film[hidden] { display: none; }
+.film > button { flex: none; width: 48px; display: grid; place-items: center; transition: background-color 0.2s, color 0.2s; }
+.film > button:hover { color: #050505; background: var(--on-black); }
+.film ol { --hole: repeating-linear-gradient(90deg, #0000 0 5px, #ffffffd0 5px 14px, #0000 14px 19px); position: relative; display: flex; gap: 10px; padding: 22px 8px; overflow-x: auto; scrollbar-width: none; background: var(--hole) 0 8px / 19px 7px repeat-x local, var(--hole) 0 calc(100% - 8px) / 19px 7px repeat-x local; }
+.film li { flex: none; }
+.film li > * { position: relative; display: block; width: 132px; height: 88px; overflow: hidden; text-align: left; text-decoration: none; background: #1c1e21; }
+.film img { width: 100%; height: 100%; object-fit: cover; opacity: 0.62; transition: opacity 0.25s, scale 0.4s; }
+.film span { position: absolute; inset: auto 0 0; padding: 20px 8px 5px; font-size: 14px; line-height: 1.15; font-weight: 600; letter-spacing: -0.01em; color: #fff; background: linear-gradient(#0000, #050505e0 60%); }
+.film b { position: absolute; top: 4px; left: 10px; font-size: 40px; line-height: 1.1; letter-spacing: -0.04em; color: var(--on-black); }
+.film li > :hover img { opacity: 1; scale: 1.06; }
+.film [aria-current] { box-shadow: 0 0 0 3px var(--on-black); }
+.film [aria-current] img { opacity: 1; }
+.film li > a:hover { color: #050505; background: #33373c; }
+@media (max-width: 860px) {
+  .projects { height: 125svh; }
+  .scrim { background: linear-gradient(0deg, var(--ground) 34%, color-mix(in srgb, var(--ground) 78%, transparent) 56%, transparent 78%); }
+  .words-of { left: 20px; right: 20px; bottom: 206px; max-width: 520px; }
+  .words-of p { margin-top: 12px; font-size: 17px; line-height: 1.4; }
+  .gaze-world .scrim { background: linear-gradient(0deg, var(--ground) 62%, color-mix(in srgb, var(--ground) 70%, transparent) 72%, transparent 88%); }
+  .words-of .links { width: auto; gap: 0 16px; font-size: 16.5px; }
+  .words-of .button { flex: 1 0 100%; min-height: 50px; }
+  .shot { inset: 64px 20px auto; width: auto; height: 34svh; }
+  .film { left: 0; right: 0; bottom: 80px; max-width: none; }
+  .film > button { width: 40px; }
+  .film ol { flex: 1; padding-block: 19px; background-position: 0 6px, 0 calc(100% - 6px); }
+  .film li > * { width: 105px; height: 70px; }
+  .film span { padding: 14px 6px 4px; font-size: 13px; }
+  .film b { font-size: 30px; }
+  .journey:not([data-on]) .scene-stage { padding-block: 70px 84px; }
+  /* Beside the sign for the next stage, clear of whatever is being played with. */
+  .back { top: auto; bottom: 12px; left: 8px; gap: 2px; min-height: 56px; padding: 0 14px 0 4px; }
+  body:has(.projects[data-playing]) .onward { right: 8px; margin: 0; }
+}
+@media (max-width: 560px) and (max-height: 620px) {
+  .words-of h2, .dyslexia-world .words-of h2 { font-size: 34px; }
+  .words-of p { margin-top: 8px; font-size: 16px; line-height: 1.35; }
+}
+@media (max-height: 560px) and (min-width: 561px) {
+  .scrim { background: linear-gradient(75deg, var(--ground) 14%, color-mix(in srgb, var(--ground) 82%, transparent) 45%, transparent 75%); }
+  .words-of { bottom: 104px; right: auto; max-width: 460px; }
+  .words-of h2 { font-size: 34px; }
+  .words-of p { margin-top: 8px; font-size: 16px; line-height: 1.35; }
+  .words-of .button { flex: none; min-height: 44px; }
+  .film { left: 20px; right: auto; bottom: 12px; max-width: calc(100% - 312px); }
+  .film ol { padding-block: 16px; background-position: 0 5px, 0 calc(100% - 5px); }
+  .film li > * { width: 81px; height: 54px; }
+  .film span { font-size: 11px; }
+  .film b { font-size: 20px; }
+  .back { top: 50px; bottom: auto; left: 12px; min-height: 44px; }
+  .shot { inset: 60px 20px 100px auto; width: 40vw; height: auto; }
+}
+
+/* The contact sheet: every project at once */
+.sheet { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: clamp(36px, 4vw, 60px) clamp(20px, 2.4vw, 36px); margin-top: clamp(36px, 5vw, 72px); }
+.sheet a { display: block; text-decoration: none; }
+.sheet img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; outline: 0 solid var(--gaze); transition: outline-width 0.15s; }
+.sheet a:is(:hover, :focus-visible) img { outline-width: 5px; }
+.sheet h2 { margin-top: 16px; font-size: 30px; line-height: 1.1; }
+.sheet p { margin-top: 8px; }
+.sheet .tech { color: var(--gaze); font-size: 16px; }
+
 /* The dyslexia world is the one bright place, so its words are dark. */
 .dyslexia-world { --gaze: var(--on-white); --ink: #1c2130; --ground: #f8edd6; background: #f1dfb9; color: #1c2130; }
 .journey[data-dyslexia] .dyslexia-world { background: none; }
-.dyslexia-world .about { max-width: 500px; padding: 30px 34px; background: #fbf3e2; }
-.dyslexia-world .scene-in h3 { top: calc(88svh - 11vw); font-size: clamp(40px, 5.6vw, 104px); text-shadow: none; }
+.dyslexia-world .words-of h2 { font-size: clamp(38px, 4.4vw, 74px); }
 .words { align-self: end; width: min(100% - 40px, 900px); margin: 0 auto 5svh; display: grid; justify-items: center; gap: 14px; text-align: center; }
 .words-note { min-height: 2.8em; max-width: 34em; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.4; font-weight: 500; text-wrap: balance; }
 .words-flat { font-size: clamp(34px, 6vw, 84px); line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8svh; }
@@ -319,17 +403,14 @@ body:has(.journey) header[data-scrolled] { background: linear-gradient(#050505c9
 .journey[data-gaze-world] .gaze-world [data-part] { color: transparent; }
 .journey[data-gaze-world] .gaze-world .read-page canvas { visibility: hidden; }
 .journey[data-gaze-world] .gaze-world .read .slider { border-color: #ffffff3d; }
-.journey[data-chess] .chess .puzzle { position: fixed; top: 0; left: 0; width: 600px; margin: 0; transform-origin: 0 0; opacity: 0; }
-.journey[data-chess] .chess .board > .piece { display: none; }
-.journey[data-chess] .chess .board button { background: none; }
-.journey[data-chess] .chess .board .target::after { display: none; }
-.journey[data-chess] .chess .score { font-size: 36px; text-shadow: 0 0 12px #050505, 0 0 30px #050505; }
-.journey[data-chess] .chess .controls button { gap: 8px; font-size: 25px; }
-.journey[data-chess] .chess .controls svg { width: 46px; height: 46px; }
+.journey[data-chess] .chess-world .puzzle { position: fixed; top: 0; left: 0; width: 600px; margin: 0; transform-origin: 0 0; opacity: 0; }
+.journey[data-chess] .chess-world .board > .piece { display: none; }
+.journey[data-chess] .chess-world .board button { background: none; }
+.journey[data-chess] .chess-world .board .target::after { display: none; }
+.journey[data-chess] .chess-world .score { font-size: 36px; text-shadow: 0 0 12px #050505, 0 0 30px #050505; }
+.journey[data-chess] .chess-world .controls button { gap: 8px; font-size: 25px; }
+.journey[data-chess] .chess-world .controls svg { width: 46px; height: 46px; }
 @media (max-width: 860px) {
-  .scene-in h3 { top: 66svh; }
-  .dyslexia-world .scene-in h3 { top: 60svh; }
-  .dyslexia-world .about { padding: 24px 22px; }
   .journey[data-gaze-world] .gaze-world .read { width: 370px; }
   .journey[data-gaze-world] .gaze-world .read-page { font-size: 17px; }
   .journey[data-gaze-world] .gaze-world [data-part]:first-of-type { font-size: 28px; }
@@ -376,7 +457,6 @@ body:has(.journey) header[data-scrolled] { background: linear-gradient(#050505c9
 .send:is(:hover, :focus-visible) span { background: var(--on-black); color: #070b16; }
 .send:is(:hover, :focus-visible) svg { translate: 4px 0; }
 .keep { white-space: nowrap; }
-.journey[data-karakoram] .karakoram-world h3 { opacity: 0; }
 @media (max-width: 860px) {
   .write-row { grid-template-columns: minmax(0, 1fr); gap: 20px; align-content: center; padding-block: 90px 24px; }
   .send { --moon: clamp(110px, min(18svh, 37vw), 170px); justify-self: center; }
@@ -539,7 +619,7 @@ body:has(.journey) header[data-scrolled] { background: linear-gradient(#050505c9
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .board .piece, .controls svg { transition: none; }
-  .message button span, .cue, .cue *, .onward *, .lens-ring { animation: none; }
+  .message button span, .words-of *, .scene-stage, .cue, .cue *, .onward *, .lens-ring { animation: none; }
   .onward { transition: none; }
   ::view-transition-old(.pupil), ::view-transition-new(.pupil) { animation: none; }
 }

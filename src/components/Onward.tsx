@@ -8,7 +8,7 @@ const IDLE = 2200;
 
 /**
  * The sign that says there's more road. It names the next element with a data-next, and takes you there.
- * It stays up while a stage is pinned, where the page looks finished, and otherwise comes up once you stop.
+ * It stays up beside the projects, where the page looks finished, and otherwise comes up once you stop.
  * It keeps out of the way of anything still being read.
  */
 export default function Onward() {
@@ -18,8 +18,8 @@ export default function Onward() {
 
   useEffect(() => {
     const stages = [...document.querySelectorAll<HTMLElement>("[data-next]")];
-    const plays = [...document.querySelectorAll<HTMLElement>(".scene-play")];
-    const texts = [...document.querySelectorAll<HTMLElement>(".scene-about, .intro, .band, .hire, .write")];
+    const projects = document.querySelector<HTMLElement>(".projects");
+    const texts = [...document.querySelectorAll<HTMLElement>(".intro, .band, .hire, .write")];
     let frame = 0;
     let idle: ReturnType<typeof setTimeout>;
 
@@ -28,13 +28,9 @@ export default function Onward() {
       const next = stages.find((stage) => stage.getBoundingClientRect().top > h * 0.25);
       target.current = next ?? null;
       if (next) setName(next.dataset.next ?? "");
-      const pinned = plays.some((play) => {
-        const { top, bottom, height } = play.getBoundingClientRect();
-        // Without 3D the stage isn't fitted around the sign, so it waits until you're nearly through.
-        const from = document.querySelector(".journey[data-on]") ? h * 0.1 : (h - height) * 0.7;
-        return height > h * 1.3 && top <= from && bottom >= h;
-      });
-      const reading = [...texts, ...plays].some((part) => {
+      const stage = projects?.getBoundingClientRect();
+      const pinned = !!stage && stage.top <= h * 0.1 && stage.bottom >= h * 0.98;
+      const reading = texts.some((part) => {
         const { top, bottom } = part.getBoundingClientRect();
         return top < h * 0.8 && bottom > h * 1.02;
       });
