@@ -4,10 +4,10 @@ import { contact } from "@/data/resume";
 export const site = {
   url: "https://ali-awan.vercel.app",
   name: "Muhammad Ali Awan",
-  title: "Muhammad Ali Awan | Full-Stack Software Engineer",
+  title: "Muhammad Ali Awan | Full-Stack Software Engineer Portfolio",
   description:
     "Portfolio of Muhammad Ali Awan (Ali Awan), a full-stack software engineer from Pakistan working in TypeScript, Next.js, React, Node.js and Python.",
-  updated: "2026-12-31",
+  updated: "2027-01-01",
 };
 
 const shareImage = { url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "Ali Awan's name among the peaks of a valley at dawn, seen through a pupil" };
